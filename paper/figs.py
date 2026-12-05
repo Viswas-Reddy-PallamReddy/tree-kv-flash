@@ -62,7 +62,7 @@ runs = [  # label, LRU, router hint, learned, Belady
 ]
 fig, ax = plt.subplots(figsize=(3.4, 2.5))
 w = 0.2
-cols = [(GREY, "LRU"), (TEAL, "search-router hint (knows the search's rule)"), (BLUE, "learned keep gate (engine-only)"), (DARK, "Belady (optimal)")]
+cols = [(GREY, "LRU"), (TEAL, "search-router hint"), (BLUE, "learned keep gate"), (DARK, "Belady (optimal)")]
 for j, (c, name) in enumerate(cols):
     xs = [i + (j - 1.5) * w for i in range(len(runs))]
     vals = [r[1 + j] / r[1] for r in runs]

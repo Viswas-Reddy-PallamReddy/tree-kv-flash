@@ -21,6 +21,7 @@ The term paper and slide deck are in `paper/` and `slides/`.
 experiments/   GPU clients (run on the Spark against a vLLM server)
 scripts/       server control and batch drivers (run from the repo root)
 analysis/      trace replay, gates, flash simulation, charts (laptop / WSL)
+got/           Graph of Thoughts runners and the constrained-RL search controller (see got/README.md)
 runs/          result summaries (*.json / *.txt); raw traces are not in git
 paper/         IEEE-style term paper (HTML source, PDF, figures, figs.py)
 slides/        final deck (HTML, PDF) and speaker notes
@@ -88,6 +89,17 @@ Run all analysis scripts from inside `analysis/`. The modules import each other 
 | Output | `endurance_calculator_sheet.py` | Adds simulated rows to the endurance workbook. |
 | | `plot_main_charts.py`, `plot_pipeline_charts.py`, `plot_stack_chart.py` | Charts. These scripts make no new numbers. |
 | Batch | `run_census_*.sh`, `run_router_transfer.sh`, `run_rl_*.sh` | Launch the census, router and RL runs over the E6 traces. |
+
+### got/
+
+| Folder | Contents |
+|---|---|
+| `got/tiering_got/` | Static Graph of Thoughts runners on vLLM. Includes a 16-token block-hash parity check and PRM/LM endpoint wrappers. |
+| `got/phase3_rl/` | The constrained-RL GoT environment (`got_prm_rl.py`) and a trainer comparing GRPO, PPO-, RLOO- and DAPO-Lagrangian (`train_compare_gsm8k.py`). Also the benchmark, the endurance evaluator and the plotting script. |
+| `got/checkpoints/` | Trained policy weights (about 80 KB each). |
+| `got/figures/` | Result plots. |
+
+Instructions for running it are in `got/README.md`.
 
 Output file names under `runs/e6/` keep the original short names (for example `tiered.json`, `keep_learn*.json`,
 `pipeline.json`, `reduce_sim.json`, `rq1_*.json`). That way the existing results and `paper/figs.py` still load.
