@@ -1,0 +1,232 @@
+training blind P(ever reused): Llama-3B runs -> Llama-8B test; other models -> Llama-3B test
+
+=== L3B hard MCTS | regime A_recompute_cheaper: reload 1.54 GB/s = 74.5 us/token vs recompute 18.2 us/token | rho 0.1% | 30 train / 10 test problems
+--- memory buffer 1 GB shared by 8 trees
+   policy              SSD GB GB/problem life yr* restore % meets recompute s reload s      mu
+   never (drop all)      0.00      0.000      inf     0.45%    NO        3.31     0.00       -
+   write_through        47.08      4.708      1.2     1.86%    NO        0.00    13.73       -
+   buffer_drop           0.00      0.000      inf     0.38%    NO        2.78     0.00       -
+   admission_buffer     37.94      3.794      1.4     1.57%    NO        0.00    11.55       -
+   buffer_hit2          16.26      1.626      3.4     1.09%    NO        1.13     6.93       -
+   blind_static         25.75      2.575      2.1     1.52%    NO        0.10    11.10       -
+   oracle               14.48      1.448      3.8     1.28%    NO        0.00     9.40       -
+   oracle_budget        14.48      1.448      3.8     1.28%    NO        0.00     0.00       -
+   RL: ppo              10.70      1.070      5.1     0.97%    NO        1.53     5.62     403
+   RL: ppo + PID-Lagrangian    0.00      0.000      inf     0.45%    NO        3.31     0.00    14.3
+   RL: grpo              0.00      0.000      inf     0.40%    NO        2.96     0.00     403
+   RL: dqn               7.55      0.755      7.3     0.42%    NO        2.76     0.35     265
+   RL: rlcache (tabular Q)   22.86      2.286      2.4     0.87%    NO        1.72     4.67   1e+03
+   IL: parrot (imitate oracle)   20.03      2.003      2.7     1.28%    NO        0.78     8.63       -
+   RL: cacheus           0.00      0.000      inf     0.38%    NO        2.78     0.00     403
+   RL: bandit            0.00      0.000      inf     0.36%    NO        2.68     0.00   1e+03
+--- memory buffer 4 GB shared by 8 trees
+   policy              SSD GB GB/problem life yr* restore % meets recompute s reload s      mu
+   never (drop all)      0.00      0.000      inf     0.45%    NO        3.31     0.00       -
+   write_through        47.08      4.708      1.2     1.86%    NO        0.00    13.73       -
+   buffer_drop           0.00      0.000      inf     0.24%    NO        1.78     0.00       -
+   admission_buffer     28.64      2.864      1.9     1.00%    NO        0.00     7.37       -
+   buffer_hit2          10.07      1.007      5.4     0.62%    NO        0.90     3.68       -
+   blind_static         18.50      1.850      3.0     0.96%    NO        0.09     6.98       -
+   oracle                4.98      0.498     11.0     0.44%    NO        0.00     3.23       -
+   oracle_budget         4.98      0.498     11.0     0.44%    NO        0.00     0.00       -
+   RL: ppo               0.00      0.000      inf     0.39%    NO        2.88     0.00     394
+   RL: ppo + PID-Lagrangian    0.00      0.000      inf     0.32%    NO        2.34     0.00    12.7
+   RL: grpo              0.00      0.000      inf     0.30%    NO        2.20     0.00    92.8
+   RL: dqn               5.12      0.512     10.7     0.30%    NO        1.83     0.37     309
+   RL: rlcache (tabular Q)   25.67      2.567      2.1     1.02%    NO        1.33     6.19   1e+03
+   IL: parrot (imitate oracle)   14.61      1.461      3.8     0.86%    NO        0.65     5.66       -
+   RL: cacheus           0.00      0.000      inf     0.24%    NO        1.78     0.00     394
+   RL: bandit            0.00      0.000      inf     0.21%    NO        1.56     0.00     297
+
+=== L3B hard MCTS | regime X_crossover: reload 6.3 GB/s = 18.2 us/token vs recompute 18.2 us/token | rho 0.1% | 30 train / 10 test problems
+--- memory buffer 1 GB shared by 8 trees
+   policy              SSD GB GB/problem life yr* restore % meets recompute s reload s      mu
+   never (drop all)      0.00      0.000      inf     0.45%    NO        3.31     0.00       -
+   write_through        47.08      4.708      1.2     0.46%    NO        0.00     3.36       -
+   buffer_drop           0.00      0.000      inf     0.38%    NO        2.78     0.00       -
+   admission_buffer     37.94      3.794      1.4     0.38%    NO        0.00     2.82       -
+   buffer_hit2          16.26      1.626      3.4     0.38%    NO        1.13     1.69       -
+   blind_static         25.75      2.575      2.1     0.38%    NO        0.10     2.71       -
+   oracle               14.48      1.448      3.8     0.31%    NO        0.00     2.30       -
+   oracle_budget        14.48      1.448      3.8     0.31%    NO        0.00     0.00       -
+   RL: ppo               0.00      0.000      inf     0.45%    NO        3.31     0.00     374
+   RL: ppo + PID-Lagrangian   24.23      2.423      2.3     0.39%    NO        0.65     2.18    13.5
+   RL: grpo              0.00      0.000      inf     0.39%    NO        2.88     0.00     394
+   RL: dqn              38.18      3.818      1.4     0.39%    NO        0.00     2.84     381
+   RL: rlcache (tabular Q)   21.01      2.101      2.6     0.41%    NO        1.43     1.57   1e+03
+   IL: parrot (imitate oracle)   23.15      2.315      2.4     0.39%    NO        0.55     2.30       -
+   RL: cacheus           0.00      0.000      inf     0.38%    NO        2.78     0.00     374
+   RL: bandit            0.00      0.000      inf     0.36%    NO        2.67     0.00   1e+03
+--- memory buffer 4 GB shared by 8 trees
+   policy              SSD GB GB/problem life yr* restore % meets recompute s reload s      mu
+   never (drop all)      0.00      0.000      inf     0.45%    NO        3.31     0.00       -
+   write_through        47.08      4.708      1.2     0.46%    NO        0.00     3.36       -
+   buffer_drop           0.00      0.000      inf     0.24%    NO        1.78     0.00       -
+   admission_buffer     28.64      2.864      1.9     0.24%    NO        0.00     1.80       -
+   buffer_hit2          10.07      1.007      5.4     0.24%    NO        0.90     0.90       -
+   blind_static         18.50      1.850      3.0     0.24%    NO        0.09     1.71       -
+   oracle                4.98      0.498     11.0     0.11%    NO        0.00     0.79       -
+   oracle_budget         4.33      0.433     12.7     0.11%    NO        0.00     0.00       -
+   RL: ppo               0.00      0.000      inf     0.45%    NO        3.31     0.00     403
+   RL: ppo + PID-Lagrangian   28.64      2.864      1.9     0.24%    NO        0.00     1.80    10.2
+   RL: grpo              1.61      0.161     34.0     0.29%    NO        1.93     0.24      28
+   RL: dqn              34.87      3.487      1.6     0.29%    NO        0.07     2.09     145
+   RL: rlcache (tabular Q)   16.33      1.633      3.4     0.33%    NO        1.57     0.84   1e+03
+   IL: parrot (imitate oracle)   11.82      1.182      4.6     0.29%    NO        0.89     1.23       -
+   RL: cacheus           0.00      0.000      inf     0.24%    NO        1.78     0.00     403
+   RL: bandit            0.00      0.000      inf     0.22%    NO        1.59     0.00    3.14
+
+=== L3B hard MCTS | regime B_reload_cheaper: reload 25.0 GB/s = 4.6 us/token vs recompute 18.2 us/token | rho 0.1% | 30 train / 10 test problems
+--- memory buffer 1 GB shared by 8 trees
+   policy              SSD GB GB/problem life yr* restore % meets recompute s reload s      mu
+   never (drop all)      0.00      0.000      inf     0.45%    NO        3.31     0.00       -
+   write_through        47.08      4.708      1.2     0.11%    NO        0.00     0.85       -
+   buffer_drop           0.00      0.000      inf     0.38%    NO        2.78     0.00       -
+   admission_buffer     37.94      3.794      1.4     0.10%   yes        0.00     0.71       -
+   buffer_hit2          16.26      1.626      3.4     0.21%    NO        1.13     0.43       -
+   blind_static         25.75      2.575      2.1     0.11%    NO        0.10     0.68       -
+   oracle               14.48      1.448      3.8     0.08%   yes        0.00     0.58       -
+   oracle_budget        13.38      1.338      4.1     0.09%   yes        0.00     0.00       -
+   RL: ppo              31.84      3.184      1.7     0.25%    NO        1.36     0.50    3.97
+   RL: ppo + PID-Lagrangian    0.03      0.003   1658.8     0.38%    NO        2.78     0.00    10.8
+   RL: grpo             15.00      1.500      3.7     0.22%    NO        1.14     0.44     305
+   RL: dqn              24.85      2.485      2.2     0.19%    NO        0.87     0.53    82.2
+   RL: rlcache (tabular Q)   30.19      3.019      1.8     0.16%    NO        0.67     0.52     989
+   IL: parrot (imitate oracle)   15.13      1.513      3.6     0.22%    NO        1.17     0.44       -
+   RL: cacheus           0.00      0.000      inf     0.38%    NO        2.78     0.00    3.97
+   RL: bandit           25.07      2.507      2.2     0.13%    NO        0.39     0.58    38.5
+--- memory buffer 4 GB shared by 8 trees
+   policy              SSD GB GB/problem life yr* restore % meets recompute s reload s      mu
+   never (drop all)      0.00      0.000      inf     0.45%    NO        3.31     0.00       -
+   write_through        47.08      4.708      1.2     0.11%    NO        0.00     0.85       -
+   buffer_drop           0.00      0.000      inf     0.24%    NO        1.78     0.00       -
+   admission_buffer     28.64      2.864      1.9     0.06%   yes        0.00     0.45       -
+   buffer_hit2          10.07      1.007      5.4     0.15%    NO        0.90     0.23       -
+   blind_static         18.50      1.850      3.0     0.07%   yes        0.09     0.43       -
+   oracle                4.98      0.498     11.0     0.03%   yes        0.00     0.20       -
+   oracle_budget         1.27      0.127     43.2     0.09%   yes        0.00     0.00       -
+   RL: ppo              28.64      2.864      1.9     0.07%   yes        0.05     0.45     214
+   RL: ppo + PID-Lagrangian   15.90      1.590      3.4     0.24%    NO        1.24     0.49    6.33
+   RL: grpo              0.00      0.000      inf     0.31%    NO        2.27     0.00    24.2
+   RL: dqn               8.46      0.846      6.5     0.27%    NO        1.81     0.17    28.2
+   RL: rlcache (tabular Q)   23.60      2.360      2.3     0.13%    NO        0.60     0.36     501
+   IL: parrot (imitate oracle)   13.61      1.361      4.0     0.15%    NO        0.75     0.33       -
+   RL: cacheus          28.64      2.864      1.9     0.06%   yes        0.00     0.45     214
+   RL: bandit            0.00      0.000      inf     0.21%    NO        1.56     0.00    0.95
+
+=== Llama-8B MCTS | regime A_recompute_cheaper: reload 1.54 GB/s = 85.1 us/token vs recompute 18.2 us/token | rho 0.1% | 30 train / 10 test problems
+--- memory buffer 1 GB shared by 8 trees
+   policy              SSD GB GB/problem life yr* restore % meets recompute s reload s      mu
+   never (drop all)      0.00      0.000      inf     0.23%    NO        3.34     0.00       -
+   write_through        56.97      5.697      1.0     1.07%    NO        0.00    15.77       -
+   buffer_drop           0.00      0.000      inf     0.19%    NO        2.84     0.00       -
+   admission_buffer     47.63      4.763      1.2     0.91%    NO        0.00    13.42       -
+   buffer_hit2          19.11      1.911      2.9     0.62%    NO        1.17     7.93       -
+   blind_static         28.30      2.830      1.9     0.89%    NO        0.09    12.96       -
+   oracle               17.48      1.748      3.1     0.77%    NO        0.00    11.35       -
+   oracle_budget        17.48      1.748      3.1     0.77%    NO        0.00     0.00       -
+   RL: ppo               0.00      0.000      inf     0.23%    NO        3.34     0.00     399
+   RL: ppo + PID-Lagrangian   35.64      3.564      1.5     0.57%    NO        1.63     6.80    14.3
+   RL: grpo              0.00      0.000      inf     0.21%    NO        3.09     0.00     371
+   RL: dqn               0.32      0.032    170.8     0.19%    NO        2.84     0.01     369
+   RL: rlcache (tabular Q)   17.57      1.757      3.1     0.56%    NO        1.48     6.73   1e+03
+   IL: parrot (imitate oracle)   14.71      1.471      3.7     0.61%    NO        1.42     7.52       -
+   RL: cacheus           0.00      0.000      inf     0.19%    NO        2.84     0.00     399
+   RL: bandit            0.00      0.000      inf     0.19%    NO        2.81     0.00   1e+03
+--- memory buffer 4 GB shared by 8 trees
+   policy              SSD GB GB/problem life yr* restore % meets recompute s reload s      mu
+   never (drop all)      0.00      0.000      inf     0.23%    NO        3.34     0.00       -
+   write_through        56.97      5.697      1.0     1.07%    NO        0.00    15.77       -
+   buffer_drop           0.00      0.000      inf     0.14%    NO        2.00     0.00       -
+   admission_buffer     38.60      3.860      1.4     0.64%    NO        0.00     9.45       -
+   buffer_hit2          13.21      1.321      4.1     0.39%    NO        0.99     4.82       -
+   blind_static         21.45      2.145      2.6     0.62%    NO        0.08     9.04       -
+   oracle                8.30      0.830      6.6     0.37%    NO        0.00     5.39       -
+   oracle_budget         8.30      0.830      6.6     0.37%    NO        0.00     0.00       -
+   RL: ppo               0.00      0.000      inf     0.19%    NO        2.82     0.00     388
+   RL: ppo + PID-Lagrangian    3.74      0.374     14.6     0.14%    NO        2.00     0.00    12.5
+   RL: grpo              0.00      0.000      inf     0.15%    NO        2.24     0.00    76.4
+   RL: dqn               0.00      0.000      inf     0.14%    NO        2.00     0.00     241
+   RL: rlcache (tabular Q)   16.10      1.610      3.4     0.49%    NO        1.76     5.51   1e+03
+   IL: parrot (imitate oracle)   20.12      2.012      2.7     0.56%    NO        0.64     7.58       -
+   RL: cacheus           0.00      0.000      inf     0.14%    NO        2.00     0.00     388
+   RL: bandit            0.00      0.000      inf     0.13%    NO        1.87     0.00     215
+
+=== Llama-8B MCTS | regime X_crossover: reload 6.3 GB/s = 20.8 us/token vs recompute 18.2 us/token | rho 0.1% | 30 train / 10 test problems
+--- memory buffer 1 GB shared by 8 trees
+   policy              SSD GB GB/problem life yr* restore % meets recompute s reload s      mu
+   never (drop all)      0.00      0.000      inf     0.23%    NO        3.34     0.00       -
+   write_through        56.97      5.697      1.0     0.26%    NO        0.00     3.86       -
+   buffer_drop           0.00      0.000      inf     0.19%    NO        2.84     0.00       -
+   admission_buffer     47.63      4.763      1.2     0.22%    NO        0.00     3.28       -
+   buffer_hit2          19.11      1.911      2.9     0.21%    NO        1.17     1.94       -
+   blind_static         28.30      2.830      1.9     0.22%    NO        0.09     3.17       -
+   oracle               17.48      1.748      3.1     0.19%    NO        0.00     2.77       -
+   oracle_budget        17.25      1.725      3.2     0.19%    NO        0.00     0.00       -
+   RL: ppo               3.33      0.333     16.4     0.21%    NO        2.62     0.49     354
+   RL: ppo + PID-Lagrangian    0.00      0.000      inf     0.23%    NO        3.34     0.00    11.2
+   RL: grpo              0.07      0.007    746.5     0.20%    NO        2.94     0.00     271
+   RL: dqn               5.24      0.524     10.5     0.19%    NO        2.83     0.02     170
+   RL: rlcache (tabular Q)   31.84      3.184      1.7     0.23%    NO        1.37     1.98   1e+03
+   IL: parrot (imitate oracle)   25.73      2.573      2.1     0.22%    NO        0.69     2.58       -
+   RL: cacheus           0.00      0.000      inf     0.19%    NO        2.84     0.00     354
+   RL: bandit            0.00      0.000      inf     0.19%    NO        2.80     0.00     868
+--- memory buffer 4 GB shared by 8 trees
+   policy              SSD GB GB/problem life yr* restore % meets recompute s reload s      mu
+   never (drop all)      0.00      0.000      inf     0.23%    NO        3.34     0.00       -
+   write_through        56.97      5.697      1.0     0.26%    NO        0.00     3.86       -
+   buffer_drop           0.00      0.000      inf     0.14%    NO        2.00     0.00       -
+   admission_buffer     38.60      3.860      1.4     0.16%    NO        0.00     2.31       -
+   buffer_hit2          13.21      1.321      4.1     0.15%    NO        0.99     1.18       -
+   blind_static         21.45      2.145      2.6     0.16%    NO        0.08     2.21       -
+   oracle                8.30      0.830      6.6     0.09%   yes        0.00     1.32       -
+   oracle_budget         5.54      0.554      9.9     0.09%   yes        0.00     0.00       -
+   RL: ppo              38.60      3.860      1.4     0.16%    NO        0.00     2.31    26.1
+   RL: ppo + PID-Lagrangian    0.04      0.004   1244.2     0.14%    NO        1.99     0.01    7.44
+   RL: grpo              0.00      0.000      inf     0.17%    NO        2.48     0.00     7.2
+   RL: dqn               1.09      0.109     50.2     0.14%    NO        2.05     0.00    95.5
+   RL: rlcache (tabular Q)   27.24      2.724      2.0     0.16%    NO        1.38     0.96   1e+03
+   IL: parrot (imitate oracle)   14.49      1.449      3.8     0.18%    NO        1.00     1.58       -
+   RL: cacheus           0.00      0.000      inf     0.14%    NO        2.00     0.00    26.1
+   RL: bandit            0.00      0.000      inf     0.13%    NO        1.88     0.00    1.68
+
+=== Llama-8B MCTS | regime B_reload_cheaper: reload 25.0 GB/s = 5.2 us/token vs recompute 18.2 us/token | rho 0.1% | 30 train / 10 test problems
+--- memory buffer 1 GB shared by 8 trees
+   policy              SSD GB GB/problem life yr* restore % meets recompute s reload s      mu
+   never (drop all)      0.00      0.000      inf     0.23%    NO        3.34     0.00       -
+   write_through        56.97      5.697      1.0     0.07%   yes        0.00     0.97       -
+   buffer_drop           0.00      0.000      inf     0.19%    NO        2.84     0.00       -
+   admission_buffer     47.63      4.763      1.2     0.06%   yes        0.00     0.83       -
+   buffer_hit2          19.11      1.911      2.9     0.11%    NO        1.17     0.49       -
+   blind_static         28.30      2.830      1.9     0.06%   yes        0.09     0.80       -
+   oracle               17.48      1.748      3.1     0.05%   yes        0.00     0.70       -
+   oracle_budget        10.73      1.073      5.1     0.09%   yes        0.00     0.00       -
+   RL: ppo               0.00      0.000      inf     0.23%    NO        3.34     0.00    31.9
+   RL: ppo + PID-Lagrangian   32.72      3.272      1.7     0.14%    NO        1.60     0.41    4.03
+   RL: grpo              0.00      0.000      inf     0.21%    NO        3.10     0.00     141
+   RL: dqn              25.16      2.516      2.2     0.14%    NO        1.64     0.45      10
+   RL: rlcache (tabular Q)   28.63      2.863      1.9     0.10%    NO        1.14     0.41     310
+   IL: parrot (imitate oracle)   15.75      1.575      3.5     0.12%    NO        1.29     0.50       -
+   RL: cacheus          47.63      4.763      1.2     0.06%   yes        0.00     0.83    31.9
+   RL: bandit           18.93      1.893      2.9     0.11%    NO        1.09     0.50    15.9
+--- memory buffer 4 GB shared by 8 trees
+   policy              SSD GB GB/problem life yr* restore % meets recompute s reload s      mu
+   never (drop all)      0.00      0.000      inf     0.23%    NO        3.34     0.00       -
+   write_through        56.97      5.697      1.0     0.07%   yes        0.00     0.97       -
+   buffer_drop           0.00      0.000      inf     0.14%    NO        2.00     0.00       -
+   admission_buffer     38.60      3.860      1.4     0.04%   yes        0.00     0.58       -
+   buffer_hit2          13.21      1.321      4.1     0.09%   yes        0.99     0.30       -
+   blind_static         21.45      2.145      2.6     0.04%   yes        0.08     0.56       -
+   oracle                8.30      0.830      6.6     0.02%   yes        0.00     0.33       -
+   oracle_budget         1.91      0.191     28.7     0.07%   yes        0.00     0.00       -
+   RL: ppo               0.12      0.012    466.6     0.22%    NO        3.26     0.00    1.35
+   RL: ppo + PID-Lagrangian    0.00      0.000      inf     0.23%    NO        3.34     0.00    7.83
+   RL: grpo              0.00      0.000      inf     0.17%    NO        2.49     0.00    17.3
+   RL: dqn              14.27      1.427      3.8     0.13%    NO        1.57     0.31     4.1
+   RL: rlcache (tabular Q)   23.51      2.351      2.3     0.10%    NO        1.22     0.26    45.1
+   IL: parrot (imitate oracle)   15.20      1.520      3.6     0.09%   yes        0.95     0.41       -
+   RL: cacheus           0.00      0.000      inf     0.14%    NO        2.00     0.00    1.35
+   RL: bandit            0.00      0.000      inf     0.13%    NO        1.88     0.00   0.323
+
+-> ../runs/e6/rl_regimes_rho0.001.json
+* lifetime with the endurance workbook's defaults: 4 TB, 1,500 P/E, WAF 3, 1,000 problems/day

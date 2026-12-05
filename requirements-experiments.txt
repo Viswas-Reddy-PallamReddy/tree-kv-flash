@@ -1,0 +1,9 @@
+# Spark, client venv (E2, E3, E6, run_status)
+openai
+datasets
+math-verify
+# Spark, vLLM venv (serve_vllm.sh, E0, E1, E1b)
+# vllm
+# torch
+# transformers
+# huggingface_hub

@@ -1,0 +1,290 @@
+[
+ {
+  "run": "Llama-3.2-3B MCTS",
+  "policy": "write-back (alive)",
+  "ssd_GB": 110.85409384,
+  "usable": 0.9965332667720553,
+  "broken": 0.0031061929722384003,
+  "recomputed": 0.0034667332279446432,
+  "naive_recomputed": 0.0003717259521903237
+ },
+ {
+  "run": "Llama-3.2-3B MCTS",
+  "policy": "blind p>=0.05",
+  "ssd_GB": 88.73539248,
+  "usable": 0.9899326067060488,
+  "broken": 0.005685442493829215,
+  "recomputed": 0.010067393293951244,
+  "naive_recomputed": 0.004460711426283884
+ },
+ {
+  "run": "Llama-3.2-3B MCTS",
+  "policy": "prefix-closed blind p>=0.05",
+  "ssd_GB": 86.95899632,
+  "usable": 0.9899326067060488,
+  "broken": 0.005463571567240757,
+  "recomputed": 0.010067393293951244,
+  "naive_recomputed": 0.004689465858401007
+ },
+ {
+  "run": "Llama-3.2-3B MCTS",
+  "policy": "blind p>=0.1",
+  "ssd_GB": 73.65988168,
+  "usable": 0.9666084255484372,
+  "broken": 0.00923537731924453,
+  "recomputed": 0.0333915744515628,
+  "naive_recomputed": 0.024476724236532084
+ },
+ {
+  "run": "Llama-3.2-3B MCTS",
+  "policy": "prefix-closed blind p>=0.1",
+  "ssd_GB": 72.28904704,
+  "usable": 0.9665252239509665,
+  "broken": 0.008680700002773387,
+  "recomputed": 0.033474776049033476,
+  "naive_recomputed": 0.02513439322886881
+ },
+ {
+  "run": "Llama-3.2-3B MCTS",
+  "policy": "blind p>=0.2",
+  "ssd_GB": 58.34397016,
+  "usable": 0.9296114485398119,
+  "broken": 0.014116537704190588,
+  "recomputed": 0.07038855146018803,
+  "naive_recomputed": 0.05647375042891456
+ },
+ {
+  "run": "Llama-3.2-3B MCTS",
+  "policy": "prefix-closed blind p>=0.2",
+  "ssd_GB": 57.44659648,
+  "usable": 0.9286407632359874,
+  "broken": 0.013645061985190115,
+  "recomputed": 0.07135923676401254,
+  "naive_recomputed": 0.05796065423767585
+ },
+ {
+  "run": "Llama-3.2-3B MCTS",
+  "policy": "oracle",
+  "ssd_GB": 36.53540408,
+  "usable": 1.0,
+  "broken": 0.0,
+  "recomputed": 0.0,
+  "naive_recomputed": 0.0
+ },
+ {
+  "run": "Llama-3.2-3B best-first",
+  "policy": "write-back (alive)",
+  "ssd_GB": 27.54331608,
+  "usable": 1.0,
+  "broken": 0.0,
+  "recomputed": 0.0,
+  "naive_recomputed": 0.0
+ },
+ {
+  "run": "Llama-3.2-3B best-first",
+  "policy": "blind p>=0.05",
+  "ssd_GB": 13.69733568,
+  "usable": 0.7957839262187089,
+  "broken": 0.06389986824769434,
+  "recomputed": 0.20421607378129117,
+  "naive_recomputed": 0.13696808510638298
+ },
+ {
+  "run": "Llama-3.2-3B best-first",
+  "policy": "prefix-closed blind p>=0.05",
+  "ssd_GB": 11.92644488,
+  "usable": 0.7628458498023716,
+  "broken": 0.03162055335968379,
+  "recomputed": 0.23715415019762845,
+  "naive_recomputed": 0.20279255319148937
+ },
+ {
+  "run": "Llama-3.2-3B best-first",
+  "policy": "blind p>=0.1",
+  "ssd_GB": 5.07777704,
+  "usable": 0.6185770750988142,
+  "broken": 0.06521739130434782,
+  "recomputed": 0.3814229249011858,
+  "naive_recomputed": 0.31449468085106386
+ },
+ {
+  "run": "Llama-3.2-3B best-first",
+  "policy": "prefix-closed blind p>=0.1",
+  "ssd_GB": 3.20411952,
+  "usable": 0.5619235836627141,
+  "broken": 0.043478260869565216,
+  "recomputed": 0.4380764163372859,
+  "naive_recomputed": 0.39361702127659576
+ },
+ {
+  "run": "Llama-3.2-3B best-first",
+  "policy": "blind p>=0.2",
+  "ssd_GB": 0.65513784,
+  "usable": 0.38801054018445325,
+  "broken": 0.06126482213438735,
+  "recomputed": 0.6119894598155468,
+  "naive_recomputed": 0.5492021276595744
+ },
+ {
+  "run": "Llama-3.2-3B best-first",
+  "policy": "prefix-closed blind p>=0.2",
+  "ssd_GB": 0.0,
+  "usable": 0.2753623188405797,
+  "broken": 0.026350461133069828,
+  "recomputed": 0.7246376811594203,
+  "naive_recomputed": 0.6981382978723404
+ },
+ {
+  "run": "Llama-3.2-3B best-first",
+  "policy": "oracle",
+  "ssd_GB": 0.0,
+  "usable": 1.0,
+  "broken": 0.0,
+  "recomputed": 0.0,
+  "naive_recomputed": 0.0
+ },
+ {
+  "run": "Llama-3.1-8B MCTS",
+  "policy": "write-back (alive)",
+  "ssd_GB": 171.679154176,
+  "usable": 0.9986386325820602,
+  "broken": 0.001210104371502042,
+  "recomputed": 0.0013613674179397974,
+  "naive_recomputed": 0.0001560479736055999
+ },
+ {
+  "run": "Llama-3.1-8B MCTS",
+  "policy": "blind p>=0.05",
+  "ssd_GB": 128.886767616,
+  "usable": 0.9862566717807982,
+  "broken": 0.004386628346694902,
+  "recomputed": 0.013743328219201763,
+  "naive_recomputed": 0.00949663382228365
+ },
+ {
+  "run": "Llama-3.1-8B MCTS",
+  "policy": "prefix-closed blind p>=0.05",
+  "ssd_GB": 127.735431168,
+  "usable": 0.9857596646282171,
+  "broken": 0.004386628346694902,
+  "recomputed": 0.014240335371782958,
+  "naive_recomputed": 0.010009362878416335
+ },
+ {
+  "run": "Llama-3.1-8B MCTS",
+  "policy": "blind p>=0.1",
+  "ssd_GB": 105.52868864,
+  "usable": 0.9597424206409232,
+  "broken": 0.010480368217473043,
+  "recomputed": 0.04025757935907686,
+  "naive_recomputed": 0.03011725890588078
+ },
+ {
+  "run": "Llama-3.1-8B MCTS",
+  "policy": "prefix-closed blind p>=0.1",
+  "ssd_GB": 103.827898368,
+  "usable": 0.9590293234220023,
+  "broken": 0.010091406098061672,
+  "recomputed": 0.04097067657799771,
+  "naive_recomputed": 0.03114271701814615
+ },
+ {
+  "run": "Llama-3.1-8B MCTS",
+  "policy": "blind p>=0.2",
+  "ssd_GB": 83.37227776,
+  "usable": 0.9081833308122825,
+  "broken": 0.01918879789096095,
+  "recomputed": 0.09181666918771744,
+  "naive_recomputed": 0.07262918542957778
+ },
+ {
+  "run": "Llama-3.1-8B MCTS",
+  "policy": "prefix-closed blind p>=0.2",
+  "ssd_GB": 82.77458944,
+  "usable": 0.9077727596862373,
+  "broken": 0.018475700672040105,
+  "recomputed": 0.09222724031376278,
+  "naive_recomputed": 0.07374381381247493
+ },
+ {
+  "run": "Llama-3.1-8B MCTS",
+  "policy": "oracle",
+  "ssd_GB": 62.51610112,
+  "usable": 1.0,
+  "broken": 0.0,
+  "recomputed": 0.0,
+  "naive_recomputed": 0.0
+ },
+ {
+  "run": "Llama-3.1-8B best-first",
+  "policy": "write-back (alive)",
+  "ssd_GB": 31.832670208,
+  "usable": 1.0,
+  "broken": 0.0,
+  "recomputed": 0.0,
+  "naive_recomputed": 0.0
+ },
+ {
+  "run": "Llama-3.1-8B best-first",
+  "policy": "blind p>=0.05",
+  "ssd_GB": 12.769558528,
+  "usable": 0.7140255009107468,
+  "broken": 0.08333333333333333,
+  "recomputed": 0.2859744990892532,
+  "naive_recomputed": 0.20448179271708683
+ },
+ {
+  "run": "Llama-3.1-8B best-first",
+  "policy": "prefix-closed blind p>=0.05",
+  "ssd_GB": 10.46478848,
+  "usable": 0.6429872495446266,
+  "broken": 0.07331511839708561,
+  "recomputed": 0.3570127504553734,
+  "naive_recomputed": 0.2875816993464052
+ },
+ {
+  "run": "Llama-3.1-8B best-first",
+  "policy": "blind p>=0.1",
+  "ssd_GB": 5.67279616,
+  "usable": 0.5027322404371585,
+  "broken": 0.08697632058287796,
+  "recomputed": 0.4972677595628415,
+  "naive_recomputed": 0.4098972922502334
+ },
+ {
+  "run": "Llama-3.1-8B best-first",
+  "policy": "prefix-closed blind p>=0.1",
+  "ssd_GB": 3.17718528,
+  "usable": 0.3970856102003643,
+  "broken": 0.048724954462659384,
+  "recomputed": 0.6029143897996357,
+  "naive_recomputed": 0.554154995331466
+ },
+ {
+  "run": "Llama-3.1-8B best-first",
+  "policy": "blind p>=0.2",
+  "ssd_GB": 0.033554432,
+  "usable": 0.2941712204007286,
+  "broken": 0.07741347905282331,
+  "recomputed": 0.7058287795992714,
+  "naive_recomputed": 0.6321195144724556
+ },
+ {
+  "run": "Llama-3.1-8B best-first",
+  "policy": "prefix-closed blind p>=0.2",
+  "ssd_GB": 0.0,
+  "usable": 0.17304189435336975,
+  "broken": 0.04143897996357013,
+  "recomputed": 0.8269581056466302,
+  "naive_recomputed": 0.7857142857142857
+ },
+ {
+  "run": "Llama-3.1-8B best-first",
+  "policy": "oracle",
+  "ssd_GB": 0.0,
+  "usable": 1.0,
+  "broken": 0.0,
+  "recomputed": 0.0,
+  "naive_recomputed": 0.0
+ }
+]

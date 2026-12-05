@@ -1,0 +1,142 @@
+[
+ {
+  "run": "MCTS (2 GiB pool)",
+  "policy": "write-back (alive)",
+  "auc": NaN,
+  "host_GB": 7.532266624,
+  "recomputed": 0.0016958391375446673
+ },
+ {
+  "run": "MCTS (2 GiB pool)",
+  "policy": "blind frozen p>=0.1",
+  "auc": 0.9141031687206915,
+  "host_GB": 0.473140352,
+  "recomputed": 0.07631276118951003
+ },
+ {
+  "run": "MCTS (2 GiB pool)",
+  "policy": "blind online p>=0.1",
+  "auc": 0.936511839708561,
+  "host_GB": 1.647650048,
+  "recomputed": 0.06359396765792502
+ },
+ {
+  "run": "MCTS (2 GiB pool)",
+  "policy": "oracle",
+  "auc": NaN,
+  "host_GB": 0.0,
+  "recomputed": 0.0
+ },
+ {
+  "run": "best-first (2 GiB)",
+  "policy": "write-back (alive)",
+  "auc": NaN,
+  "host_GB": 1.150373504,
+  "recomputed": 0.0
+ },
+ {
+  "run": "best-first (2 GiB)",
+  "policy": "blind frozen p>=0.1",
+  "auc": 0.8536882460388259,
+  "host_GB": 0.0,
+  "recomputed": 0.3673469387755102
+ },
+ {
+  "run": "best-first (2 GiB)",
+  "policy": "blind online p>=0.1",
+  "auc": 0.9301670489783782,
+  "host_GB": 0.0,
+  "recomputed": 0.33877551020408164
+ },
+ {
+  "run": "best-first (2 GiB)",
+  "policy": "oracle",
+  "auc": NaN,
+  "host_GB": 0.0,
+  "recomputed": 0.0
+ },
+ {
+  "run": "beam (0.4 GiB pool)",
+  "policy": "write-back (alive)",
+  "auc": NaN,
+  "host_GB": 0.0,
+  "recomputed": 0.0710193363571258
+ },
+ {
+  "run": "beam (0.4 GiB pool)",
+  "policy": "blind frozen p>=0.1",
+  "auc": 0.7983227255438876,
+  "host_GB": 0.0,
+  "recomputed": 0.12795416567199808
+ },
+ {
+  "run": "beam (0.4 GiB pool)",
+  "policy": "blind online p>=0.1",
+  "auc": 0.6377569755645213,
+  "host_GB": 0.0,
+  "recomputed": 0.898543805204106
+ },
+ {
+  "run": "beam (0.4 GiB pool)",
+  "policy": "oracle",
+  "auc": NaN,
+  "host_GB": 0.0,
+  "recomputed": 0.0
+ },
+ {
+  "run": "best-of-N (2 GiB)",
+  "policy": "write-back (alive)",
+  "auc": NaN,
+  "host_GB": 12.003496192,
+  "recomputed": 0.0010010931476900063
+ },
+ {
+  "run": "best-of-N (2 GiB)",
+  "policy": "blind frozen p>=0.1",
+  "auc": 0.49474496081902997,
+  "host_GB": 0.0,
+  "recomputed": 0.7868131868131868
+ },
+ {
+  "run": "best-of-N (2 GiB)",
+  "policy": "blind online p>=0.1",
+  "auc": 0.6319118038488922,
+  "host_GB": 10.70866048,
+  "recomputed": 0.016949542603992864
+ },
+ {
+  "run": "best-of-N (2 GiB)",
+  "policy": "oracle",
+  "auc": NaN,
+  "host_GB": 11.797273728,
+  "recomputed": 0.0
+ },
+ {
+  "run": "best-of-N (0.4 GiB)",
+  "policy": "write-back (alive)",
+  "auc": NaN,
+  "host_GB": 121.373455744,
+  "recomputed": 0.0011589434238186637
+ },
+ {
+  "run": "best-of-N (0.4 GiB)",
+  "policy": "blind frozen p>=0.1",
+  "auc": 0.4565732438427087,
+  "host_GB": 0.0,
+  "recomputed": 0.7567699479023855
+ },
+ {
+  "run": "best-of-N (0.4 GiB)",
+  "policy": "blind online p>=0.1",
+  "auc": 0.6203161459097463,
+  "host_GB": 116.235996288,
+  "recomputed": 0.03563111232976876
+ },
+ {
+  "run": "best-of-N (0.4 GiB)",
+  "policy": "oracle",
+  "auc": NaN,
+  "host_GB": 111.710815232,
+  "recomputed": 0.0
+ }
+]

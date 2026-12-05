@@ -1,0 +1,1017 @@
+{
+ "A": {
+  "Llama-3.2-3B": {
+   "bpt": 114695,
+   "bpt_prov": "measured",
+   "rc_us": 18.2,
+   "rc_prov": "measured",
+   "rho_s_per_GB": 0.15868172108635947,
+   "c_rc_per_GB": 8.815651171464416e-05,
+   "p_star_A": Infinity,
+   "p_star_B": 1.8958269052761496,
+   "p_star_overlap": 1.4179326923076923
+  },
+  "Llama-3.1-8B": {
+   "bpt": 131072,
+   "bpt_prov": "config",
+   "rc_us": 45.49999999999999,
+   "rc_prov": "estimate",
+   "rho_s_per_GB": 0.34713745117187494,
+   "c_rc_per_GB": 0.00019285413953993053,
+   "p_star_A": Infinity,
+   "p_star_B": 0.7325710333973221,
+   "p_star_overlap": 0.6481582417582419
+  },
+  "gemma-4-E4B": {
+   "bpt": 22184,
+   "bpt_prov": "measured",
+   "rc_us": 22.749999999999996,
+   "rc_prov": "estimate",
+   "rho_s_per_GB": 1.0255138838802738,
+   "c_rc_per_GB": 0.000569729935489041,
+   "p_star_A": 0.5981445801883126,
+   "p_star_B": 0.22830728585385857,
+   "p_star_overlap": 0.21940219780219786
+  },
+  "gemma-4-12B": {
+   "bpt": 335872,
+   "bpt_prov": "config",
+   "rc_us": 68.24999999999999,
+   "rc_prov": "estimate",
+   "rho_s_per_GB": 0.20320241044207313,
+   "c_rc_per_GB": 0.00011289022802337396,
+   "p_star_A": Infinity,
+   "p_star_B": 1.3786561080227504,
+   "p_star_overlap": 1.10727032967033
+  }
+ },
+ "B": [
+  {
+   "case": "gemma MCTS (2 GiB pool)",
+   "B_GB": 0.25,
+   "sim_GB": 18.053161728,
+   "pred_GB": 18.188395392,
+   "lambda_MBps": 4.009077985665485,
+   "tau_s": 62.358477658423844
+  },
+  {
+   "case": "gemma MCTS (2 GiB pool)",
+   "B_GB": 1,
+   "sim_GB": 9.521017856,
+   "pred_GB": 10.4176064,
+   "lambda_MBps": 4.009077985665485,
+   "tau_s": 249.43391063369538
+  },
+  {
+   "case": "gemma MCTS (2 GiB pool)",
+   "B_GB": 4,
+   "sim_GB": 0.0,
+   "pred_GB": 0.242781696,
+   "lambda_MBps": 4.009077985665485,
+   "tau_s": 997.7356425347815
+  },
+  {
+   "case": "gemma MCTS (2 GiB pool)",
+   "B_GB": 16,
+   "sim_GB": 0.0,
+   "pred_GB": 0.0,
+   "lambda_MBps": 4.009077985665485,
+   "tau_s": 3990.942570139126
+  },
+  {
+   "case": "gemma best-first (2 GiB)",
+   "B_GB": 0.25,
+   "sim_GB": 4.48649216,
+   "pred_GB": 4.601494016,
+   "lambda_MBps": 2.228994519787685,
+   "tau_s": 112.15819410081495
+  },
+  {
+   "case": "gemma best-first (2 GiB)",
+   "B_GB": 1,
+   "sim_GB": 1.449236352,
+   "pred_GB": 1.800630912,
+   "lambda_MBps": 2.228994519787685,
+   "tau_s": 448.6327764032598
+  },
+  {
+   "case": "gemma best-first (2 GiB)",
+   "B_GB": 4,
+   "sim_GB": 0.0,
+   "pred_GB": 0.0,
+   "lambda_MBps": 2.228994519787685,
+   "tau_s": 1794.5311056130392
+  },
+  {
+   "case": "gemma best-first (2 GiB)",
+   "B_GB": 16,
+   "sim_GB": 0.0,
+   "pred_GB": 0.0,
+   "lambda_MBps": 2.228994519787685,
+   "tau_s": 7178.124422452157
+  },
+  {
+   "case": "gemma beam (0.4 GiB pool)",
+   "B_GB": 0.25,
+   "sim_GB": 0.0,
+   "pred_GB": 0.000354944,
+   "lambda_MBps": 4.086473271691792,
+   "tau_s": 61.17744651159811
+  },
+  {
+   "case": "gemma beam (0.4 GiB pool)",
+   "B_GB": 1,
+   "sim_GB": 0.0,
+   "pred_GB": 0.0,
+   "lambda_MBps": 4.086473271691792,
+   "tau_s": 244.70978604639245
+  },
+  {
+   "case": "gemma beam (0.4 GiB pool)",
+   "B_GB": 4,
+   "sim_GB": 0.0,
+   "pred_GB": 0.0,
+   "lambda_MBps": 4.086473271691792,
+   "tau_s": 978.8391441855698
+  },
+  {
+   "case": "gemma beam (0.4 GiB pool)",
+   "B_GB": 16,
+   "sim_GB": 0.0,
+   "pred_GB": 0.0,
+   "lambda_MBps": 4.086473271691792,
+   "tau_s": 3915.3565767422792
+  },
+  {
+   "case": "gemma best-of-N (2 GiB)",
+   "B_GB": 0.25,
+   "sim_GB": 78.1675424,
+   "pred_GB": 64.878084096,
+   "lambda_MBps": 28.155010146062203,
+   "tau_s": 8.879414310385725
+  },
+  {
+   "case": "gemma best-of-N (2 GiB)",
+   "B_GB": 1,
+   "sim_GB": 12.003496192,
+   "pred_GB": 23.172873984,
+   "lambda_MBps": 28.155010146062203,
+   "tau_s": 35.5176572415429
+  },
+  {
+   "case": "gemma best-of-N (2 GiB)",
+   "B_GB": 4,
+   "sim_GB": 0.0,
+   "pred_GB": 0.002129664,
+   "lambda_MBps": 28.155010146062203,
+   "tau_s": 142.0706289661716
+  },
+  {
+   "case": "gemma best-of-N (2 GiB)",
+   "B_GB": 16,
+   "sim_GB": 0.0,
+   "pred_GB": 0.00177472,
+   "lambda_MBps": 28.155010146062203,
+   "tau_s": 568.2825158646864
+  },
+  {
+   "case": "gemma best-of-N (0.4 GiB)",
+   "B_GB": 0.25,
+   "sim_GB": 234.867509632,
+   "pred_GB": 234.728726528,
+   "lambda_MBps": 52.65187997581535,
+   "tau_s": 4.748168538613109
+  },
+  {
+   "case": "gemma best-of-N (0.4 GiB)",
+   "B_GB": 1,
+   "sim_GB": 142.683583616,
+   "pred_GB": 169.474401792,
+   "lambda_MBps": 52.65187997581535,
+   "tau_s": 18.992674154452438
+  },
+  {
+   "case": "gemma best-of-N (0.4 GiB)",
+   "B_GB": 4,
+   "sim_GB": 0.0,
+   "pred_GB": 8.536758144,
+   "lambda_MBps": 52.65187997581535,
+   "tau_s": 75.97069661780975
+  },
+  {
+   "case": "gemma best-of-N (0.4 GiB)",
+   "B_GB": 16,
+   "sim_GB": 0.0,
+   "pred_GB": 0.05501632,
+   "lambda_MBps": 52.65187997581535,
+   "tau_s": 303.882786471239
+  },
+  {
+   "case": "L3B MCTS",
+   "B_GB": 0.25,
+   "sim_GB": 125.46348416,
+   "pred_GB": 125.26896144,
+   "lambda_MBps": 48.955101638321345,
+   "tau_s": 5.106720068666013
+  },
+  {
+   "case": "L3B MCTS",
+   "B_GB": 1,
+   "sim_GB": 110.85409384,
+   "pred_GB": 112.04692184,
+   "lambda_MBps": 48.955101638321345,
+   "tau_s": 20.42688027466405
+  },
+  {
+   "case": "L3B MCTS",
+   "B_GB": 4,
+   "sim_GB": 65.89732408,
+   "pred_GB": 76.15564488,
+   "lambda_MBps": 48.955101638321345,
+   "tau_s": 81.7075210986562
+  },
+  {
+   "case": "L3B MCTS",
+   "B_GB": 16,
+   "sim_GB": 0.0,
+   "pred_GB": 18.75859664,
+   "lambda_MBps": 48.955101638321345,
+   "tau_s": 326.8300843946248
+  },
+  {
+   "case": "L3B BFS",
+   "B_GB": 0.25,
+   "sim_GB": 33.84144792,
+   "pred_GB": 33.88732592,
+   "lambda_MBps": 18.648802761844884,
+   "tau_s": 13.405686316308493
+  },
+  {
+   "case": "L3B BFS",
+   "B_GB": 1,
+   "sim_GB": 28.6921012,
+   "pred_GB": 29.53258616,
+   "lambda_MBps": 18.648802761844884,
+   "tau_s": 53.622745265233974
+  },
+  {
+   "case": "L3B BFS",
+   "B_GB": 4,
+   "sim_GB": 14.03316264,
+   "pred_GB": 17.59696568,
+   "lambda_MBps": 18.648802761844884,
+   "tau_s": 214.4909810609359
+  },
+  {
+   "case": "L3B BFS",
+   "B_GB": 16,
+   "sim_GB": 0.0,
+   "pred_GB": 0.0,
+   "lambda_MBps": 18.648802761844884,
+   "tau_s": 857.9639242437436
+  },
+  {
+   "case": "Llama-8B MCTS",
+   "B_GB": 0.25,
+   "sim_GB": 188.462661632,
+   "pred_GB": 188.036939776,
+   "lambda_MBps": 31.10996222544918,
+   "tau_s": 8.036011043288573
+  },
+  {
+   "case": "Llama-8B MCTS",
+   "B_GB": 1,
+   "sim_GB": 171.679154176,
+   "pred_GB": 171.36877568,
+   "lambda_MBps": 31.10996222544918,
+   "tau_s": 32.14404417315429
+  },
+  {
+   "case": "Llama-8B MCTS",
+   "B_GB": 4,
+   "sim_GB": 121.70821632,
+   "pred_GB": 128.704315392,
+   "lambda_MBps": 31.10996222544918,
+   "tau_s": 128.57617669261717
+  },
+  {
+   "case": "Llama-8B MCTS",
+   "B_GB": 16,
+   "sim_GB": 15.397289984,
+   "pred_GB": 55.492739072,
+   "lambda_MBps": 31.10996222544918,
+   "tau_s": 514.3047067704687
+  },
+  {
+   "case": "Llama-8B BFS",
+   "B_GB": 0.25,
+   "sim_GB": 37.216059392,
+   "pred_GB": 37.249613824,
+   "lambda_MBps": 11.183054988211202,
+   "tau_s": 22.35525089195587
+  },
+  {
+   "case": "Llama-8B BFS",
+   "B_GB": 1,
+   "sim_GB": 31.832670208,
+   "pred_GB": 31.880904704,
+   "lambda_MBps": 11.183054988211202,
+   "tau_s": 89.42100356782348
+  },
+  {
+   "case": "Llama-8B BFS",
+   "B_GB": 4,
+   "sim_GB": 15.212740608,
+   "pred_GB": 19.396558848,
+   "lambda_MBps": 11.183054988211202,
+   "tau_s": 357.6840142712939
+  },
+  {
+   "case": "Llama-8B BFS",
+   "B_GB": 16,
+   "sim_GB": 0.0,
+   "pred_GB": 1.019215872,
+   "lambda_MBps": 11.183054988211202,
+   "tau_s": 1430.7360570851756
+  }
+ ],
+ "C": {
+  "16": {
+   "peak_tok_p50": 14809.0,
+   "peak_tok_max": 46760.0,
+   "x8_GB": 2.628182848,
+   "batch": 128,
+   "rounds_x": 1.0
+  },
+  "8": {
+   "peak_tok_p50": 8070.5,
+   "peak_tok_max": 27628.0,
+   "x8_GB": 1.432287776,
+   "batch": 64,
+   "rounds_x": 1.907142857142857
+  },
+  "4": {
+   "peak_tok_p50": 4417.0,
+   "peak_tok_max": 15719.0,
+   "x8_GB": 0.783893824,
+   "batch": 32,
+   "rounds_x": 3.6326923076923077
+  },
+  "2": {
+   "peak_tok_p50": 2848.5,
+   "peak_tok_max": 8106.0,
+   "x8_GB": 0.505528992,
+   "batch": 16,
+   "rounds_x": 6.589473684210526
+  },
+  "1": {
+   "peak_tok_p50": 2011.5,
+   "peak_tok_max": 4792.0,
+   "x8_GB": 0.356984928,
+   "batch": 8,
+   "rounds_x": 11.647619047619047
+  }
+ },
+ "D": [
+  {
+   "case": "gemma MCTS (2 GiB pool)",
+   "policy": "no SSD (DRAM + drop)",
+   "host_GB": 0.0,
+   "recomputed": 0.3239902586959518,
+   "cost_usd": 0.0014258688888888886,
+   "x_oracle": null
+  },
+  {
+   "case": "gemma MCTS (2 GiB pool)",
+   "policy": "write-back (alive)",
+   "host_GB": 9.521017856,
+   "recomputed": 0.001286587327114828,
+   "cost_usd": 0.0011957894542222222,
+   "x_oracle": null
+  },
+  {
+   "case": "gemma MCTS (2 GiB pool)",
+   "policy": "frozen GBDT p>=0.1",
+   "host_GB": 0.473140352,
+   "recomputed": 0.07852777650140146,
+   "cost_usd": 0.00040474032177777766,
+   "x_oracle": null
+  },
+  {
+   "case": "gemma MCTS (2 GiB pool)",
+   "policy": "online table p>=0.1",
+   "host_GB": 1.740290432,
+   "recomputed": 0.07315167945595735,
+   "cost_usd": 0.0005394740817777778,
+   "x_oracle": null
+  },
+  {
+   "case": "gemma MCTS (2 GiB pool)",
+   "policy": "online table p>=p*",
+   "host_GB": 0.113227136,
+   "recomputed": 0.15507972246473373,
+   "cost_usd": 0.0006966533919999998,
+   "x_oracle": null
+  },
+  {
+   "case": "gemma MCTS (2 GiB pool)",
+   "policy": "GBDT+online calib p>=0.1",
+   "host_GB": 0.469590912,
+   "recomputed": 0.07907917107016496,
+   "cost_usd": 0.00040672330844444436,
+   "x_oracle": null
+  },
+  {
+   "case": "gemma MCTS (2 GiB pool)",
+   "policy": "GBDT+online calib p>=p*",
+   "host_GB": 0.0,
+   "recomputed": 0.1309562100813307,
+   "cost_usd": 0.0005763333333333332,
+   "x_oracle": null
+  },
+  {
+   "case": "gemma MCTS (2 GiB pool)",
+   "policy": "oracle",
+   "host_GB": 0.0,
+   "recomputed": 0.0,
+   "cost_usd": 0.0,
+   "x_oracle": null
+  },
+  {
+   "case": "gemma best-first (2 GiB)",
+   "policy": "no SSD (DRAM + drop)",
+   "host_GB": 0.0,
+   "recomputed": 0.05136986301369863,
+   "cost_usd": 3.0333333333333324e-06,
+   "x_oracle": null
+  },
+  {
+   "case": "gemma best-first (2 GiB)",
+   "policy": "write-back (alive)",
+   "host_GB": 1.449236352,
+   "recomputed": 0.0,
+   "cost_usd": 0.00018115454400000002,
+   "x_oracle": null
+  },
+  {
+   "case": "gemma best-first (2 GiB)",
+   "policy": "frozen GBDT p>=0.1",
+   "host_GB": 0.0,
+   "recomputed": 0.3767123287671233,
+   "cost_usd": 2.224444444444444e-05,
+   "x_oracle": null
+  },
+  {
+   "case": "gemma best-first (2 GiB)",
+   "policy": "online table p>=0.1",
+   "host_GB": 0.0,
+   "recomputed": 0.9657534246575342,
+   "cost_usd": 5.7026666666666654e-05,
+   "x_oracle": null
+  },
+  {
+   "case": "gemma best-first (2 GiB)",
+   "policy": "online table p>=p*",
+   "host_GB": 0.0,
+   "recomputed": 1.0,
+   "cost_usd": 5.9048888888888874e-05,
+   "x_oracle": null
+  },
+  {
+   "case": "gemma best-first (2 GiB)",
+   "policy": "GBDT+online calib p>=0.1",
+   "host_GB": 0.0,
+   "recomputed": 0.4863013698630137,
+   "cost_usd": 2.8715555555555548e-05,
+   "x_oracle": null
+  },
+  {
+   "case": "gemma best-first (2 GiB)",
+   "policy": "GBDT+online calib p>=p*",
+   "host_GB": 0.0,
+   "recomputed": 0.660958904109589,
+   "cost_usd": 3.902888888888888e-05,
+   "x_oracle": null
+  },
+  {
+   "case": "gemma best-first (2 GiB)",
+   "policy": "oracle",
+   "host_GB": 0.0,
+   "recomputed": 0.0,
+   "cost_usd": 0.0,
+   "x_oracle": null
+  },
+  {
+   "case": "gemma beam (2 GiB pool)",
+   "policy": "no SSD (DRAM + drop)",
+   "host_GB": 0.0,
+   "recomputed": 0.0,
+   "cost_usd": 0.0,
+   "x_oracle": null
+  },
+  {
+   "case": "gemma beam (2 GiB pool)",
+   "policy": "write-back (alive)",
+   "host_GB": 0.0,
+   "recomputed": 0.0,
+   "cost_usd": 0.0,
+   "x_oracle": null
+  },
+  {
+   "case": "gemma beam (2 GiB pool)",
+   "policy": "frozen GBDT p>=0.1",
+   "host_GB": 0.0,
+   "recomputed": 0.0,
+   "cost_usd": 0.0,
+   "x_oracle": null
+  },
+  {
+   "case": "gemma beam (2 GiB pool)",
+   "policy": "online table p>=0.1",
+   "host_GB": 0.0,
+   "recomputed": 0.0,
+   "cost_usd": 0.0,
+   "x_oracle": null
+  },
+  {
+   "case": "gemma beam (2 GiB pool)",
+   "policy": "online table p>=p*",
+   "host_GB": 0.0,
+   "recomputed": 0.0,
+   "cost_usd": 0.0,
+   "x_oracle": null
+  },
+  {
+   "case": "gemma beam (2 GiB pool)",
+   "policy": "GBDT+online calib p>=0.1",
+   "host_GB": 0.0,
+   "recomputed": 0.0,
+   "cost_usd": 0.0,
+   "x_oracle": null
+  },
+  {
+   "case": "gemma beam (2 GiB pool)",
+   "policy": "GBDT+online calib p>=p*",
+   "host_GB": 0.0,
+   "recomputed": 0.0,
+   "cost_usd": 0.0,
+   "x_oracle": null
+  },
+  {
+   "case": "gemma beam (2 GiB pool)",
+   "policy": "oracle",
+   "host_GB": 0.0,
+   "recomputed": 0.0,
+   "cost_usd": 0.0,
+   "x_oracle": null
+  },
+  {
+   "case": "gemma beam (0.4 GiB pool)",
+   "policy": "no SSD (DRAM + drop)",
+   "host_GB": 0.0,
+   "recomputed": 0.07076434565661148,
+   "cost_usd": 0.00012618666666666664,
+   "x_oracle": null
+  },
+  {
+   "case": "gemma beam (0.4 GiB pool)",
+   "policy": "write-back (alive)",
+   "host_GB": 0.0,
+   "recomputed": 0.07076434565661148,
+   "cost_usd": 0.00012618666666666664,
+   "x_oracle": null
+  },
+  {
+   "case": "gemma beam (0.4 GiB pool)",
+   "policy": "frozen GBDT p>=0.1",
+   "host_GB": 0.0,
+   "recomputed": 0.1248582444998866,
+   "cost_usd": 0.00022264666666666662,
+   "x_oracle": null
+  },
+  {
+   "case": "gemma beam (0.4 GiB pool)",
+   "policy": "online table p>=0.1",
+   "host_GB": 0.0,
+   "recomputed": 0.10569290088455432,
+   "cost_usd": 0.00018847111111111107,
+   "x_oracle": null
+  },
+  {
+   "case": "gemma beam (0.4 GiB pool)",
+   "policy": "online table p>=p*",
+   "host_GB": 0.0,
+   "recomputed": 0.14878657291902925,
+   "cost_usd": 0.0002653155555555555,
+   "x_oracle": null
+  },
+  {
+   "case": "gemma beam (0.4 GiB pool)",
+   "policy": "GBDT+online calib p>=0.1",
+   "host_GB": 0.0,
+   "recomputed": 0.1325697437060558,
+   "cost_usd": 0.0002363977777777777,
+   "x_oracle": null
+  },
+  {
+   "case": "gemma beam (0.4 GiB pool)",
+   "policy": "GBDT+online calib p>=p*",
+   "host_GB": 0.0,
+   "recomputed": 0.20117940576094354,
+   "cost_usd": 0.0003587422222222221,
+   "x_oracle": null
+  },
+  {
+   "case": "gemma beam (0.4 GiB pool)",
+   "policy": "oracle",
+   "host_GB": 0.0,
+   "recomputed": 0.0,
+   "cost_usd": 0.0,
+   "x_oracle": null
+  },
+  {
+   "case": "gemma best-of-N (2 GiB)",
+   "policy": "no SSD (DRAM + drop)",
+   "host_GB": 0.0,
+   "recomputed": 0.10870409885665148,
+   "cost_usd": 0.0069022488888888876,
+   "x_oracle": 4.680572171522567
+  },
+  {
+   "case": "gemma best-of-N (2 GiB)",
+   "policy": "write-back (alive)",
+   "host_GB": 12.003496192,
+   "recomputed": 0.0010000318481480303,
+   "cost_usd": 0.0015639348017777777,
+   "x_oracle": 1.0605398079835264
+  },
+  {
+   "case": "gemma best-of-N (2 GiB)",
+   "policy": "frozen GBDT p>=0.1",
+   "host_GB": 0.0,
+   "recomputed": 0.7853402974617026,
+   "cost_usd": 0.04986577555555554,
+   "x_oracle": 33.815118106280856
+  },
+  {
+   "case": "gemma best-of-N (2 GiB)",
+   "policy": "online table p>=0.1",
+   "host_GB": 12.003496192,
+   "recomputed": 0.007159463677187171,
+   "cost_usd": 0.0019550325795555552,
+   "x_oracle": 1.3257521184172731
+  },
+  {
+   "case": "gemma best-of-N (2 GiB)",
+   "policy": "online table p>=p*",
+   "host_GB": 12.003496192,
+   "recomputed": 0.014882639574508742,
+   "cost_usd": 0.0024454214684444444,
+   "x_oracle": 1.6582959926684813
+  },
+  {
+   "case": "gemma best-of-N (2 GiB)",
+   "policy": "GBDT+online calib p>=0.1",
+   "host_GB": 12.003496192,
+   "recomputed": 0.005968342940857989,
+   "cost_usd": 0.0018794014684444444,
+   "x_oracle": 1.274464939460592
+  },
+  {
+   "case": "gemma best-of-N (2 GiB)",
+   "policy": "GBDT+online calib p>=p*",
+   "host_GB": 12.001366528,
+   "recomputed": 0.01452912513137361,
+   "cost_usd": 0.002422708593777778,
+   "x_oracle": 1.6428938750671853
+  },
+  {
+   "case": "gemma best-of-N (2 GiB)",
+   "policy": "oracle",
+   "host_GB": 11.797273728,
+   "recomputed": 0.0,
+   "cost_usd": 0.0014746592160000001,
+   "x_oracle": 1.0
+  },
+  {
+   "case": "gemma best-of-N (0.4 GiB)",
+   "policy": "no SSD (DRAM + drop)",
+   "host_GB": 0.0,
+   "recomputed": 0.5579396725211712,
+   "cost_usd": 0.07815423777777776,
+   "x_oracle": 4.730993119645867
+  },
+  {
+   "case": "gemma best-of-N (0.4 GiB)",
+   "policy": "write-back (alive)",
+   "host_GB": 142.683583616,
+   "recomputed": 0.0012141143317462746,
+   "cost_usd": 0.01800551684088889,
+   "x_oracle": 1.0899469908736565
+  },
+  {
+   "case": "gemma best-of-N (0.4 GiB)",
+   "policy": "frozen GBDT p>=0.1",
+   "host_GB": 0.0,
+   "recomputed": 0.7462140132758566,
+   "cost_usd": 0.10452704888888886,
+   "x_oracle": 6.327446382579019
+  },
+  {
+   "case": "gemma best-of-N (0.4 GiB)",
+   "policy": "online table p>=0.1",
+   "host_GB": 142.683583616,
+   "recomputed": 0.0012141143317462746,
+   "cost_usd": 0.01800551684088889,
+   "x_oracle": 1.0899469908736565
+  },
+  {
+   "case": "gemma best-of-N (0.4 GiB)",
+   "policy": "online table p>=p*",
+   "host_GB": 142.683583616,
+   "recomputed": 0.0012198889540137956,
+   "cost_usd": 0.018006325729777777,
+   "x_oracle": 1.0899959562001276
+  },
+  {
+   "case": "gemma best-of-N (0.4 GiB)",
+   "policy": "GBDT+online calib p>=0.1",
+   "host_GB": 142.683583616,
+   "recomputed": 0.0020110122046641623,
+   "cost_usd": 0.018117143507555555,
+   "x_oracle": 1.0967042059266727
+  },
+  {
+   "case": "gemma best-of-N (0.4 GiB)",
+   "policy": "GBDT+online calib p>=p*",
+   "host_GB": 142.67683968,
+   "recomputed": 0.002383475340919262,
+   "cost_usd": 0.018168473848888887,
+   "x_oracle": 1.0998114397579022
+  },
+  {
+   "case": "gemma best-of-N (0.4 GiB)",
+   "policy": "oracle",
+   "host_GB": 132.157009408,
+   "recomputed": 0.0,
+   "cost_usd": 0.016519626176,
+   "x_oracle": 1.0
+  },
+  {
+   "case": "L3B MCTS",
+   "policy": "no SSD (DRAM + drop)",
+   "host_GB": 0.0,
+   "recomputed": 0.782826261008807,
+   "cost_usd": 0.004428990222222221,
+   "x_oracle": 0.9697969043997439
+  },
+  {
+   "case": "L3B MCTS",
+   "policy": "write-back (alive)",
+   "host_GB": 110.85409384,
+   "recomputed": 0.0003717259521903237,
+   "cost_usd": 0.013858864841111112,
+   "x_oracle": 3.03461591627999
+  },
+  {
+   "case": "L3B MCTS",
+   "policy": "frozen GBDT p>=0.1",
+   "host_GB": 73.65988168,
+   "recomputed": 0.024476724236532084,
+   "cost_usd": 0.009345966987777777,
+   "x_oracle": 2.0464461194546124
+  },
+  {
+   "case": "L3B MCTS",
+   "policy": "online table p>=0.1",
+   "host_GB": 97.95320024,
+   "recomputed": 0.014668877959510466,
+   "cost_usd": 0.01232714203,
+   "x_oracle": 2.699221172538897
+  },
+  {
+   "case": "L3B MCTS",
+   "policy": "online table p>=p*",
+   "host_GB": 0.0,
+   "recomputed": 1.0,
+   "cost_usd": 0.005657692444444444,
+   "x_oracle": 1.2388405355103862
+  },
+  {
+   "case": "L3B MCTS",
+   "policy": "GBDT+online calib p>=0.1",
+   "host_GB": 74.97199248,
+   "recomputed": 0.025935033741278736,
+   "cost_usd": 0.009518231504444445,
+   "x_oracle": 2.0841661383797008
+  },
+  {
+   "case": "L3B MCTS",
+   "policy": "GBDT+online calib p>=p*",
+   "host_GB": 0.0,
+   "recomputed": 1.0,
+   "cost_usd": 0.005657692444444444,
+   "x_oracle": 1.2388405355103862
+  },
+  {
+   "case": "L3B MCTS",
+   "policy": "oracle",
+   "host_GB": 36.53540408,
+   "recomputed": 0.0,
+   "cost_usd": 0.00456692551,
+   "x_oracle": 1.0
+  },
+  {
+   "case": "L3B BFS",
+   "policy": "no SSD (DRAM + drop)",
+   "host_GB": 0.0,
+   "recomputed": 0.3644859813084112,
+   "cost_usd": 0.00013249599999999999,
+   "x_oracle": null
+  },
+  {
+   "case": "L3B BFS",
+   "policy": "write-back (alive)",
+   "host_GB": 28.6921012,
+   "recomputed": 0.0,
+   "cost_usd": 0.00358651265,
+   "x_oracle": null
+  },
+  {
+   "case": "L3B BFS",
+   "policy": "frozen GBDT p>=0.1",
+   "host_GB": 7.74787664,
+   "recomputed": 0.22874944370271474,
+   "cost_usd": 0.0010516383577777778,
+   "x_oracle": null
+  },
+  {
+   "case": "L3B BFS",
+   "policy": "online table p>=0.1",
+   "host_GB": 2.28105416,
+   "recomputed": 0.5300400534045394,
+   "cost_usd": 0.0004778091033333333,
+   "x_oracle": null
+  },
+  {
+   "case": "L3B BFS",
+   "policy": "online table p>=p*",
+   "host_GB": 0.0,
+   "recomputed": 1.0,
+   "cost_usd": 0.0003635146666666666,
+   "x_oracle": null
+  },
+  {
+   "case": "L3B BFS",
+   "policy": "GBDT+online calib p>=0.1",
+   "host_GB": 5.29799144,
+   "recomputed": 0.3560302625723186,
+   "cost_usd": 0.0007916711522222222,
+   "x_oracle": null
+  },
+  {
+   "case": "L3B BFS",
+   "policy": "GBDT+online calib p>=p*",
+   "host_GB": 0.0,
+   "recomputed": 1.0,
+   "cost_usd": 0.0003635146666666666,
+   "x_oracle": null
+  },
+  {
+   "case": "L3B BFS",
+   "policy": "oracle",
+   "host_GB": 0.0,
+   "recomputed": 0.0,
+   "cost_usd": 0.0,
+   "x_oracle": null
+  },
+  {
+   "case": "Llama-8B MCTS",
+   "policy": "no SSD (DRAM + drop)",
+   "host_GB": 0.0,
+   "recomputed": 0.8269427972713898,
+   "cost_usd": 0.015002866666666663,
+   "x_oracle": 1.9198723398144844
+  },
+  {
+   "case": "Llama-8B MCTS",
+   "policy": "write-back (alive)",
+   "host_GB": 171.679154176,
+   "recomputed": 0.0001560479736055999,
+   "cost_usd": 0.02146272538311111,
+   "x_oracle": 2.746521295934728
+  },
+  {
+   "case": "Llama-8B MCTS",
+   "policy": "frozen GBDT p>=0.1",
+   "host_GB": 105.52868864,
+   "recomputed": 0.03011725890588078,
+   "cost_usd": 0.013737490524444444,
+   "x_oracle": 1.7579459087604015
+  },
+  {
+   "case": "Llama-8B MCTS",
+   "policy": "online table p>=0.1",
+   "host_GB": 152.622333952,
+   "recomputed": 0.009050782469124793,
+   "cost_usd": 0.019241996188444445,
+   "x_oracle": 2.4623411689106236
+  },
+  {
+   "case": "Llama-8B MCTS",
+   "policy": "online table p>=p*",
+   "host_GB": 55.863934976,
+   "recomputed": 0.24080431584109857,
+   "cost_usd": 0.011351800760888889,
+   "x_oracle": 1.4526562671077705
+  },
+  {
+   "case": "Llama-8B MCTS",
+   "policy": "GBDT+online calib p>=0.1",
+   "host_GB": 111.488794624,
+   "recomputed": 0.027598198760533238,
+   "cost_usd": 0.014436801550222221,
+   "x_oracle": 1.8474346661524141
+  },
+  {
+   "case": "Llama-8B MCTS",
+   "policy": "GBDT+online calib p>=p*",
+   "host_GB": 50.470060032,
+   "recomputed": 0.24203040706228543,
+   "cost_usd": 0.010699810837333332,
+   "x_oracle": 1.3692230507843073
+  },
+  {
+   "case": "Llama-8B MCTS",
+   "policy": "oracle",
+   "host_GB": 62.51610112,
+   "recomputed": 0.0,
+   "cost_usd": 0.00781451264,
+   "x_oracle": 1.0
+  },
+  {
+   "case": "Llama-8B BFS",
+   "policy": "no SSD (DRAM + drop)",
+   "host_GB": 0.0,
+   "recomputed": 0.4892623716153128,
+   "cost_usd": 0.00042385777777777765,
+   "x_oracle": null
+  },
+  {
+   "case": "Llama-8B BFS",
+   "policy": "write-back (alive)",
+   "host_GB": 31.832670208,
+   "recomputed": 0.0,
+   "cost_usd": 0.003979083776,
+   "x_oracle": null
+  },
+  {
+   "case": "Llama-8B BFS",
+   "policy": "frozen GBDT p>=0.1",
+   "host_GB": 5.67279616,
+   "recomputed": 0.4098972922502334,
+   "cost_usd": 0.0010642017422222221,
+   "x_oracle": null
+  },
+  {
+   "case": "Llama-8B BFS",
+   "policy": "online table p>=0.1",
+   "host_GB": 15.365832704,
+   "recomputed": 0.36507936507936506,
+   "cost_usd": 0.0022370046435555555,
+   "x_oracle": null
+  },
+  {
+   "case": "Llama-8B BFS",
+   "policy": "online table p>=p*",
+   "host_GB": 0.0,
+   "recomputed": 0.9780578898225957,
+   "cost_usd": 0.0008473111111111109,
+   "x_oracle": null
+  },
+  {
+   "case": "Llama-8B BFS",
+   "policy": "GBDT+online calib p>=0.1",
+   "host_GB": 14.96317952,
+   "recomputed": 0.22969187675070027,
+   "cost_usd": 0.002069384106666667,
+   "x_oracle": null
+  },
+  {
+   "case": "Llama-8B BFS",
+   "policy": "GBDT+online calib p>=p*",
+   "host_GB": 0.0,
+   "recomputed": 0.9878618113912232,
+   "cost_usd": 0.0008558044444444442,
+   "x_oracle": null
+  },
+  {
+   "case": "Llama-8B BFS",
+   "policy": "oracle",
+   "host_GB": 0.0,
+   "recomputed": 0.0,
+   "cost_usd": 0.0,
+   "x_oracle": null
+  }
+ ]
+}

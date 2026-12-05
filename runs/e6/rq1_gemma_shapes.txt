@@ -1,0 +1,11 @@
+
+== gemma_4_e4b_it_math500_l5_beam_k8_hard: 8012 requests, 8042 nodes; prefill rate None tok/s from --prefill-tok-s (assumed); 22184 B/token
+  pool   18720 tok (Pi 1.32): evicted 15.371 GB, re-materialised 3.13 GB -> F1 0.2036, F2 0.7929, F3 None, pause s p10/p50/p90 [0.0, 1.6, 11.0], F4 >T* {'60.0': 0.0, '360.0': 0.0, '1800.0': 0.0}, overflow 0
+  pool   96768 tok (Pi 0.25): evicted 10.503 GB, re-materialised 0.0 GB -> F1 0.0, F2 None, F3 None, pause s p10/p50/p90 [], F4 >T* {'60.0': None, '360.0': None, '1800.0': None}, overflow 0
+  unbounded: replay prefix hits 7673296 vs vLLM cached_tokens 7489088 (2.5% apart; OK at <=5%)
+
+== gemma_4_e4b_it_math500_l5_bon_k8_hard: 11202 requests, 11242 nodes; prefill rate None tok/s from --prefill-tok-s (assumed); 22184 B/token
+  pool   18720 tok (Pi 8.73): evicted 266.062 GB, re-materialised 245.865 GB -> F1 0.9241, F2 0.9816, F3 None, pause s p10/p50/p90 [5.1, 30.2, 62.9], F4 >T* {'60.0': 0.1198, '360.0': 0.0, '1800.0': 0.0}, overflow 577688
+  pool   96768 tok (Pi 1.69): evicted 129.809 GB, re-materialised 111.449 GB -> F1 0.8586, F2 0.9902, F3 None, pause s p10/p50/p90 [0.1, 12.1, 49.1], F4 >T* {'60.0': 0.0459, '360.0': 0.0, '1800.0': 0.0}, overflow 889
+  unbounded: replay prefix hits 14047984 vs vLLM cached_tokens 13041344 (7.7% apart; CHECK at <=5%)
+-> ../runs/e6/rq1_gemma_shapes.json, ../runs/e6/rq1_gemma_shapes_spans.csv (257771 spans)

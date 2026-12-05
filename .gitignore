@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.bak*
+.venv/
+logs/
+scratch/
+tokenizers/
+# raw traces and large span tables (kept outside git)
+runs/*/*/
+runs/**/*_spans.csv
+runs/**/*.pkl
+*.lcp
+*.lcp.zst

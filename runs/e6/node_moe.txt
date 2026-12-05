@@ -1,0 +1,74 @@
+
+=== W1 MCTS (mcts): 5142 nodes, 4814 node activations, 1714 iterations
+  1. never on a later expansion path (used once): 66.3% of node tokens
+     skew: top 1% of nodes carry 24.1% of activated KV, top 10% carry 74.8%
+     by tree level (nodes, share ever re-activated, mean activations): L1 150 95% 11.1; L2 429 87% 3.5; L3 1125 61% 1.0; L4 2070 21% 0.2; L5 1287 2% 0.0; L6 81 0% 0.0
+     reuse distance (iterations between activations of a node) p50 4, p90 15
+     temporal locality: 9.9% of an iteration's path KV was on the previous path; P(node active again next iteration) 10.2%
+  2. router replay: next path predicted exactly in 97.3% of 1714 iterations
+  3. look-ahead H iterations (byte-weighted, excl. root): router recall/precision | recency recall/precision | frequency recall (same token budget)
+     H= 1: router 99.0% / 99.2% | recency  9.9% / 10.3% | frequency 33.0%
+     H= 2: router 92.0% / 92.5% | recency 19.6% / 21.1% | frequency 40.2%
+     H= 4: router 87.3% / 89.0% | recency 29.1% / 33.4% | frequency 46.7%
+     H= 8: router 85.1% / 88.5% | recency 36.9% / 47.6% | frequency 46.3%
+     H=16: router 80.3% / 89.2% | recency 38.0% / 63.4% | frequency 41.6%
+  4. node cache per tree, hit share of requested KV tokens (root pinned):
+     C=  512 tok: LRU 15.8%, LFU 36.9%, lookahead 46.3%, Belady 46.6%
+     C= 1024 tok: LRU 31.4%, LFU 55.5%, lookahead 68.6%, Belady 70.5%
+     C= 2048 tok: LRU 50.9%, LFU 70.2%, lookahead 82.3%, Belady 87.9%
+
+=== hard MCTS (mcts): 10908 nodes, 13393 node activations, 3636 iterations
+  1. never on a later expansion path (used once): 65.9% of node tokens
+     skew: top 1% of nodes carry 32.4% of activated KV, top 10% carry 80.3%
+     by tree level (nodes, share ever re-activated, mean activations): L1 120 96% 30.0; L2 345 94% 10.1; L3 969 91% 3.3; L4 2634 57% 0.9; L5 4503 15% 0.2; L6 2064 4% 0.0; L7 249 3% 0.0; L8 24 0% 0.0
+     reuse distance (iterations between activations of a node) p50 5, p90 27
+     temporal locality: 15.5% of an iteration's path KV was on the previous path; P(node active again next iteration) 16.0%
+  2. router replay: next path predicted exactly in 96.7% of 3636 iterations
+  3. look-ahead H iterations (byte-weighted, excl. root): router recall/precision | recency recall/precision | frequency recall (same token budget)
+     H= 1: router 99.0% / 99.3% | recency 15.5% / 15.7% | frequency 33.3%
+     H= 2: router 89.2% / 89.6% | recency 19.8% / 20.3% | frequency 39.1%
+     H= 4: router 84.3% / 85.0% | recency 26.4% / 27.7% | frequency 44.5%
+     H= 8: router 82.5% / 83.8% | recency 34.3% / 37.7% | frequency 48.0%
+     H=16: router 81.0% / 84.7% | recency 40.1% / 49.2% | frequency 49.9%
+  4. node cache per tree, hit share of requested KV tokens (root pinned):
+     C=  512 tok: LRU 17.1%, LFU 29.5%, lookahead 33.0%, Belady 33.3%
+     C= 1024 tok: LRU 24.2%, LFU 47.0%, lookahead 53.9%, Belady 55.8%
+     C= 2048 tok: LRU 37.8%, LFU 62.0%, lookahead 67.3%, Belady 74.6%
+
+=== W1 BFS (bfs): 3207 nodes, 8982 node activations, 1069 iterations
+  1. never on a later expansion path (used once): 69.6% of node tokens
+     skew: top 1% of nodes carry 35.0% of activated KV, top 10% carry 90.0%
+     by tree level (nodes, share ever re-activated, mean activations): L1 150 37% 6.8; L2 168 41% 5.7; L3 207 54% 4.3; L4 336 39% 2.3; L5 396 30% 1.6; L6 357 18% 1.5; L7 195 27% 2.4; L8 156 35% 2.7; L9 162 28% 2.2; L10+ 1080 29% 2.7
+     reuse distance (iterations between activations of a node) p50 1, p90 1
+     temporal locality: 88.3% of an iteration's path KV was on the previous path; P(node active again next iteration) 89.2%
+  2. router replay: next path predicted exactly in 97.1% of 1069 iterations
+  3. look-ahead H iterations (byte-weighted, excl. root): router recall/precision | recency recall/precision | frequency recall (same token budget)
+     H= 1: router 99.8% / 99.8% | recency 88.3% / 92.1% | frequency 83.7%
+     H= 2: router 90.6% / 99.2% | recency 80.1% / 87.4% | frequency 75.8%
+     H= 4: router 76.5% / 98.9% | recency 69.3% / 81.5% | frequency 64.9%
+     H= 8: router 60.2% / 99.1% | recency 57.6% / 74.5% | frequency 52.3%
+     H=16: router 44.0% / 99.4% | recency 45.2% / 69.2% | frequency 39.1%
+  4. node cache per tree, hit share of requested KV tokens (root pinned):
+     C=  512 tok: LRU 92.2%, LFU 92.0%, lookahead 93.2%, Belady 94.2%
+     C= 1024 tok: LRU 95.2%, LFU 94.5%, lookahead 96.0%, Belady 97.7%
+     C= 2048 tok: LRU 97.9%, LFU 97.6%, lookahead 98.2%, Belady 99.4%
+
+=== hard BFS (bfs): 9786 nodes, 52233 node activations, 3262 iterations
+  1. never on a later expansion path (used once): 70.2% of node tokens
+     skew: top 1% of nodes carry 36.0% of activated KV, top 10% carry 94.7%
+     by tree level (nodes, share ever re-activated, mean activations): L1 120 35% 26.9; L2 126 47% 25.2; L3 177 50% 17.6; L4 264 42% 11.5; L5 336 40% 8.7; L6 402 35% 6.9; L7 426 33% 6.2; L8 417 40% 6.0; L9 501 41% 4.7; L10+ 7017 30% 3.8
+     reuse distance (iterations between activations of a node) p50 1, p90 1
+     temporal locality: 92.9% of an iteration's path KV was on the previous path; P(node active again next iteration) 92.6%
+  2. router replay: next path predicted exactly in 96.0% of 3262 iterations
+  3. look-ahead H iterations (byte-weighted, excl. root): router recall/precision | recency recall/precision | frequency recall (same token budget)
+     H= 1: router 99.8% / 99.8% | recency 92.9% / 94.1% | frequency 86.4%
+     H= 2: router 94.6% / 99.1% | recency 87.5% / 89.8% | frequency 81.4%
+     H= 4: router 85.3% / 98.8% | recency 79.3% / 83.5% | frequency 73.3%
+     H= 8: router 71.4% / 98.6% | recency 68.0% / 74.9% | frequency 61.6%
+     H=16: router 54.4% / 98.5% | recency 54.3% / 65.0% | frequency 47.5%
+  4. node cache per tree, hit share of requested KV tokens (root pinned):
+     C=  512 tok: LRU 93.6%, LFU 93.5%, lookahead 94.0%, Belady 94.3%
+     C= 1024 tok: LRU 94.9%, LFU 94.5%, lookahead 95.2%, Belady 95.9%
+     C= 2048 tok: LRU 97.3%, LFU 96.1%, lookahead 97.6%, Belady 98.7%
+
+-> /mnt/c/Users/Viswas/code/orchastrator/runs/e6/node_moe.json

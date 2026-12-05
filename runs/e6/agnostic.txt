@@ -1,0 +1,79 @@
+== A. regime signals an agnostic cache can measure online (first 16 requests of each tree; mean over trees)
+   run         overlap w/ prev request  new-KV share  LRU-LFU shadow hit (C=1024)
+   W1 MCTS                        6.8%         46.4%                       -12.6%
+   hard MCTS                      8.5%         42.5%                       -20.6%
+   W1 BFS                        65.0%         26.6%                        -0.2%
+   hard BFS                      80.5%         15.2%                        +0.4%
+   W1 DFS                        69.8%         24.1%                        +0.0%
+   one threshold on overlap (> 0.38 = best-first-like) labels 96.1% of MCTS/BFS trees correctly
+
+== B. P(node reused within 8 iterations), agnostic features only (aware = + N, Q, PRM value)
+   W1 MCTS      62004 rows, 20.6% positive | GBDT agnostic AUC 0.891, +aware 0.897 | best single features: depth 0.84, sib_hit 0.76, ctx_tok 0.75, parent_idle 0.70, hits 0.69, tree_it 0.68
+   hard MCTS   292917 rows, 12.6% positive | GBDT agnostic AUC 0.893, +aware 0.897 | best single features: depth 0.83, sib_hit 0.78, ctx_tok 0.73, hits 0.73, parent_idle 0.72, kids_hit 0.70
+   W1 BFS       32154 rows, 18.6% positive | GBDT agnostic AUC 0.923, +aware 0.913 | best single features: idle 0.90, hits 0.84, kids_hit 0.79, n_kids 0.78, parent_idle 0.75, tree_it 0.58
+   hard BFS    266469 rows, 12.3% positive | GBDT agnostic AUC 0.957, +aware 0.957 | best single features: idle 0.94, hits 0.88, parent_idle 0.85, kids_hit 0.83, n_kids 0.79, tree_it 0.61
+   W1 DFS        7506 rows, 29.0% positive | GBDT agnostic AUC 0.934, +aware 0.938 | best single features: idle 0.91, hits 0.90, n_kids 0.89, sib_hit 0.86, kids_hit 0.86, parent_idle 0.53
+   transfer (trained only on the OTHER runs, agnostic features):
+     -> W1 MCTS    AUC 0.895
+     -> hard MCTS  AUC 0.860
+     -> W1 BFS     AUC 0.935
+     -> hard BFS   AUC 0.949
+     -> W1 DFS     AUC 0.965
+
+== C. node cache per tree, hit share of requested KV tokens (root pinned)
+   learned-oof: trained on other problems of the same run; learned-xfer: trained only on other runs
+   W1 MCTS    C=  512: LRU 15.1%, LFU 37.0%, LeCaR 28.5%, learned-oof 42.1%, learned-xfer 42.3%, Belady 46.6% | router look-ahead (algorithm-aware) 46.3%
+   W1 MCTS    C= 1024: LRU 31.5%, LFU 55.9%, LeCaR 46.3%, learned-oof 64.1%, learned-xfer 65.2%, Belady 70.4% | router look-ahead (algorithm-aware) 68.6%
+   W1 MCTS    C= 2048: LRU 50.6%, LFU 70.3%, LeCaR 63.2%, learned-oof 81.0%, learned-xfer 82.1%, Belady 87.9% | router look-ahead (algorithm-aware) 82.3%
+   hard MCTS  C=  512: LRU 16.8%, LFU 29.5%, LeCaR 24.7%, learned-oof 31.1%, learned-xfer 30.8%, Belady 33.3% | router look-ahead (algorithm-aware) 33.0%
+   hard MCTS  C= 1024: LRU 24.6%, LFU 47.0%, LeCaR 40.6%, learned-oof 51.2%, learned-xfer 50.4%, Belady 55.9% | router look-ahead (algorithm-aware) 53.9%
+   hard MCTS  C= 2048: LRU 37.8%, LFU 62.0%, LeCaR 55.3%, learned-oof 68.1%, learned-xfer 67.5%, Belady 74.6% | router look-ahead (algorithm-aware) 67.3%
+   W1 BFS     C=  512: LRU 92.2%, LFU 92.0%, LeCaR 92.1%, learned-oof 92.4%, learned-xfer 92.4%, Belady 94.2% | router look-ahead (algorithm-aware) 93.2%
+   W1 BFS     C= 1024: LRU 95.3%, LFU 94.7%, LeCaR 95.2%, learned-oof 95.4%, learned-xfer 95.3%, Belady 97.7% | router look-ahead (algorithm-aware) 96.0%
+   W1 BFS     C= 2048: LRU 97.9%, LFU 97.6%, LeCaR 98.2%, learned-oof 98.0%, learned-xfer 98.4%, Belady 99.4% | router look-ahead (algorithm-aware) 98.2%
+   hard BFS   C=  512: LRU 93.6%, LFU 93.5%, LeCaR 93.6%, learned-oof 93.7%, learned-xfer 93.6%, Belady 94.3% | router look-ahead (algorithm-aware) 94.0%
+   hard BFS   C= 1024: LRU 94.9%, LFU 94.5%, LeCaR 94.9%, learned-oof 95.2%, learned-xfer 94.9%, Belady 95.9% | router look-ahead (algorithm-aware) 95.2%
+   hard BFS   C= 2048: LRU 97.2%, LFU 96.1%, LeCaR 97.2%, learned-oof 97.5%, learned-xfer 97.2%, Belady 98.7% | router look-ahead (algorithm-aware) 97.6%
+   W1 DFS     C=  512: LRU 95.2%, LFU 95.0%, LeCaR 95.1%, learned-oof 95.3%, learned-xfer 94.9%, Belady 96.3%
+   W1 DFS     C= 1024: LRU 98.4%, LFU 98.3%, LeCaR 98.4%, learned-oof 98.2%, learned-xfer 98.0%, Belady 98.6%
+   W1 DFS     C= 2048: LRU 99.6%, LFU 99.6%, LeCaR 99.6%, learned-oof 99.6%, learned-xfer 99.6%, Belady 99.7%
+
+== D. SSD admission at eviction (memory: LRU node cache, C=1024 tokens per tree); learned = other-runs model
+   run        rule               written never read  needed but dropped  (tokens; share of needed)
+   W1 MCTS    all                 533974        58%         0 ( 0.0%)
+   W1 MCTS    hits>=1             220626        41%     97509 (29.4%)
+   W1 MCTS    learned p>=0.05     306870        34%     23886 ( 7.2%)
+   W1 MCTS    learned p>=0.1      259064        27%     37981 (11.5%)
+   W1 MCTS    learned p>=0.2      207570        22%     65138 (19.7%)
+   W1 MCTS    learned p>=0.3      173521        19%     86978 (26.3%)
+   W1 MCTS    oracle              226931         0%         0 ( 0.0%)
+   hard MCTS  all                1556112        50%         0 ( 0.0%)
+   hard MCTS  hits>=1             768988        33%    262444 (25.5%)
+   hard MCTS  learned p>=0.05     629722        16%    248864 (24.1%)
+   hard MCTS  learned p>=0.1      507238        11%    323775 (31.4%)
+   hard MCTS  learned p>=0.2      370038         8%    435565 (42.3%)
+   hard MCTS  learned p>=0.3      276173         5%    516153 (50.1%)
+   hard MCTS  oracle              777459         0%         0 ( 0.0%)
+   W1 BFS     all                 147201        82%         0 ( 0.0%)
+   W1 BFS     hits>=1              32120        71%     16870 ( 3.0%)
+   W1 BFS     learned p>=0.05     115367        79%      1541 ( 0.3%)
+   W1 BFS     learned p>=0.1       78917        74%      5638 ( 1.0%)
+   W1 BFS     learned p>=0.2       44713        67%     11434 ( 2.0%)
+   W1 BFS     learned p>=0.3       21835        64%     18451 ( 3.3%)
+   W1 BFS     oracle               26286         0%         0 ( 0.0%)
+   hard BFS   all                 639243        75%         0 ( 0.0%)
+   hard BFS   hits>=1             168553        68%    103514 ( 3.3%)
+   hard BFS   learned p>=0.05     450128        70%     21468 ( 0.7%)
+   hard BFS   learned p>=0.1      284727        65%     58655 ( 1.9%)
+   hard BFS   learned p>=0.2      144481        58%     96024 ( 3.1%)
+   hard BFS   learned p>=0.3       73725        53%    122927 ( 4.0%)
+   hard BFS   oracle              157413         0%         0 ( 0.0%)
+   W1 DFS     all                  52595        91%         0 ( 0.0%)
+   W1 DFS     hits>=1               1365       100%      4533 ( 1.6%)
+   W1 DFS     learned p>=0.05      42673        90%       311 ( 0.1%)
+   W1 DFS     learned p>=0.1       33120        87%       311 ( 0.1%)
+   W1 DFS     learned p>=0.2       18191        79%       739 ( 0.3%)
+   W1 DFS     learned p>=0.3       10602        73%      1656 ( 0.6%)
+   W1 DFS     oracle                4533         0%         0 ( 0.0%)
+
+-> /mnt/c/Users/Viswas/code/orchastrator/runs/e6/agnostic.json

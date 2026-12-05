@@ -1,0 +1,70 @@
+prior: 661050 samples from 5 Llama-3B runs, 14% positive
+
+run              C GB keep policy        hit  drop: recomputed GB write-all SSD GB oracle-need SSD GB
+L3B MCTS            2 LRU                39%                 71.6             86.1               31.4
+L3B MCTS            2 learned            68%                 37.3             84.7               25.7
+L3B MCTS            2 learned-online     68%                 37.8             85.0               26.1
+L3B MCTS            2 router             67%                 38.8             85.2               26.8
+L3B MCTS            2 Belady             76%                 28.0             85.3               21.6
+L3B MCTS            4 LRU                59%                 48.3             76.0               27.9
+L3B MCTS            4 learned            84%                 18.7             72.8               16.7
+L3B MCTS            4 learned-online     84%                 18.7             73.0               16.7
+L3B MCTS            4 router             85%                 17.9             72.4               16.1
+L3B MCTS            4 Belady             93%                  7.7             77.9                7.7
+L8B MCTS            2 LRU                31%                100.7            121.7               41.5
+L8B MCTS            2 learned            60%                 59.0            121.1               36.7
+L8B MCTS            2 learned-online     60%                 58.4            120.9               36.6
+L8B MCTS            2 router             59%                 60.3            120.8               37.1
+L8B MCTS            2 Belady             67%                 49.1            121.5               33.0
+L8B MCTS            4 LRU                49%                 74.1            112.1               38.5
+L8B MCTS            4 learned            78%                 31.7            110.3               27.7
+L8B MCTS            4 learned-online     78%                 31.7            109.9               27.4
+L8B MCTS            4 router             80%                 29.9            109.5               26.1
+L8B MCTS            4 Belady             86%                 20.0            115.0               18.6
+gemma MCTS          2 LRU                72%                  8.9             21.1                7.1
+gemma MCTS          2 learned            95%                  1.6             19.5                1.5
+gemma MCTS          2 learned-online     95%                  1.6             19.6                1.6
+gemma MCTS          2 router             87%                  4.1             20.0                4.0
+gemma MCTS          2 Belady            100%                  0.0             21.1                0.0
+gemma MCTS          4 LRU                96%                  1.3              5.4                1.3
+gemma MCTS          4 learned           100%                  0.1              4.5                0.1
+gemma MCTS          4 learned-online    100%                  0.1              4.2                0.1
+gemma MCTS          4 router             98%                  0.5              4.8                0.5
+gemma MCTS          4 Belady            100%                  0.0              4.9                0.0
+L8B best-first      2 LRU                97%                 10.0             57.9                7.5
+L8B best-first      2 learned            98%                  7.0             58.1                6.0
+L8B best-first      2 learned-online     98%                  6.8             58.1                5.9
+L8B best-first      2 router             98%                  7.8             56.8                6.2
+L8B best-first      2 Belady            100%                  0.9             56.0                0.9
+L8B best-first      4 LRU                99%                  3.0             44.4                2.7
+L8B best-first      4 learned            99%                  2.1             49.6                2.1
+L8B best-first      4 learned-online     99%                  2.1             49.5                2.0
+L8B best-first      4 router             99%                  2.8             44.2                2.5
+L8B best-first      4 Belady            100%                  0.0             44.2                0.0
+gemma best-first    2 LRU               100%                  0.1              6.3                0.1
+gemma best-first    2 learned           100%                  0.0              6.7                0.0
+gemma best-first    2 learned-online    100%                  0.0              6.9                0.0
+gemma best-first    2 router            100%                  0.1              6.3                0.1
+gemma best-first    2 Belady            100%                  0.0              6.2                0.0
+gemma best-first    4 LRU               100%                  0.0              0.3                0.0
+gemma best-first    4 learned           100%                  0.0              0.3                0.0
+gemma best-first    4 learned-online    100%                  0.0              0.3                0.0
+gemma best-first    4 router            100%                  0.0              0.3                0.0
+gemma best-first    4 Belady            100%                  0.0              0.3                0.0
+gemma beam          2 LRU               100%                  0.0              0.0                0.0
+gemma beam          2 learned           100%                  0.0              0.0                0.0
+gemma beam          2 learned-online    100%                  0.0              0.0                0.0
+gemma beam          2 Belady            100%                  0.0              0.0                0.0
+gemma beam          4 LRU               100%                  0.0              0.0                0.0
+gemma beam          4 learned           100%                  0.0              0.0                0.0
+gemma beam          4 learned-online    100%                  0.0              0.0                0.0
+gemma beam          4 Belady            100%                  0.0              0.0                0.0
+gemma best-of-N     2 LRU                98%                  3.8              3.3                3.3  (overflow 56)
+gemma best-of-N     2 learned            98%                  4.3              3.8                3.8  (overflow 56)
+gemma best-of-N     2 learned-online     98%                  4.2              3.6                3.6  (overflow 56)
+gemma best-of-N     2 Belady             98%                  3.8              3.3                3.3  (overflow 56)
+gemma best-of-N     4 LRU               100%                  0.0              0.0                0.0
+gemma best-of-N     4 learned           100%                  0.0              0.0                0.0
+gemma best-of-N     4 learned-online    100%                  0.0              0.0                0.0
+gemma best-of-N     4 Belady            100%                  0.0              0.0                0.0
+-> /mnt/c/Users/Viswas/code/orchastrator/runs/e6/keep_learn.json

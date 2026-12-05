@@ -1,0 +1,9 @@
+
+== gemma_4_e4b_it_math500_l5_mcts_k8_hard: 14184 requests, 14224 nodes; prefill rate None tok/s from --prefill-tok-s (assumed); 57344 B/token
+  pool   96768 tok (Pi 2.37): evicted 85.182 GB, re-materialised 19.968 GB -> F1 0.2344, F2 0.4185, F3 None, pause s p10/p50/p90 [28.8, 178.1, 569.2], F4 >T* {'60.0': 0.7924, '360.0': 0.2508, '1800.0': 0.0}, overflow 0
+  unbounded: replay prefix hits 7701968 vs vLLM cached_tokens 7171840 (7.4% apart; CHECK at <=5%)
+
+== gemma_4_e4b_it_math500_l5_bfs_k8_hard: 9447 requests, 9487 nodes; prefill rate None tok/s from --prefill-tok-s (assumed); 57344 B/token
+  pool   96768 tok (Pi 1.65): evicted 30.903 GB, re-materialised 0.268 GB -> F1 0.0087, F2 0.0, F3 None, pause s p10/p50/p90 [21.1, 92.5, 367.9], F4 >T* {'60.0': 0.7055, '360.0': 0.113, '1800.0': 0.0}, overflow 0
+  unbounded: replay prefix hits 11741264 vs vLLM cached_tokens 11510048 (2.0% apart; OK at <=5%)
+-> ../runs/e6/rq1_gemma_e4b_win.json, ../runs/e6/rq1_gemma_e4b_win_spans.csv (40963 spans)

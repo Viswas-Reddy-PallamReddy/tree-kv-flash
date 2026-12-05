@@ -1,0 +1,6 @@
+# laptop / WSL analysis
+numpy
+scikit-learn
+matplotlib
+openpyxl
+zstandard

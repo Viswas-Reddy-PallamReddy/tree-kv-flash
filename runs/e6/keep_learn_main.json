@@ -1,0 +1,662 @@
+[
+ {
+  "run": "L3B MCTS",
+  "C": 2.0,
+  "keep": "LRU",
+  "hit": 0.39398081497549486,
+  "drop_rc_GB": 71.648475465,
+  "all_W_GB": 86.07469787,
+  "need_W_GB": 31.403835085,
+  "overflow": 0
+ },
+ {
+  "run": "L3B MCTS",
+  "C": 2.0,
+  "keep": "learned",
+  "hit": 0.6847586932142289,
+  "drop_rc_GB": 37.27036964,
+  "all_W_GB": 84.66739022,
+  "need_W_GB": 25.69053305,
+  "overflow": 0
+ },
+ {
+  "run": "L3B MCTS",
+  "C": 2.0,
+  "keep": "learned-online",
+  "hit": 0.6806599508732989,
+  "drop_rc_GB": 37.754956015,
+  "all_W_GB": 84.99656487,
+  "need_W_GB": 26.141169705,
+  "overflow": 0
+ },
+ {
+  "run": "L3B MCTS",
+  "C": 2.0,
+  "keep": "router",
+  "hit": 0.6721054633082526,
+  "drop_rc_GB": 38.766336525,
+  "all_W_GB": 85.15759665,
+  "need_W_GB": 26.834156895,
+  "overflow": 0
+ },
+ {
+  "run": "L3B MCTS",
+  "C": 2.0,
+  "keep": "Belady",
+  "hit": 0.7630907524611856,
+  "drop_rc_GB": 28.009321865,
+  "all_W_GB": 85.30142418,
+  "need_W_GB": 21.61106129,
+  "overflow": 0
+ },
+ {
+  "run": "L3B MCTS",
+  "C": 4.0,
+  "keep": "LRU",
+  "hit": 0.5915906418679012,
+  "drop_rc_GB": 48.28544805,
+  "all_W_GB": 76.002527055,
+  "need_W_GB": 27.858612635,
+  "overflow": 0
+ },
+ {
+  "run": "L3B MCTS",
+  "C": 4.0,
+  "keep": "learned",
+  "hit": 0.8416769822391066,
+  "drop_rc_GB": 18.718224,
+  "all_W_GB": 72.802077775,
+  "need_W_GB": 16.74936963,
+  "overflow": 0
+ },
+ {
+  "run": "L3B MCTS",
+  "C": 4.0,
+  "keep": "learned-online",
+  "hit": 0.8419224217212972,
+  "drop_rc_GB": 18.689206165,
+  "all_W_GB": 72.953245785,
+  "need_W_GB": 16.697871575,
+  "overflow": 0
+ },
+ {
+  "run": "L3B MCTS",
+  "C": 4.0,
+  "keep": "router",
+  "hit": 0.8485298854098354,
+  "drop_rc_GB": 17.90801852,
+  "all_W_GB": 72.449734735,
+  "need_W_GB": 16.07702754,
+  "overflow": 0
+ },
+ {
+  "run": "L3B MCTS",
+  "C": 4.0,
+  "keep": "Belady",
+  "hit": 0.9347431713497425,
+  "drop_rc_GB": 7.715188565,
+  "all_W_GB": 77.900041135,
+  "need_W_GB": 7.697296145,
+  "overflow": 0
+ },
+ {
+  "run": "L8B MCTS",
+  "C": 2.0,
+  "keep": "LRU",
+  "hit": 0.31372545518341705,
+  "drop_rc_GB": 100.749410304,
+  "all_W_GB": 121.692618752,
+  "need_W_GB": 41.5465472,
+  "overflow": 0
+ },
+ {
+  "run": "L8B MCTS",
+  "C": 2.0,
+  "keep": "learned",
+  "hit": 0.59837881224203,
+  "drop_rc_GB": 58.960510976,
+  "all_W_GB": 121.050365952,
+  "need_W_GB": 36.742889472,
+  "overflow": 0
+ },
+ {
+  "run": "L8B MCTS",
+  "C": 2.0,
+  "keep": "learned-online",
+  "hit": 0.6022733055784465,
+  "drop_rc_GB": 58.388774912,
+  "all_W_GB": 120.911822848,
+  "need_W_GB": 36.638949376,
+  "overflow": 0
+ },
+ {
+  "run": "L8B MCTS",
+  "C": 2.0,
+  "keep": "router",
+  "hit": 0.5890291712014628,
+  "drop_rc_GB": 60.33309696,
+  "all_W_GB": 120.763449344,
+  "need_W_GB": 37.064671232,
+  "overflow": 0
+ },
+ {
+  "run": "L8B MCTS",
+  "C": 2.0,
+  "keep": "Belady",
+  "hit": 0.6654530227857324,
+  "drop_rc_GB": 49.113595904,
+  "all_W_GB": 121.523929088,
+  "need_W_GB": 32.965132288,
+  "overflow": 0
+ },
+ {
+  "run": "L8B MCTS",
+  "C": 4.0,
+  "keep": "LRU",
+  "hit": 0.49496403263089006,
+  "drop_rc_GB": 74.142449664,
+  "all_W_GB": 112.066691072,
+  "need_W_GB": 38.47553024,
+  "overflow": 0
+ },
+ {
+  "run": "L8B MCTS",
+  "C": 4.0,
+  "keep": "learned",
+  "hit": 0.7840877537737391,
+  "drop_rc_GB": 31.697272832,
+  "all_W_GB": 110.253309952,
+  "need_W_GB": 27.727888384,
+  "overflow": 0
+ },
+ {
+  "run": "L8B MCTS",
+  "C": 4.0,
+  "keep": "learned-online",
+  "hit": 0.7842547116494635,
+  "drop_rc_GB": 31.672762368,
+  "all_W_GB": 109.886701568,
+  "need_W_GB": 27.406106624,
+  "overflow": 0
+ },
+ {
+  "run": "L8B MCTS",
+  "C": 4.0,
+  "keep": "router",
+  "hit": 0.7964881705434523,
+  "drop_rc_GB": 29.876813824,
+  "all_W_GB": 109.457965056,
+  "need_W_GB": 26.089488384,
+  "overflow": 0
+ },
+ {
+  "run": "L8B MCTS",
+  "C": 4.0,
+  "keep": "Belady",
+  "hit": 0.8637793370433099,
+  "drop_rc_GB": 19.998048256,
+  "all_W_GB": 115.025772544,
+  "need_W_GB": 18.610388992,
+  "overflow": 0
+ },
+ {
+  "run": "gemma MCTS",
+  "C": 2.0,
+  "keep": "LRU",
+  "hit": 0.7156038091628906,
+  "drop_rc_GB": 8.923380896,
+  "all_W_GB": 21.07180516,
+  "need_W_GB": 7.078448536,
+  "overflow": 0
+ },
+ {
+  "run": "gemma MCTS",
+  "C": 2.0,
+  "keep": "learned",
+  "hit": 0.9500070348895169,
+  "drop_rc_GB": 1.568608456,
+  "all_W_GB": 19.518503664,
+  "need_W_GB": 1.540146384,
+  "overflow": 0
+ },
+ {
+  "run": "gemma MCTS",
+  "C": 2.0,
+  "keep": "learned-online",
+  "hit": 0.9482741188889258,
+  "drop_rc_GB": 1.62298144,
+  "all_W_GB": 19.557658424,
+  "need_W_GB": 1.600886176,
+  "overflow": 0
+ },
+ {
+  "run": "gemma MCTS",
+  "C": 2.0,
+  "keep": "router",
+  "hit": 0.8694571964091662,
+  "drop_rc_GB": 4.095987208,
+  "all_W_GB": 20.007771784,
+  "need_W_GB": 3.956716056,
+  "overflow": 0
+ },
+ {
+  "run": "gemma MCTS",
+  "C": 2.0,
+  "keep": "Belady",
+  "hit": 1.0,
+  "drop_rc_GB": 0.0,
+  "all_W_GB": 21.08722304,
+  "need_W_GB": 0.0,
+  "overflow": 0
+ },
+ {
+  "run": "gemma MCTS",
+  "C": 4.0,
+  "keep": "LRU",
+  "hit": 0.958799586249513,
+  "drop_rc_GB": 1.292728232,
+  "all_W_GB": 5.398986632,
+  "need_W_GB": 1.292728232,
+  "overflow": 0
+ },
+ {
+  "run": "gemma MCTS",
+  "C": 4.0,
+  "keep": "learned",
+  "hit": 0.9976413676956459,
+  "drop_rc_GB": 0.074005824,
+  "all_W_GB": 4.548230232,
+  "need_W_GB": 0.074005824,
+  "overflow": 0
+ },
+ {
+  "run": "gemma MCTS",
+  "C": 4.0,
+  "keep": "learned-online",
+  "hit": 0.9962188352626842,
+  "drop_rc_GB": 0.118640032,
+  "all_W_GB": 4.231176504,
+  "need_W_GB": 0.118640032,
+  "overflow": 0
+ },
+ {
+  "run": "gemma MCTS",
+  "C": 4.0,
+  "keep": "router",
+  "hit": 0.9838148049426639,
+  "drop_rc_GB": 0.507836128,
+  "all_W_GB": 4.840460064,
+  "need_W_GB": 0.507836128,
+  "overflow": 0
+ },
+ {
+  "run": "gemma MCTS",
+  "C": 4.0,
+  "keep": "Belady",
+  "hit": 1.0,
+  "drop_rc_GB": 0.0,
+  "all_W_GB": 4.860048536,
+  "need_W_GB": 0.0,
+  "overflow": 0
+ },
+ {
+  "run": "L8B best-first",
+  "C": 2.0,
+  "keep": "LRU",
+  "hit": 0.970184253554,
+  "drop_rc_GB": 9.952559104,
+  "all_W_GB": 57.8551808,
+  "need_W_GB": 7.507017728,
+  "overflow": 0
+ },
+ {
+  "run": "L8B best-first",
+  "C": 2.0,
+  "keep": "learned",
+  "hit": 0.9791275638981776,
+  "drop_rc_GB": 6.967263232,
+  "all_W_GB": 58.084425728,
+  "need_W_GB": 6.023544832,
+  "overflow": 0
+ },
+ {
+  "run": "L8B best-first",
+  "C": 2.0,
+  "keep": "learned-online",
+  "hit": 0.9796498067308855,
+  "drop_rc_GB": 6.792937472,
+  "all_W_GB": 58.107101184,
+  "need_W_GB": 5.896011776,
+  "overflow": 0
+ },
+ {
+  "run": "L8B best-first",
+  "C": 2.0,
+  "keep": "router",
+  "hit": 0.9765206690362617,
+  "drop_rc_GB": 7.83745024,
+  "all_W_GB": 56.806735872,
+  "need_W_GB": 6.219104256,
+  "overflow": 0
+ },
+ {
+  "run": "L8B best-first",
+  "C": 2.0,
+  "keep": "Belady",
+  "hit": 0.9972156211077202,
+  "drop_rc_GB": 0.929431552,
+  "all_W_GB": 56.015060992,
+  "need_W_GB": 0.929431552,
+  "overflow": 0
+ },
+ {
+  "run": "L8B best-first",
+  "C": 4.0,
+  "keep": "LRU",
+  "hit": 0.991026454544455,
+  "drop_rc_GB": 2.995388416,
+  "all_W_GB": 44.394610688,
+  "need_W_GB": 2.736259072,
+  "overflow": 0
+ },
+ {
+  "run": "L8B best-first",
+  "C": 4.0,
+  "keep": "learned",
+  "hit": 0.9935717011922843,
+  "drop_rc_GB": 2.145779712,
+  "all_W_GB": 49.59633408,
+  "need_W_GB": 2.087714816,
+  "overflow": 0
+ },
+ {
+  "run": "L8B best-first",
+  "C": 4.0,
+  "keep": "learned-online",
+  "hit": 0.9937637137826559,
+  "drop_rc_GB": 2.081685504,
+  "all_W_GB": 49.492262912,
+  "need_W_GB": 1.994784768,
+  "overflow": 0
+ },
+ {
+  "run": "L8B best-first",
+  "C": 4.0,
+  "keep": "router",
+  "hit": 0.9916531459437046,
+  "drop_rc_GB": 2.786197504,
+  "all_W_GB": 44.2368,
+  "need_W_GB": 2.52706816,
+  "overflow": 0
+ },
+ {
+  "run": "L8B best-first",
+  "C": 4.0,
+  "keep": "Belady",
+  "hit": 1.0,
+  "drop_rc_GB": 0.0,
+  "all_W_GB": 44.200230912,
+  "need_W_GB": 0.0,
+  "overflow": 0
+ },
+ {
+  "run": "gemma best-first",
+  "C": 2.0,
+  "keep": "LRU",
+  "hit": 0.9985050977311426,
+  "drop_rc_GB": 0.104353536,
+  "all_W_GB": 6.323038968,
+  "need_W_GB": 0.104353536,
+  "overflow": 0
+ },
+ {
+  "run": "gemma best-first",
+  "C": 2.0,
+  "keep": "learned",
+  "hit": 0.9994537123724138,
+  "drop_rc_GB": 0.038134296,
+  "all_W_GB": 6.736548728,
+  "need_W_GB": 0.038134296,
+  "overflow": 0
+ },
+ {
+  "run": "gemma best-first",
+  "C": 2.0,
+  "keep": "learned-online",
+  "hit": 0.9996513801469098,
+  "drop_rc_GB": 0.024335848,
+  "all_W_GB": 6.91042692,
+  "need_W_GB": 0.024335848,
+  "overflow": 0
+ },
+ {
+  "run": "gemma best-first",
+  "C": 2.0,
+  "keep": "router",
+  "hit": 0.9985248009498222,
+  "drop_rc_GB": 0.102978128,
+  "all_W_GB": 6.32166356,
+  "need_W_GB": 0.102978128,
+  "overflow": 0
+ },
+ {
+  "run": "gemma best-first",
+  "C": 2.0,
+  "keep": "Belady",
+  "hit": 1.0,
+  "drop_rc_GB": 0.0,
+  "all_W_GB": 6.245284048,
+  "need_W_GB": 0.0,
+  "overflow": 0
+ },
+ {
+  "run": "gemma best-first",
+  "C": 4.0,
+  "keep": "LRU",
+  "hit": 1.0,
+  "drop_rc_GB": 0.0,
+  "all_W_GB": 0.291697416,
+  "need_W_GB": 0.0,
+  "overflow": 0
+ },
+ {
+  "run": "gemma best-first",
+  "C": 4.0,
+  "keep": "learned",
+  "hit": 1.0,
+  "drop_rc_GB": 0.0,
+  "all_W_GB": 0.29293972,
+  "need_W_GB": 0.0,
+  "overflow": 0
+ },
+ {
+  "run": "gemma best-first",
+  "C": 4.0,
+  "keep": "learned-online",
+  "hit": 1.0,
+  "drop_rc_GB": 0.0,
+  "all_W_GB": 0.292362936,
+  "need_W_GB": 0.0,
+  "overflow": 0
+ },
+ {
+  "run": "gemma best-first",
+  "C": 4.0,
+  "keep": "router",
+  "hit": 1.0,
+  "drop_rc_GB": 0.0,
+  "all_W_GB": 0.291697416,
+  "need_W_GB": 0.0,
+  "overflow": 0
+ },
+ {
+  "run": "gemma best-first",
+  "C": 4.0,
+  "keep": "Belady",
+  "hit": 1.0,
+  "drop_rc_GB": 0.0,
+  "all_W_GB": 0.291697416,
+  "need_W_GB": 0.0,
+  "overflow": 0
+ },
+ {
+  "run": "gemma beam",
+  "C": 2.0,
+  "keep": "LRU",
+  "hit": 1.0,
+  "drop_rc_GB": 0.0,
+  "all_W_GB": 0.0,
+  "need_W_GB": 0.0,
+  "overflow": 0
+ },
+ {
+  "run": "gemma beam",
+  "C": 2.0,
+  "keep": "learned",
+  "hit": 0.9999111789467102,
+  "drop_rc_GB": 0.002773,
+  "all_W_GB": 0.002773,
+  "need_W_GB": 0.002773,
+  "overflow": 0
+ },
+ {
+  "run": "gemma beam",
+  "C": 2.0,
+  "keep": "learned-online",
+  "hit": 1.0,
+  "drop_rc_GB": 0.0,
+  "all_W_GB": 0.0,
+  "need_W_GB": 0.0,
+  "overflow": 0
+ },
+ {
+  "run": "gemma beam",
+  "C": 2.0,
+  "keep": "Belady",
+  "hit": 1.0,
+  "drop_rc_GB": 0.0,
+  "all_W_GB": 0.0,
+  "need_W_GB": 0.0,
+  "overflow": 0
+ },
+ {
+  "run": "gemma beam",
+  "C": 4.0,
+  "keep": "LRU",
+  "hit": 1.0,
+  "drop_rc_GB": 0.0,
+  "all_W_GB": 0.0,
+  "need_W_GB": 0.0,
+  "overflow": 0
+ },
+ {
+  "run": "gemma beam",
+  "C": 4.0,
+  "keep": "learned",
+  "hit": 1.0,
+  "drop_rc_GB": 0.0,
+  "all_W_GB": 0.0,
+  "need_W_GB": 0.0,
+  "overflow": 0
+ },
+ {
+  "run": "gemma beam",
+  "C": 4.0,
+  "keep": "learned-online",
+  "hit": 1.0,
+  "drop_rc_GB": 0.0,
+  "all_W_GB": 0.0,
+  "need_W_GB": 0.0,
+  "overflow": 0
+ },
+ {
+  "run": "gemma beam",
+  "C": 4.0,
+  "keep": "Belady",
+  "hit": 1.0,
+  "drop_rc_GB": 0.0,
+  "all_W_GB": 0.0,
+  "need_W_GB": 0.0,
+  "overflow": 0
+ },
+ {
+  "run": "gemma best-of-N",
+  "C": 2.0,
+  "keep": "LRU",
+  "hit": 0.9847859676042326,
+  "drop_rc_GB": 3.790336056,
+  "all_W_GB": 3.316796392,
+  "need_W_GB": 3.316796392,
+  "overflow": 56
+ },
+ {
+  "run": "gemma best-of-N",
+  "C": 2.0,
+  "keep": "learned",
+  "hit": 0.9826548686435229,
+  "drop_rc_GB": 4.321265728,
+  "all_W_GB": 3.763914912,
+  "need_W_GB": 3.763914912,
+  "overflow": 56
+ },
+ {
+  "run": "gemma best-of-N",
+  "C": 2.0,
+  "keep": "learned-online",
+  "hit": 0.9833060501376804,
+  "drop_rc_GB": 4.159034136,
+  "all_W_GB": 3.566344208,
+  "need_W_GB": 3.566344208,
+  "overflow": 56
+ },
+ {
+  "run": "gemma best-of-N",
+  "C": 2.0,
+  "keep": "Belady",
+  "hit": 0.9847859676042326,
+  "drop_rc_GB": 3.790336056,
+  "all_W_GB": 3.316796392,
+  "need_W_GB": 3.316796392,
+  "overflow": 56
+ },
+ {
+  "run": "gemma best-of-N",
+  "C": 4.0,
+  "keep": "LRU",
+  "hit": 1.0,
+  "drop_rc_GB": 0.0,
+  "all_W_GB": 0.0,
+  "need_W_GB": 0.0,
+  "overflow": 0
+ },
+ {
+  "run": "gemma best-of-N",
+  "C": 4.0,
+  "keep": "learned",
+  "hit": 1.0,
+  "drop_rc_GB": 0.0,
+  "all_W_GB": 0.0,
+  "need_W_GB": 0.0,
+  "overflow": 0
+ },
+ {
+  "run": "gemma best-of-N",
+  "C": 4.0,
+  "keep": "learned-online",
+  "hit": 1.0,
+  "drop_rc_GB": 0.0,
+  "all_W_GB": 0.0,
+  "need_W_GB": 0.0,
+  "overflow": 0
+ },
+ {
+  "run": "gemma best-of-N",
+  "C": 4.0,
+  "keep": "Belady",
+  "hit": 1.0,
+  "drop_rc_GB": 0.0,
+  "all_W_GB": 0.0,
+  "need_W_GB": 0.0,
+  "overflow": 0
+ }
+]

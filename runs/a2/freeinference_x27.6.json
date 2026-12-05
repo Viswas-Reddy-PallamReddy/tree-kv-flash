@@ -1,0 +1,16 @@
+{
+ "trace": "freeinference.lcp.zst",
+ "requests": 327548,
+ "of_requests": 327548,
+ "accesses": 656240179,
+ "block_size_tokens": 16,
+ "mean_blocks_per_req_trace": 2003.5,
+ "pool_blocks": 55296,
+ "pool_x_mean_requests": 27.6,
+ "hit_ratio": 0.903,
+ "evictions": 63614425,
+ "evicted_dead_share": 0.6213,
+ "evicted_reread_share": 0.3787,
+ "requests_larger_than_pool": 0,
+ "seconds": 557
+}

@@ -1,0 +1,168 @@
+[
+ {
+  "run": "deepseek_r1_distill_llama_8b_aime25_keep10.0_kv32",
+  "kind": "e2",
+  "problems": 10,
+  "traces": 320,
+  "aborted": 174,
+  "tokens_M": 1.634,
+  "aborted_token_share": 0.212,
+  "abort_point_tokens_p50": 1300.5,
+  "accuracy_vote": 0.8,
+  "accuracy_majority": 0.8,
+  "generated_KV_GB": 214.2,
+  "write_everything_GB": 214.2,
+  "write_everything_note": "every generated token's KV written once (no E2 KV is ever re-read by a later call)",
+  "peak_live_GB": 23.1,
+  "budget_GB": 4.29,
+  "seconds_over_budget": 9367,
+  "overflow_GB_seconds": 60481.8,
+  "overflow_owned_by_doomed_share": 0.037,
+  "note": "overflow attributed to branches in proportion to their live bytes each second",
+  "server": {
+   "samples": 19144,
+   "kv_usage_p50": 0.12,
+   "kv_usage_max": 0.673,
+   "seconds_at_ge_95pct_kv": 0,
+   "preemptions": 0.0,
+   "prefix_hit_rate": 0.93
+  },
+  "preemption": {
+   "stalls": 0
+  },
+  "bytes_per_token": 131072.0,
+  "bytes_per_token_source": "--bpt"
+ },
+ {
+  "run": "deepseek_r1_distill_llama_8b_aime25_keep90.0_kv32",
+  "kind": "e2",
+  "problems": 10,
+  "traces": 320,
+  "aborted": 50,
+  "tokens_M": 2.488,
+  "aborted_token_share": 0.051,
+  "abort_point_tokens_p50": 1653.0,
+  "accuracy_vote": 0.8,
+  "accuracy_majority": 0.7,
+  "generated_KV_GB": 326.1,
+  "write_everything_GB": 326.1,
+  "write_everything_note": "every generated token's KV written once (no E2 KV is ever re-read by a later call)",
+  "peak_live_GB": 43.5,
+  "budget_GB": 4.29,
+  "seconds_over_budget": 22498,
+  "overflow_GB_seconds": 171739.6,
+  "overflow_owned_by_doomed_share": 0.025,
+  "note": "overflow attributed to branches in proportion to their live bytes each second",
+  "server": {
+   "samples": 34764,
+   "kv_usage_p50": 0.176,
+   "kv_usage_max": 1.0,
+   "seconds_at_ge_95pct_kv": 1215,
+   "preemptions": 8.0,
+   "prefix_hit_rate": 0.93
+  },
+  "preemption": {
+   "stalls_detected": 105,
+   "note": "stall = preemption while alive; one stall may hold >1 preemption",
+   "ctx_at_stall_tokens_p10_p50_p90": [
+    8307,
+    14204,
+    15996
+   ],
+   "evicted_while_alive_GB": 180.63,
+   "KV_made_GB": 332.23,
+   "evicted_while_alive_share_of_made": 0.544,
+   "stalled_trace_seconds_share": 0.028,
+   "stall_s_p50_p90": [
+    58.5,
+    79.7
+   ],
+   "stalls_in_later_aborted_traces": 1
+  },
+  "bytes_per_token": 131072.0,
+  "bytes_per_token_source": "--bpt"
+ },
+ {
+  "run": "deepseek_r1_distill_llama_8b_aime25_noabort_kv32",
+  "kind": "e2",
+  "problems": 10,
+  "traces": 320,
+  "aborted": 0,
+  "tokens_M": 2.862,
+  "aborted_token_share": 0.0,
+  "abort_point_tokens_p50": null,
+  "accuracy_vote": 0.8,
+  "accuracy_majority": 0.8,
+  "generated_KV_GB": 375.2,
+  "write_everything_GB": 375.2,
+  "write_everything_note": "every generated token's KV written once (no E2 KV is ever re-read by a later call)",
+  "peak_live_GB": 34.59,
+  "budget_GB": 4.29,
+  "seconds_over_budget": 20022,
+  "overflow_GB_seconds": 209840.3,
+  "overflow_owned_by_doomed_share": 0.0,
+  "note": "overflow attributed to branches in proportion to their live bytes each second",
+  "server": {
+   "samples": 28246,
+   "kv_usage_p50": 0.223,
+   "kv_usage_max": 0.999,
+   "seconds_at_ge_95pct_kv": 441,
+   "preemptions": 2.0,
+   "prefix_hit_rate": 0.93
+  },
+  "preemption": {
+   "stalls": 0
+  },
+  "bytes_per_token": 131072.0,
+  "bytes_per_token_source": "--bpt"
+ },
+ {
+  "run": "deepseek_r1_distill_llama_8b_aime25_keep90",
+  "kind": "e2",
+  "problems": 2,
+  "traces": 64,
+  "aborted": 8,
+  "tokens_M": 0.464,
+  "aborted_token_share": 0.033,
+  "abort_point_tokens_p50": 1772.0,
+  "accuracy_vote": 1.0,
+  "accuracy_majority": 1.0,
+  "generated_KV_GB": 60.8,
+  "write_everything_GB": 60.8,
+  "write_everything_note": "every generated token's KV written once (no E2 KV is ever re-read by a later call)",
+  "peak_live_GB": 11.65,
+  "budget_GB": 4.29,
+  "seconds_over_budget": 10995,
+  "overflow_GB_seconds": 31944.0,
+  "overflow_owned_by_doomed_share": 0.024,
+  "note": "overflow attributed to branches in proportion to their live bytes each second",
+  "server": {
+   "samples": 16785,
+   "kv_usage_p50": 0.875,
+   "kv_usage_max": 1.0,
+   "seconds_at_ge_95pct_kv": 3699,
+   "preemptions": 90.0,
+   "prefix_hit_rate": 0.9391
+  },
+  "preemption": {
+   "stalls_detected": 94,
+   "note": "stall = preemption while alive; one stall may hold >1 preemption",
+   "ctx_at_stall_tokens_p10_p50_p90": [
+    1583,
+    2931,
+    7897
+   ],
+   "evicted_while_alive_GB": 49.99,
+   "KV_made_GB": 63.17,
+   "evicted_while_alive_share_of_made": 0.791,
+   "stalled_trace_seconds_share": 0.584,
+   "stall_s_p50_p90": [
+    191.7,
+    4099.7
+   ],
+   "stalls_in_later_aborted_traces": 1
+  },
+  "bytes_per_token": 131072.0,
+  "bytes_per_token_source": "--bpt"
+ }
+]

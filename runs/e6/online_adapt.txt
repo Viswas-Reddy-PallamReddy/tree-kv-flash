@@ -1,0 +1,28 @@
+run                    test GB  back | policy                   AUC host GB recomp
+MCTS (2 GiB pool)         25.9   22% | (trained online on 6258 resolved spans)
+                                     | write-back (alive)       nan     7.5   0.2%
+                                     | blind frozen p>=0.1     0.91     0.5   7.6%
+                                     | blind online p>=0.1     0.94     1.6   6.4%
+                                     | oracle                   nan     0.0   0.0%
+best-first (2 GiB)         9.2    1% | (trained online on 2975 resolved spans)
+                                     | write-back (alive)       nan     1.2   0.0%
+                                     | blind frozen p>=0.1     0.85     0.0  36.7%
+                                     | blind online p>=0.1     0.93     0.0  33.9%
+                                     | oracle                   nan     0.0   0.0%
+beam (2 GiB pool)      nothing comes back after T -- skipped
+beam (0.4 GiB pool)       12.5   26% | (trained online on 3397 resolved spans)
+                                     | write-back (alive)       nan     0.0   7.1%
+                                     | blind frozen p>=0.1     0.80     0.0  12.8%
+                                     | blind online p>=0.1     0.64     0.0  89.9%
+                                     | oracle                   nan     0.0   0.0%
+best-of-N (2 GiB)        106.6   85% | (trained online on 15501 resolved spans)
+                                     | write-back (alive)       nan    12.0   0.1%
+                                     | blind frozen p>=0.1     0.49     0.0  78.7%
+                                     | blind online p>=0.1     0.63    10.7   1.7%
+                                     | oracle                   nan    11.8   0.0%
+best-of-N (0.4 GiB)      210.5   93% | (trained online on 34512 resolved spans)
+                                     | write-back (alive)       nan   121.4   0.1%
+                                     | blind frozen p>=0.1     0.46     0.0  75.7%
+                                     | blind online p>=0.1     0.62   116.2   3.6%
+                                     | oracle                   nan   111.7   0.0%
+-> /mnt/c/Users/Viswas/code/orchastrator/runs/e6/online_adapt.json

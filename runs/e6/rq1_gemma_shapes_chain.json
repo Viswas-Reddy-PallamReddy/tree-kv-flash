@@ -1,0 +1,102 @@
+[
+ {
+  "pool_tokens": 96768,
+  "pressure_ratio": 0.25,
+  "peak_live_tree_GB": 0.546,
+  "evicted_GB": 10.503,
+  "rematerialised_GB": 0.0,
+  "F1_remat_share_of_evicted": 0.0,
+  "F2_share_in_spans_ge256": null,
+  "F3_remat_recompute_share_of_wall": null,
+  "remat_recompute_s": null,
+  "wall_s": 1323.9,
+  "pause_s_p10_p50_p90": [],
+  "pause_requests_p50": null,
+  "F4_share_pause_gt": {
+   "60.0": null,
+   "360.0": null,
+   "1800.0": null
+  },
+  "replay_prefix_hit_tokens": 7673296,
+  "cold_tokens": 3120,
+  "recomputed_after_miss_tokens": 3120,
+  "pinned_overflow_events": 0,
+  "run": "gemma_4_e4b_it_math500_l5_beam_k8_hard"
+ },
+ {
+  "pool_tokens": "unbounded",
+  "pressure_ratio": null,
+  "peak_live_tree_GB": 0.546,
+  "evicted_GB": 0.0,
+  "rematerialised_GB": 0.0,
+  "F1_remat_share_of_evicted": null,
+  "F2_share_in_spans_ge256": null,
+  "F3_remat_recompute_share_of_wall": null,
+  "remat_recompute_s": null,
+  "wall_s": 1323.9,
+  "pause_s_p10_p50_p90": [],
+  "pause_requests_p50": null,
+  "F4_share_pause_gt": {
+   "60.0": null,
+   "360.0": null,
+   "1800.0": null
+  },
+  "replay_prefix_hit_tokens": 7673296,
+  "cold_tokens": 3120,
+  "recomputed_after_miss_tokens": 3120,
+  "pinned_overflow_events": 0,
+  "run": "gemma_4_e4b_it_math500_l5_beam_k8_hard"
+ },
+ {
+  "pool_tokens": 96768,
+  "pressure_ratio": 1.69,
+  "peak_live_tree_GB": 3.624,
+  "evicted_GB": 129.809,
+  "rematerialised_GB": 111.449,
+  "F1_remat_share_of_evicted": 0.8586,
+  "F2_share_in_spans_ge256": 0.9902,
+  "F3_remat_recompute_share_of_wall": null,
+  "remat_recompute_s": null,
+  "wall_s": 5058.2,
+  "pause_s_p10_p50_p90": [
+   0.1,
+   12.1,
+   49.1
+  ],
+  "pause_requests_p50": 25.0,
+  "F4_share_pause_gt": {
+   "60.0": 0.0459,
+   "360.0": 0.0,
+   "1800.0": 0.0
+  },
+  "replay_prefix_hit_tokens": 8792384,
+  "cold_tokens": 4096,
+  "recomputed_after_miss_tokens": 5259696,
+  "pinned_overflow_events": 889,
+  "run": "gemma_4_e4b_it_math500_l5_bon_k8_hard"
+ },
+ {
+  "pool_tokens": "unbounded",
+  "pressure_ratio": null,
+  "peak_live_tree_GB": 3.624,
+  "evicted_GB": 0.0,
+  "rematerialised_GB": 0.0,
+  "F1_remat_share_of_evicted": null,
+  "F2_share_in_spans_ge256": null,
+  "F3_remat_recompute_share_of_wall": null,
+  "remat_recompute_s": null,
+  "wall_s": 5058.2,
+  "pause_s_p10_p50_p90": [],
+  "pause_requests_p50": null,
+  "F4_share_pause_gt": {
+   "60.0": null,
+   "360.0": null,
+   "1800.0": null
+  },
+  "replay_prefix_hit_tokens": 14047984,
+  "cold_tokens": 4096,
+  "recomputed_after_miss_tokens": 4096,
+  "pinned_overflow_events": 0,
+  "run": "gemma_4_e4b_it_math500_l5_bon_k8_hard"
+ }
+]

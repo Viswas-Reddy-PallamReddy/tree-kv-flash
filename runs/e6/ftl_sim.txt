@@ -1,0 +1,108 @@
+features ready: {'L3B MCTS': 29302, 'L3B BFS': 13474, 'Llama-8B MCTS': 32937, 'Llama-8B BFS': 12612}
+
+== L3B MCTS | write policy keep_alive | buffer 1 GB | 21716 SSD writes, 110.9 GB host, peak live 12.3 GB | lifetime model (trained on Llama-8B MCTS, Llama-8B BFS): rank corr 0.68, 10-90% coverage 68%
+   util 50% (region 24.5 GB):
+     1 stream         host  122.64 GB  GC copies    1.24 GB  WAF  1.01  drive life*    5.3 yr
+     pred K=4         host  122.64 GB  GC copies    0.00 GB  WAF  1.00  drive life*    5.4 yr
+     pred K=4 + unc   host  122.64 GB  GC copies    0.00 GB  WAF  1.00  drive life*    5.4 yr
+     probation 60 s   host   99.24 GB  GC copies    0.00 GB  WAF  1.00  drive life*    6.6 yr  [+1.70 GB memory]
+     oracle K=4       host  122.64 GB  GC copies    0.00 GB  WAF  1.00  drive life*    5.4 yr
+     oracle K=8       host  122.64 GB  GC copies    0.00 GB  WAF  1.00  drive life*    5.4 yr
+     bandit (UCB1)    host  122.64 GB  GC copies    0.10 GB  WAF  1.00  drive life*    5.4 yr  [most-rewarded arm K=1, unc=False]
+   util 80% (region 15.3 GB):
+     1 stream         host  122.64 GB  GC copies   34.83 GB  WAF  1.28  drive life*    4.2 yr
+     pred K=4         host  122.64 GB  GC copies   19.23 GB  WAF  1.16  drive life*    4.6 yr
+     pred K=4 + unc   host  122.64 GB  GC copies   21.47 GB  WAF  1.18  drive life*    4.6 yr
+     probation 60 s   host   99.24 GB  GC copies    7.02 GB  WAF  1.07  drive life*    6.2 yr  [+1.70 GB memory]
+     oracle K=4       host  122.64 GB  GC copies    2.18 GB  WAF  1.02  drive life*    5.3 yr
+     oracle K=8       host  122.64 GB  GC copies    0.40 GB  WAF  1.00  drive life*    5.3 yr
+     bandit (UCB1)    host  122.64 GB  GC copies   30.43 GB  WAF  1.25  drive life*    4.3 yr  [most-rewarded arm K=1, unc=False]
+   util 90% (region 13.6 GB):
+     1 stream         host  122.64 GB  GC copies   79.80 GB  WAF  1.65  drive life*    3.2 yr  (REGION FULL)
+     pred K=4         host  122.64 GB  GC copies   65.05 GB  WAF  1.53  drive life*    3.5 yr  (REGION FULL)
+     pred K=4 + unc   host  122.64 GB  GC copies   69.38 GB  WAF  1.57  drive life*    3.4 yr  (REGION FULL)
+     probation 60 s   host   99.24 GB  GC copies   24.89 GB  WAF  1.25  drive life*    5.3 yr  [+1.70 GB memory]
+     oracle K=4       host  122.64 GB  GC copies   27.09 GB  WAF  1.22  drive life*    4.4 yr  (REGION FULL)
+     oracle K=8       host  122.64 GB  GC copies   21.20 GB  WAF  1.17  drive life*    4.6 yr  (REGION FULL)
+     bandit (UCB1)    host  122.64 GB  GC copies   92.49 GB  WAF  1.75  drive life*    3.1 yr  (REGION FULL)  [most-rewarded arm K=1, unc=False]
+
+== Llama-8B MCTS | write policy keep_alive | buffer 1 GB | 25995 SSD writes, 171.7 GB host, peak live 19.8 GB | lifetime model (trained on L3B MCTS, L3B BFS): rank corr 0.70, 10-90% coverage 38%
+   util 50% (region 39.7 GB):
+     1 stream         host  171.68 GB  GC copies    0.23 GB  WAF  1.00  drive life*    3.8 yr
+     pred K=4         host  171.68 GB  GC copies    0.00 GB  WAF  1.00  drive life*    3.8 yr
+     pred K=4 + unc   host  171.68 GB  GC copies    0.00 GB  WAF  1.00  drive life*    3.8 yr
+     probation 60 s   host  154.60 GB  GC copies    0.00 GB  WAF  1.00  drive life*    4.3 yr  [+1.26 GB memory]
+     oracle K=4       host  171.68 GB  GC copies    0.00 GB  WAF  1.00  drive life*    3.8 yr
+     oracle K=8       host  171.68 GB  GC copies    0.00 GB  WAF  1.00  drive life*    3.8 yr
+     bandit (UCB1)    host  171.68 GB  GC copies    0.00 GB  WAF  1.00  drive life*    3.8 yr  [most-rewarded arm K=1, unc=False]
+   util 80% (region 24.8 GB):
+     1 stream         host  171.68 GB  GC copies   23.89 GB  WAF  1.14  drive life*    3.4 yr
+     pred K=4         host  171.68 GB  GC copies    9.86 GB  WAF  1.06  drive life*    3.6 yr
+     pred K=4 + unc   host  171.68 GB  GC copies   10.76 GB  WAF  1.06  drive life*    3.6 yr
+     probation 60 s   host  154.60 GB  GC copies    7.25 GB  WAF  1.05  drive life*    4.1 yr  [+1.26 GB memory]
+     oracle K=4       host  171.68 GB  GC copies    3.61 GB  WAF  1.02  drive life*    3.8 yr
+     oracle K=8       host  171.68 GB  GC copies    1.84 GB  WAF  1.01  drive life*    3.8 yr
+     bandit (UCB1)    host  171.68 GB  GC copies   15.69 GB  WAF  1.09  drive life*    3.5 yr  [most-rewarded arm K=4, unc=True]
+   util 90% (region 22.1 GB):
+     1 stream         host  171.68 GB  GC copies   48.60 GB  WAF  1.28  drive life*    3.0 yr
+     pred K=4         host  171.68 GB  GC copies   28.43 GB  WAF  1.17  drive life*    3.3 yr
+     pred K=4 + unc   host  171.68 GB  GC copies   28.96 GB  WAF  1.17  drive life*    3.3 yr
+     probation 60 s   host  154.60 GB  GC copies   20.39 GB  WAF  1.13  drive life*    3.8 yr  [+1.26 GB memory]
+     oracle K=4       host  171.68 GB  GC copies   14.69 GB  WAF  1.09  drive life*    3.5 yr
+     oracle K=8       host  171.68 GB  GC copies   11.37 GB  WAF  1.07  drive life*    3.6 yr
+     bandit (UCB1)    host  171.68 GB  GC copies   40.23 GB  WAF  1.23  drive life*    3.1 yr  [most-rewarded arm K=1, unc=True]
+
+== L3B MCTS | write policy blind_drop | buffer 1 GB | 14768 SSD writes, 73.7 GB host, peak live 7.7 GB | lifetime model (trained on Llama-8B MCTS, Llama-8B BFS): rank corr 0.63, 10-90% coverage 67%
+   util 50% (region 15.4 GB):
+     1 stream         host   81.63 GB  GC copies    1.33 GB  WAF  1.02  drive life*    7.9 yr
+     pred K=4         host   81.63 GB  GC copies    0.00 GB  WAF  1.00  drive life*    8.1 yr
+     pred K=4 + unc   host   81.63 GB  GC copies    0.09 GB  WAF  1.00  drive life*    8.0 yr
+     probation 60 s   host   69.22 GB  GC copies    0.00 GB  WAF  1.00  drive life*    9.5 yr  [+0.89 GB memory]
+     oracle K=4       host   81.63 GB  GC copies    0.00 GB  WAF  1.00  drive life*    8.1 yr
+     oracle K=8       host   81.63 GB  GC copies    0.00 GB  WAF  1.00  drive life*    8.1 yr
+     bandit (UCB1)    host   81.63 GB  GC copies    0.26 GB  WAF  1.00  drive life*    8.0 yr  [most-rewarded arm K=1, unc=False]
+   util 80% (region 9.6 GB):
+     1 stream         host   81.63 GB  GC copies   34.42 GB  WAF  1.42  drive life*    5.7 yr
+     pred K=4         host   81.63 GB  GC copies   26.73 GB  WAF  1.33  drive life*    6.1 yr
+     pred K=4 + unc   host   81.63 GB  GC copies   32.11 GB  WAF  1.39  drive life*    5.8 yr
+     probation 60 s   host   69.22 GB  GC copies   14.54 GB  WAF  1.21  drive life*    7.9 yr  [+0.89 GB memory]
+     oracle K=4       host   81.63 GB  GC copies    3.85 GB  WAF  1.05  drive life*    7.7 yr
+     oracle K=8       host   81.63 GB  GC copies    3.22 GB  WAF  1.04  drive life*    7.7 yr
+     bandit (UCB1)    host   81.63 GB  GC copies   49.29 GB  WAF  1.60  drive life*    5.0 yr  [most-rewarded arm K=1, unc=False]
+   util 90% (region 8.5 GB):
+     1 stream         host   81.63 GB  GC copies   83.19 GB  WAF  2.02  drive life*    4.0 yr  (REGION FULL)
+     pred K=4         host   81.63 GB  GC copies   92.64 GB  WAF  2.13  drive life*    3.8 yr  (REGION FULL)
+     pred K=4 + unc   host   81.63 GB  GC copies  103.72 GB  WAF  2.27  drive life*    3.5 yr  (REGION FULL)
+     probation 60 s   host   69.22 GB  GC copies   48.06 GB  WAF  1.69  drive life*    5.6 yr  (REGION FULL)  [+0.89 GB memory]
+     oracle K=4       host   81.63 GB  GC copies   48.63 GB  WAF  1.60  drive life*    5.0 yr  (REGION FULL)
+     oracle K=8       host   81.63 GB  GC copies   52.75 GB  WAF  1.65  drive life*    4.9 yr  (REGION FULL)
+     bandit (UCB1)    host   81.63 GB  GC copies  151.72 GB  WAF  2.86  drive life*    2.8 yr  (REGION FULL)  [most-rewarded arm K=1, unc=False]
+
+== Llama-8B MCTS | write policy blind_drop | buffer 1 GB | 16711 SSD writes, 105.5 GB host, peak live 12.3 GB | lifetime model (trained on L3B MCTS, L3B BFS): rank corr 0.69, 10-90% coverage 43%
+   util 50% (region 24.6 GB):
+     1 stream         host  105.53 GB  GC copies    0.31 GB  WAF  1.00  drive life*    6.2 yr
+     pred K=4         host  105.53 GB  GC copies    0.00 GB  WAF  1.00  drive life*    6.2 yr
+     pred K=4 + unc   host  105.53 GB  GC copies    0.00 GB  WAF  1.00  drive life*    6.2 yr
+     probation 60 s   host   95.14 GB  GC copies    0.00 GB  WAF  1.00  drive life*    6.9 yr  [+1.31 GB memory]
+     oracle K=4       host  105.53 GB  GC copies    0.00 GB  WAF  1.00  drive life*    6.2 yr
+     oracle K=8       host  105.53 GB  GC copies    0.00 GB  WAF  1.00  drive life*    6.2 yr
+     bandit (UCB1)    host  105.53 GB  GC copies    0.07 GB  WAF  1.00  drive life*    6.2 yr  [most-rewarded arm K=1, unc=False]
+   util 80% (region 15.4 GB):
+     1 stream         host  105.53 GB  GC copies   15.28 GB  WAF  1.14  drive life*    5.4 yr
+     pred K=4         host  105.53 GB  GC copies    7.22 GB  WAF  1.07  drive life*    5.8 yr
+     pred K=4 + unc   host  105.53 GB  GC copies    8.57 GB  WAF  1.08  drive life*    5.8 yr
+     probation 60 s   host   95.14 GB  GC copies    6.50 GB  WAF  1.07  drive life*    6.5 yr  [+1.31 GB memory]
+     oracle K=4       host  105.53 GB  GC copies    2.34 GB  WAF  1.02  drive life*    6.1 yr
+     oracle K=8       host  105.53 GB  GC copies    1.42 GB  WAF  1.01  drive life*    6.1 yr
+     bandit (UCB1)    host  105.53 GB  GC copies   13.85 GB  WAF  1.13  drive life*    5.5 yr  [most-rewarded arm K=1, unc=False]
+   util 90% (region 13.7 GB):
+     1 stream         host  105.53 GB  GC copies   30.06 GB  WAF  1.28  drive life*    4.8 yr
+     pred K=4         host  105.53 GB  GC copies   19.64 GB  WAF  1.19  drive life*    5.3 yr
+     pred K=4 + unc   host  105.53 GB  GC copies   21.70 GB  WAF  1.21  drive life*    5.2 yr
+     probation 60 s   host   95.14 GB  GC copies   16.03 GB  WAF  1.17  drive life*    5.9 yr  [+1.31 GB memory]
+     oracle K=4       host  105.53 GB  GC copies    8.83 GB  WAF  1.08  drive life*    5.7 yr
+     oracle K=8       host  105.53 GB  GC copies    9.86 GB  WAF  1.09  drive life*    5.7 yr
+     bandit (UCB1)    host  105.53 GB  GC copies   34.63 GB  WAF  1.33  drive life*    4.7 yr  [most-rewarded arm K=4, unc=False]
+
+-> /mnt/c/Users/Viswas/code/orchastrator/runs/e6/ftl_sim.json
+* workbook defaults (4 TB, 1,500 P/E, 1,000 problems/day) with the SIMULATED WAF

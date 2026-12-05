@@ -1,0 +1,150 @@
+
+######## L3B MCTS: router replay aligned for 40/40 trees
+
+== L3B MCTS: which node at each level is visited next? top-1 accuracy (level 8 = 8+)
+   level  router frequency  visits
+       1    100%       48%    3596
+       2    100%       18%    3481
+       3     99%        6%    3158
+       4     98%        2%    2280
+       5     96%        2%     779
+       6     95%        4%      91
+       7    100%        0%       8
+
+   fast-memory pool | keep policy | SSD GB written / recomputed GB (KV of revisited nodes that were dropped)
+    C GB keep       hit |   drop (no SSD) |     write all |      router-far |   oracle need
+       1 LRU        25% |   0.0 /   88.9 |  89.9 /  0.0 |  23.9 /   16.3 |  32.6 /  0.0
+       1 router     40% |   0.0 /   70.7 |  89.7 /  0.0 |  19.2 /   21.2 |  31.5 /  0.0
+       1 Belady     48% |   0.0 /   61.0 |  89.1 /  0.0 |  22.4 /   18.1 |  30.4 /  0.0
+       2 LRU        39% |   0.0 /   71.6 |  86.1 /  0.0 |  23.6 /   13.2 |  31.4 /  0.0
+       2 router     67% |   0.0 /   38.8 |  85.2 /  0.0 |  11.3 /   21.8 |  26.8 /  0.0
+       2 Belady     76% |   0.0 /   28.0 |  85.3 /  0.0 |  17.6 /   14.8 |  21.6 /  0.0
+       4 LRU        59% |   0.0 /   48.3 |  76.0 /  0.0 |  22.1 /   10.7 |  27.9 /  0.0
+       4 router     85% |   0.0 /   17.9 |  72.4 /  0.0 |   0.0 /   17.9 |  16.1 /  0.0
+       4 Belady     93% |   0.0 /    7.7 |  77.9 /  0.0 |  10.8 /    6.3 |   7.7 /  0.0
+
+######## L8B MCTS: router replay aligned for 40/40 trees
+
+== L8B MCTS: which node at each level is visited next? top-1 accuracy (level 8 = 8+)
+   level  router frequency  visits
+       1    100%       44%    3783
+       2    100%       16%    3664
+       3     99%        5%    3311
+       4     98%        2%    2356
+       5     97%        2%     726
+       6    100%        5%      44
+       7     88%        0%      17
+       8    100%        0%       1
+
+   fast-memory pool | keep policy | SSD GB written / recomputed GB (KV of revisited nodes that were dropped)
+    C GB keep       hit |   drop (no SSD) |     write all |      router-far |   oracle need
+       1 LRU        20% |   0.0 /  117.8 | 125.7 /  0.0 |  30.8 /   24.3 |  42.5 /  0.0  (pool overflow 35 ticks)
+       1 router     26% |   0.0 /  109.0 | 125.9 /  0.0 |  27.8 /   28.5 |  42.3 /  0.0  (pool overflow 35 ticks)
+       1 Belady     32% |   0.0 /   99.4 | 125.3 /  0.0 |  30.3 /   26.3 |  41.5 /  0.0  (pool overflow 35 ticks)
+       2 LRU        31% |   0.0 /  100.7 | 121.7 /  0.0 |  28.9 /   19.9 |  41.5 /  0.0
+       2 router     59% |   0.0 /   60.3 | 120.8 /  0.0 |  18.0 /   29.4 |  37.1 /  0.0
+       2 Belady     67% |   0.0 /   49.1 | 121.5 /  0.0 |  25.0 /   23.4 |  33.0 /  0.0
+       4 LRU        49% |   0.0 /   74.1 | 112.1 /  0.0 |  27.7 /   17.2 |  38.5 /  0.0
+       4 router     80% |   0.0 /   29.9 | 109.5 /  0.0 |   1.3 /   28.2 |  26.1 /  0.0
+       4 Belady     86% |   0.0 /   20.0 | 115.0 /  0.0 |  17.3 /   15.4 |  18.6 /  0.0
+
+######## gemma MCTS: router replay aligned for 40/40 trees
+
+== gemma MCTS: which node at each level is visited next? top-1 accuracy (level 8 = 8+)
+   level  router frequency  visits
+       1    100%       36%    4688
+       2    100%       11%    4568
+       3     99%        3%    4208
+       4     96%        1%    3141
+       5     95%        0%     673
+       6    100%        0%      57
+       7     96%        0%      25
+
+   fast-memory pool | keep policy | SSD GB written / recomputed GB (KV of revisited nodes that were dropped)
+    C GB keep       hit |   drop (no SSD) |     write all |      router-far |   oracle need
+       1 LRU        49% |   0.0 /   16.1 |  27.1 /  0.0 |   6.1 /    4.6 |   9.3 /  0.0
+       1 router     79% |   0.0 /    6.6 |  26.4 /  0.0 |   0.0 /    6.6 |   6.0 /  0.0
+       1 Belady     91% |   0.0 /    2.9 |  28.2 /  0.0 |   3.2 /    2.5 |   2.9 /  0.0
+       2 LRU        72% |   0.0 /    8.9 |  21.1 /  0.0 |   5.3 /    3.1 |   7.1 /  0.0
+       2 router     87% |   0.0 /    4.1 |  20.0 /  0.0 |   0.0 /    4.1 |   4.0 /  0.0
+       2 Belady    100% |   0.0 /    0.0 |  21.1 /  0.0 |   1.6 /    0.0 |   0.0 /  0.0
+       4 LRU        96% |   0.0 /    1.3 |   5.4 /  0.0 |   1.6 /    0.4 |   1.3 /  0.0
+       4 router     98% |   0.0 /    0.5 |   4.8 /  0.0 |   0.0 /    0.5 |   0.5 /  0.0
+       4 Belady    100% |   0.0 /    0.0 |   4.9 /  0.0 |   0.7 /    0.0 |   0.0 /  0.0
+
+######## L3B best-first: router replay aligned for 40/40 trees
+
+== L3B best-first: which node at each level is visited next? top-1 accuracy (level 8 = 8+)
+   level  router frequency  visits
+       1    100%       98%    3222
+       2    100%       94%    3180
+       3    100%       92%    3121
+       4    100%       88%    3033
+       5    100%       87%    2921
+       6    100%       86%    2787
+       7    100%       83%    2645
+       8    100%       80%   31324
+
+   fast-memory pool | keep policy | SSD GB written / recomputed GB (KV of revisited nodes that were dropped)
+    C GB keep       hit |   drop (no SSD) |     write all |      router-far |   oracle need
+       1 LRU        88% |   0.0 /   41.4 |  57.2 /  0.0 |   8.1 /   10.7 |  13.5 /  0.0  (pool overflow 153 ticks)
+       1 router     90% |   0.0 /   37.2 |  57.1 /  0.0 |   6.8 /   12.1 |  13.5 /  0.0  (pool overflow 153 ticks)
+       1 Belady     90% |   0.0 /   34.2 |  56.7 /  0.0 |   7.8 /    9.5 |  12.0 /  0.0  (pool overflow 153 ticks)
+       2 LRU        98% |   0.0 /    7.8 |  49.1 /  0.0 |   1.0 /    6.3 |   5.7 /  0.0
+       2 router     98% |   0.0 /    6.8 |  48.9 /  0.0 |   0.0 /    6.8 |   5.2 /  0.0
+       2 Belady    100% |   0.0 /    0.9 |  48.2 /  0.0 |   0.4 /    0.9 |   0.9 /  0.0
+       4 LRU        99% |   0.0 /    2.4 |  36.6 /  0.0 |   0.1 /    2.3 |   2.2 /  0.0
+       4 router     99% |   0.0 /    2.3 |  36.6 /  0.0 |   0.0 /    2.3 |   2.1 /  0.0
+       4 Belady    100% |   0.0 /    0.0 |  36.1 /  0.0 |   0.0 /    0.0 |   0.0 /  0.0
+
+######## L8B best-first: router replay aligned for 40/40 trees
+
+== L8B best-first: which node at each level is visited next? top-1 accuracy (level 8 = 8+)
+   level  router frequency  visits
+       1    100%       96%    2997
+       2    100%       91%    2950
+       3    100%       88%    2879
+       4    100%       87%    2764
+       5    100%       83%    2614
+       6    100%       78%    2436
+       7    100%       77%    2275
+       8    100%       80%   24840
+
+   fast-memory pool | keep policy | SSD GB written / recomputed GB (KV of revisited nodes that were dropped)
+    C GB keep       hit |   drop (no SSD) |     write all |      router-far |   oracle need
+       1 LRU        85% |   0.0 /   50.1 |  64.8 /  0.0 |   9.7 /   11.4 |  14.5 /  0.0  (pool overflow 170 ticks)
+       1 router     86% |   0.0 /   45.7 |  64.6 /  0.0 |   8.0 /   13.0 |  14.4 /  0.0  (pool overflow 170 ticks)
+       1 Belady     87% |   0.0 /   42.4 |  64.1 /  0.0 |   9.4 /   10.1 |  13.0 /  0.0  (pool overflow 170 ticks)
+       2 LRU        97% |   0.0 /   10.0 |  57.9 /  0.0 |   2.5 /    7.0 |   7.5 /  0.0
+       2 router     98% |   0.0 /    7.8 |  56.8 /  0.0 |   0.0 /    7.8 |   6.2 /  0.0
+       2 Belady    100% |   0.0 /    0.9 |  56.0 /  0.0 |   1.0 /    0.8 |   0.9 /  0.0
+       4 LRU        99% |   0.0 /    3.0 |  44.4 /  0.0 |   0.4 /    2.8 |   2.7 /  0.0
+       4 router     99% |   0.0 /    2.8 |  44.2 /  0.0 |   0.0 /    2.8 |   2.5 /  0.0
+       4 Belady    100% |   0.0 /    0.0 |  44.2 /  0.0 |   0.1 /    0.0 |   0.0 /  0.0
+
+######## gemma best-first: router replay aligned for 40/40 trees
+
+== gemma best-first: which node at each level is visited next? top-1 accuracy (level 8 = 8+)
+   level  router frequency  visits
+       1    100%       94%    3109
+       2    100%       93%    3055
+       3    100%       90%    2981
+       4    100%       88%    2863
+       5    100%       86%    2711
+       6    100%       87%    2561
+       7    100%       89%    2402
+       8    100%       79%   27244
+
+   fast-memory pool | keep policy | SSD GB written / recomputed GB (KV of revisited nodes that were dropped)
+    C GB keep       hit |   drop (no SSD) |     write all |      router-far |   oracle need
+       1 LRU        99% |   0.0 /    0.6 |  11.1 /  0.0 |   0.0 /    0.6 |   0.5 /  0.0
+       1 router     99% |   0.0 /    0.6 |  11.1 /  0.0 |   0.0 /    0.6 |   0.5 /  0.0
+       1 Belady    100% |   0.0 /    0.0 |  11.0 /  0.0 |   0.0 /    0.0 |   0.0 /  0.0
+       2 LRU       100% |   0.0 /    0.1 |   6.3 /  0.0 |   0.0 /    0.1 |   0.1 /  0.0
+       2 router    100% |   0.0 /    0.1 |   6.3 /  0.0 |   0.0 /    0.1 |   0.1 /  0.0
+       2 Belady    100% |   0.0 /    0.0 |   6.2 /  0.0 |   0.0 /    0.0 |   0.0 /  0.0
+       4 LRU       100% |   0.0 /    0.0 |   0.3 /  0.0 |   0.0 /    0.0 |   0.0 /  0.0
+       4 router    100% |   0.0 /    0.0 |   0.3 /  0.0 |   0.0 /    0.0 |   0.0 /  0.0
+       4 Belady    100% |   0.0 /    0.0 |   0.3 /  0.0 |   0.0 /    0.0 |   0.0 /  0.0
+
+-> /mnt/c/Users/Viswas/code/orchastrator/runs/e6/keep_predict.json

@@ -1,0 +1,77 @@
+gates: 661050 samples from 5 Llama-3B runs; reused within 8: 14%, reused ever: 27%
+
+######## L8B beam, fast-memory pool 2 GB  (GB per run; SSD writes are the endurance cost)
+   keep                hit | admit      SSD write SSD read recompute
+   LRU                 92% | none             0.0      0.0      15.4
+   LRU                 92% | all              8.1     15.4       0.0
+   LRU                 92% | ever>=0.05       8.0     15.2       0.1
+   LRU                 92% | ever>=0.1        7.7     14.9       0.4
+   LRU                 92% | ever>=0.2        7.2     14.0       1.4
+   LRU                 92% | ever>=0.3        5.7     11.9       3.5
+   LRU                 92% | ever>=0.5        4.6     10.2       5.2
+   LRU                 92% | need             8.1     15.4       0.0
+   level-topk+depth    82% | none             0.0      0.0      34.4
+   level-topk+depth    82% | all             17.5     34.4       0.0
+   level-topk+depth    82% | ever>=0.05      17.2     34.3       0.1
+   level-topk+depth    82% | ever>=0.1       16.4     33.6       0.8
+   level-topk+depth    82% | ever>=0.2       13.0     30.9       3.6
+   level-topk+depth    82% | ever>=0.3        8.5     25.4       9.0
+   level-topk+depth    82% | ever>=0.5        4.8     19.4      15.1
+   level-topk+depth    82% | need            11.0     34.4       0.0
+   learned             94% | none             0.0      0.0      11.7
+   learned             94% | all             12.5     11.7       0.0
+   learned             94% | ever>=0.05      12.3     11.5       0.2
+   learned             94% | ever>=0.1       11.3     10.6       1.1
+   learned             94% | ever>=0.2        7.8      7.9       3.8
+   learned             94% | ever>=0.3        3.9      4.0       7.7
+   learned             94% | ever>=0.5        2.1      2.0       9.7
+   learned             94% | need             8.3     11.7       0.0
+   per level, learned keep + ever>=0.2 (GB): level: fast hits / evicted->SSD / evicted->dropped
+     L1: 17.4/0.1/0.1  L2: 18.9/0.1/0.0  L3: 13.9/0.8/0.0  L4: 12.0/1.3/0.0  L5: 12.4/0.7/0.3  L6: 9.9/0.2/0.4  L7: 9.2/0.3/0.3  L8+: 81.3/4.2/4.8
+   Belady             100% | none             0.0      0.0       0.2
+   Belady             100% | all              0.4      0.2       0.0
+   Belady             100% | ever>=0.05       0.3      0.2       0.0
+   Belady             100% | ever>=0.1        0.3      0.2       0.0
+   Belady             100% | ever>=0.2        0.3      0.2       0.0
+   Belady             100% | ever>=0.3        0.2      0.1       0.0
+   Belady             100% | ever>=0.5        0.2      0.1       0.0
+   Belady             100% | need             0.2      0.2       0.0
+
+######## L8B best-of-N, fast-memory pool 2 GB  (GB per run; SSD writes are the endurance cost)
+   keep                hit | admit      SSD write SSD read recompute
+   LRU                 98% | none             0.0      0.0      18.8  (overflow 52)
+   LRU                 98% | all             15.4     18.8       0.0
+   LRU                 98% | ever>=0.05       9.4     12.5       6.3
+   LRU                 98% | ever>=0.1        8.5     11.5       7.3
+   LRU                 98% | ever>=0.2        7.7     10.6       8.3
+   LRU                 98% | ever>=0.3        6.5      9.1       9.7
+   LRU                 98% | ever>=0.5        4.4      6.6      12.2
+   LRU                 98% | need            15.4     18.8       0.0
+   level-topk+depth    98% | none             0.0      0.0      18.8  (overflow 52)
+   level-topk+depth    98% | all             15.4     18.8       0.0
+   level-topk+depth    98% | ever>=0.05       9.4     12.5       6.3
+   level-topk+depth    98% | ever>=0.1        8.5     11.5       7.3
+   level-topk+depth    98% | ever>=0.2        7.7     10.6       8.3
+   level-topk+depth    98% | ever>=0.3        6.5      9.1       9.7
+   level-topk+depth    98% | ever>=0.5        4.4      6.6      12.2
+   level-topk+depth    98% | need            15.4     18.8       0.0
+   learned             98% | none             0.0      0.0      18.8  (overflow 52)
+   learned             98% | all             15.4     18.8       0.0
+   learned             98% | ever>=0.05       9.4     12.5       6.3
+   learned             98% | ever>=0.1        8.5     11.5       7.3
+   learned             98% | ever>=0.2        7.7     10.6       8.3
+   learned             98% | ever>=0.3        6.5      9.1       9.7
+   learned             98% | ever>=0.5        4.4      6.6      12.2
+   learned             98% | need            15.4     18.8       0.0
+   per level, learned keep + ever>=0.2 (GB): level: fast hits / evicted->SSD / evicted->dropped
+     L0: 0.0/0.4/0.0  L1: 66.3/2.4/0.2  L2: 66.9/1.7/0.3  L3: 68.1/2.0/0.3  L4: 58.5/1.1/0.9  L5: 58.5/0.0/1.1  L6: 46.8/0.0/1.0  L7: 43.7/0.0/1.0  L8+: 461.5/0.1/3.4
+   Belady              98% | none             0.0      0.0      18.8  (overflow 52)
+   Belady              98% | all             15.4     18.8       0.0
+   Belady              98% | ever>=0.05       9.4     12.5       6.3
+   Belady              98% | ever>=0.1        8.5     11.5       7.3
+   Belady              98% | ever>=0.2        7.7     10.6       8.3
+   Belady              98% | ever>=0.3        6.5      9.1       9.7
+   Belady              98% | ever>=0.5        4.4      6.6      12.2
+   Belady              98% | need            15.4     18.8       0.0
+
+-> /mnt/c/Users/Viswas/code/orchastrator/runs/e6/tiered_l8b.json

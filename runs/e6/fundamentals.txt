@@ -1,0 +1,133 @@
+
+#### A. Economics: which models' KV is worth a flash write? ####
+   prices: wear $0.125 per GB written (= $300 / 2400 TBW, ASSUMED price); GPU $2.0/h (ASSUMED)
+   model           KV B/tok rc us/tok rho s/GB   rc $/GB | reload s/GB A/B |   p* A   p* B p* free I/O
+   Llama-3.2-3B      114695      18.2     0.16    0.088m |   0.65 /  0.04 |  never  never       never
+   Llama-3.1-8B      131072      45.5     0.35    0.193m |   0.65 /  0.04 |  never   0.73        0.65
+   gemma-4-E4B        22184      22.7     1.03    0.570m |   0.65 /  0.04 |   0.60   0.23        0.22
+   gemma-4-12B       335872      68.2     0.20    0.113m |   0.65 /  0.04 |  never  never       never
+   (p* > 1 = 'never': even KV that surely comes back costs more in flash wear than recomputing it)
+
+#### B. Little's law: flash sees only KV that outlives the DRAM buffer (write-back stream) ####
+   gemma MCTS (2 GiB pool)    lambda    4.0 MB/s, life p50/p90/p99   217/  598/  977 s | 0.25GB sim   18.1 pred   18.2 | 1GB sim    9.5 pred   10.4 | 4GB sim    0.0 pred    0.2 | 16GB sim    0.0 pred    0.0 |
+   gemma best-first (2 GiB)   lambda    2.2 MB/s, life p50/p90/p99   281/  726/ 1011 s | 0.25GB sim    4.5 pred    4.6 | 1GB sim    1.4 pred    1.8 | 4GB sim    0.0 pred    0.0 | 16GB sim    0.0 pred    0.0 |
+   gemma beam (0.4 GiB pool)  lambda    4.1 MB/s, life p50/p90/p99     3/   15/   28 s | 0.25GB sim    0.0 pred    0.0 | 1GB sim    0.0 pred    0.0 | 4GB sim    0.0 pred    0.0 | 16GB sim    0.0 pred    0.0 |
+   gemma best-of-N (2 GiB)    lambda   28.2 MB/s, life p50/p90/p99    12/   48/   69 s | 0.25GB sim   78.2 pred   64.9 | 1GB sim   12.0 pred   23.2 | 4GB sim    0.0 pred    0.0 | 16GB sim    0.0 pred    0.0 |
+   gemma best-of-N (0.4 GiB)  lambda   52.7 MB/s, life p50/p90/p99    28/   61/   91 s | 0.25GB sim  234.9 pred  234.7 | 1GB sim  142.7 pred  169.5 | 4GB sim    0.0 pred    8.5 | 16GB sim    0.0 pred    0.1 |
+   L3B MCTS                   lambda   49.0 MB/s, life p50/p90/p99   101/  358/  639 s | 0.25GB sim  125.5 pred  125.3 | 1GB sim  110.9 pred  112.0 | 4GB sim   65.9 pred   76.2 | 16GB sim    0.0 pred   18.8 |
+   L3B BFS                    lambda   18.6 MB/s, life p50/p90/p99   185/  459/  675 s | 0.25GB sim   33.8 pred   33.9 | 1GB sim   28.7 pred   29.5 | 4GB sim   14.0 pred   17.6 | 16GB sim    0.0 pred    0.0 |
+   Llama-8B MCTS              lambda   31.1 MB/s, life p50/p90/p99   210/  872/ 1587 s | 0.25GB sim  188.5 pred  188.0 | 1GB sim  171.7 pred  171.4 | 4GB sim  121.7 pred  128.7 | 16GB sim   15.4 pred   55.5 |
+   Llama-8B BFS               lambda   11.2 MB/s, life p50/p90/p99   295/  880/ 1550 s | 0.25GB sim   37.2 pred   37.2 | 1GB sim   31.8 pred   31.9 | 4GB sim   15.2 pred   19.4 | 16GB sim    0.0 pred    1.0 |
+
+#### C. Scheduling best-of-N: GPU KV live set, round-robin (as run) vs gangs of g chains (exact reorder) ####
+   40 problems, 16 chains each, head + chains; 8 problems run concurrently (as in the run)
+   schedule          peak live/problem tok p50/max  x8 problems GB batch reqs rounds x RR
+   round-robin (16)          14809 /   46760            2.63        128        1.00
+   gangs of 8                 8070 /   27628            1.43         64        1.91
+   gangs of 4                 4417 /   15719            0.78         32        3.63
+   gangs of 2                 2848 /    8106            0.51         16        6.59
+   gangs of 1                 2012 /    4792            0.36          8       11.65
+   GPU pools in the replay: 2 GiB = 96,768 tok = 2.15 GB; 0.4 GiB = 18,720 tok = 0.42 GB
+
+#### D. Online table predictor (cold start) vs frozen GBDT vs oracle; cost = wear + recompute (part A prices) ####
+   case                       policy                    host GB  recomp  cost m$ x oracle
+   gemma MCTS (2 GiB pool)    no SSD (DRAM + drop)          0.0   32.4%     1.43      nan
+   gemma MCTS (2 GiB pool)    write-back (alive)            9.5    0.1%     1.20      nan
+   gemma MCTS (2 GiB pool)    frozen GBDT p>=0.1            0.5    7.9%     0.40      nan
+   gemma MCTS (2 GiB pool)    online table p>=0.1           1.7    7.3%     0.54      nan
+   gemma MCTS (2 GiB pool)    online table p>=p*            0.1   15.5%     0.70      nan
+   gemma MCTS (2 GiB pool)    GBDT+online calib p>=0.1      0.5    7.9%     0.41      nan
+   gemma MCTS (2 GiB pool)    GBDT+online calib p>=p*       0.0   13.1%     0.58      nan
+   gemma MCTS (2 GiB pool)    oracle                        0.0    0.0%     0.00      nan  <- cheapest
+
+   gemma best-first (2 GiB)   no SSD (DRAM + drop)          0.0    5.1%     0.00      nan
+   gemma best-first (2 GiB)   write-back (alive)            1.4    0.0%     0.18      nan
+   gemma best-first (2 GiB)   frozen GBDT p>=0.1            0.0   37.7%     0.02      nan
+   gemma best-first (2 GiB)   online table p>=0.1           0.0   96.6%     0.06      nan
+   gemma best-first (2 GiB)   online table p>=p*            0.0  100.0%     0.06      nan
+   gemma best-first (2 GiB)   GBDT+online calib p>=0.1      0.0   48.6%     0.03      nan
+   gemma best-first (2 GiB)   GBDT+online calib p>=p*       0.0   66.1%     0.04      nan
+   gemma best-first (2 GiB)   oracle                        0.0    0.0%     0.00      nan  <- cheapest
+
+   gemma beam (2 GiB pool)    no SSD (DRAM + drop)          0.0    0.0%     0.00      nan  <- cheapest
+   gemma beam (2 GiB pool)    write-back (alive)            0.0    0.0%     0.00      nan  <- cheapest
+   gemma beam (2 GiB pool)    frozen GBDT p>=0.1            0.0    0.0%     0.00      nan  <- cheapest
+   gemma beam (2 GiB pool)    online table p>=0.1           0.0    0.0%     0.00      nan  <- cheapest
+   gemma beam (2 GiB pool)    online table p>=p*            0.0    0.0%     0.00      nan  <- cheapest
+   gemma beam (2 GiB pool)    GBDT+online calib p>=0.1      0.0    0.0%     0.00      nan  <- cheapest
+   gemma beam (2 GiB pool)    GBDT+online calib p>=p*       0.0    0.0%     0.00      nan  <- cheapest
+   gemma beam (2 GiB pool)    oracle                        0.0    0.0%     0.00      nan  <- cheapest
+
+   gemma beam (0.4 GiB pool)  no SSD (DRAM + drop)          0.0    7.1%     0.13      nan
+   gemma beam (0.4 GiB pool)  write-back (alive)            0.0    7.1%     0.13      nan
+   gemma beam (0.4 GiB pool)  frozen GBDT p>=0.1            0.0   12.5%     0.22      nan
+   gemma beam (0.4 GiB pool)  online table p>=0.1           0.0   10.6%     0.19      nan
+   gemma beam (0.4 GiB pool)  online table p>=p*            0.0   14.9%     0.27      nan
+   gemma beam (0.4 GiB pool)  GBDT+online calib p>=0.1      0.0   13.3%     0.24      nan
+   gemma beam (0.4 GiB pool)  GBDT+online calib p>=p*       0.0   20.1%     0.36      nan
+   gemma beam (0.4 GiB pool)  oracle                        0.0    0.0%     0.00      nan  <- cheapest
+
+   gemma best-of-N (2 GiB)    no SSD (DRAM + drop)          0.0   10.9%     6.90     4.68
+   gemma best-of-N (2 GiB)    write-back (alive)           12.0    0.1%     1.56     1.06
+   gemma best-of-N (2 GiB)    frozen GBDT p>=0.1            0.0   78.5%    49.87    33.82
+   gemma best-of-N (2 GiB)    online table p>=0.1          12.0    0.7%     1.96     1.33
+   gemma best-of-N (2 GiB)    online table p>=p*           12.0    1.5%     2.45     1.66
+   gemma best-of-N (2 GiB)    GBDT+online calib p>=0.1     12.0    0.6%     1.88     1.27
+   gemma best-of-N (2 GiB)    GBDT+online calib p>=p*      12.0    1.5%     2.42     1.64
+   gemma best-of-N (2 GiB)    oracle                       11.8    0.0%     1.47     1.00  <- cheapest
+
+   gemma best-of-N (0.4 GiB)  no SSD (DRAM + drop)          0.0   55.8%    78.15     4.73
+   gemma best-of-N (0.4 GiB)  write-back (alive)          142.7    0.1%    18.01     1.09
+   gemma best-of-N (0.4 GiB)  frozen GBDT p>=0.1            0.0   74.6%   104.53     6.33
+   gemma best-of-N (0.4 GiB)  online table p>=0.1         142.7    0.1%    18.01     1.09
+   gemma best-of-N (0.4 GiB)  online table p>=p*          142.7    0.1%    18.01     1.09
+   gemma best-of-N (0.4 GiB)  GBDT+online calib p>=0.1    142.7    0.2%    18.12     1.10
+   gemma best-of-N (0.4 GiB)  GBDT+online calib p>=p*     142.7    0.2%    18.17     1.10
+   gemma best-of-N (0.4 GiB)  oracle                      132.2    0.0%    16.52     1.00  <- cheapest
+
+   L3B MCTS                   no SSD (DRAM + drop)          0.0   78.3%     4.43     0.97  <- cheapest
+   L3B MCTS                   write-back (alive)          110.9    0.0%    13.86     3.03
+   L3B MCTS                   frozen GBDT p>=0.1           73.7    2.4%     9.35     2.05
+   L3B MCTS                   online table p>=0.1          98.0    1.5%    12.33     2.70
+   L3B MCTS                   online table p>=p*            0.0  100.0%     5.66     1.24
+   L3B MCTS                   GBDT+online calib p>=0.1     75.0    2.6%     9.52     2.08
+   L3B MCTS                   GBDT+online calib p>=p*       0.0  100.0%     5.66     1.24
+   L3B MCTS                   oracle                       36.5    0.0%     4.57     1.00
+
+   L3B BFS                    no SSD (DRAM + drop)          0.0   36.4%     0.13      nan
+   L3B BFS                    write-back (alive)           28.7    0.0%     3.59      nan
+   L3B BFS                    frozen GBDT p>=0.1            7.7   22.9%     1.05      nan
+   L3B BFS                    online table p>=0.1           2.3   53.0%     0.48      nan
+   L3B BFS                    online table p>=p*            0.0  100.0%     0.36      nan
+   L3B BFS                    GBDT+online calib p>=0.1      5.3   35.6%     0.79      nan
+   L3B BFS                    GBDT+online calib p>=p*       0.0  100.0%     0.36      nan
+   L3B BFS                    oracle                        0.0    0.0%     0.00      nan  <- cheapest
+
+   Llama-8B MCTS              no SSD (DRAM + drop)          0.0   82.7%    15.00     1.92
+   Llama-8B MCTS              write-back (alive)          171.7    0.0%    21.46     2.75
+   Llama-8B MCTS              frozen GBDT p>=0.1          105.5    3.0%    13.74     1.76
+   Llama-8B MCTS              online table p>=0.1         152.6    0.9%    19.24     2.46
+   Llama-8B MCTS              online table p>=p*           55.9   24.1%    11.35     1.45
+   Llama-8B MCTS              GBDT+online calib p>=0.1    111.5    2.8%    14.44     1.85
+   Llama-8B MCTS              GBDT+online calib p>=p*      50.5   24.2%    10.70     1.37
+   Llama-8B MCTS              oracle                       62.5    0.0%     7.81     1.00  <- cheapest
+
+   Llama-8B BFS               no SSD (DRAM + drop)          0.0   48.9%     0.42      nan
+   Llama-8B BFS               write-back (alive)           31.8    0.0%     3.98      nan
+   Llama-8B BFS               frozen GBDT p>=0.1            5.7   41.0%     1.06      nan
+   Llama-8B BFS               online table p>=0.1          15.4   36.5%     2.24      nan
+   Llama-8B BFS               online table p>=p*            0.0   97.8%     0.85      nan
+   Llama-8B BFS               GBDT+online calib p>=0.1     15.0   23.0%     2.07      nan
+   Llama-8B BFS               GBDT+online calib p>=p*       0.0   98.8%     0.86      nan
+   Llama-8B BFS               oracle                        0.0    0.0%     0.00      nan  <- cheapest
+
+   ROBUSTNESS: cost / oracle over the cases where the oracle has a non-zero cost (worst / geometric mean)
+   no SSD (DRAM + drop)         worst   4.73x   geo-mean  2.53x   (4 cases)
+   write-back (alive)           worst   3.03x   geo-mean  1.76x   (4 cases)
+   frozen GBDT p>=0.1           worst  33.82x   geo-mean  5.27x   (4 cases)
+   online table p>=0.1          worst   2.70x   geo-mean  1.76x   (4 cases)
+   online table p>=p*           worst   1.66x   geo-mean  1.34x   (4 cases)
+   GBDT+online calib p>=0.1     worst   2.08x   geo-mean  1.52x   (4 cases)
+   GBDT+online calib p>=p*      worst   1.64x   geo-mean  1.32x   (4 cases)
+   oracle                       worst   1.00x   geo-mean  1.00x   (4 cases)
+-> /mnt/c/Users/Viswas/code/orchastrator/runs/e6/fundamentals.json

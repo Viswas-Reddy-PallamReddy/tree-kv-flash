@@ -1,0 +1,119 @@
+training KVLearn-feature GBDTs (other model's runs) ...
+   [L3B MCTS] KVLearn-feature threshold for equal recompute: 0.09
+
+== L3B MCTS | buffer 1 GB | region = write-through peak live / util | wall 46 min
+   util 80%: policy                                host GB   WAF  NAND GB life yr  fill mem GB  lost restore A restore B
+             no SSD (memory + drop)                    0.0  0.00      0.0     inf    0%   1.00 78.3%     0.29%     0.29%
+             write-through                           162.8  3.25    529.1     1.2   80%   0.00  0.0%     1.51%     0.09%  REGION FULL
+             write-back (alive)                      122.6  1.10    135.5     4.9   74%   1.00  0.0%     1.19%     0.07%
+             write-back + lifetime streams           122.6  1.03    126.0     5.2   74%   1.00  0.0%     1.19%     0.07%
+             reuse-count filter                       33.1  1.00     33.1    19.9   18%   1.00 39.3%     0.54%     0.17%
+             KVLearn-style (equal recompute)          99.6  1.02    101.7     6.5   56%   1.00  2.2%     1.10%     0.08%
+             blind admission (ours)                   81.6  1.00     81.7     8.1   46%   1.00  2.4%     1.04%     0.07%
+             blind + lifetime streams                 81.6  1.00     81.6     8.1   46%   1.00  2.4%     1.04%     0.07%
+             + probation 60 s                         62.8  1.00     62.8    10.5   43%   2.60  2.4%     0.72%     0.05%
+             + lifetime streams (full)                62.8  1.00     62.8    10.5   43%   2.60  2.4%     0.72%     0.05%
+             oracle                                   40.5  1.00     40.5    16.3   20%   1.00  0.0%     0.85%     0.05%
+             fairness: blind + same memory            51.6  1.00     51.6    12.7   37%   2.60  2.4%     0.60%     0.05%
+   util 90%: policy                                host GB   WAF  NAND GB life yr  fill mem GB  lost restore A restore B
+             no SSD (memory + drop)                    0.0  0.00      0.0     inf    0%   1.00 78.3%     0.29%     0.29%
+             write-through                           162.8  3.31    539.3     1.2   90%   0.00  0.0%     1.51%     0.09%  REGION FULL
+             write-back (alive)                      122.6  1.20    147.0     4.5   83%   1.00  0.0%     1.19%     0.07%
+             write-back + lifetime streams           122.6  1.09    133.4     4.9   83%   1.00  0.0%     1.19%     0.07%
+             reuse-count filter                       33.1  1.00     33.1    19.9   20%   1.00 39.3%     0.54%     0.17%
+             KVLearn-style (equal recompute)          99.6  1.05    104.8     6.3   63%   1.00  2.2%     1.10%     0.08%
+             blind admission (ours)                   81.6  1.01     82.3     8.0   52%   1.00  2.4%     1.04%     0.07%
+             blind + lifetime streams                 81.6  1.00     81.6     8.1   52%   1.00  2.4%     1.04%     0.07%
+             + probation 60 s                         62.8  1.00     62.8    10.5   48%   2.60  2.4%     0.72%     0.05%
+             + lifetime streams (full)                62.8  1.00     62.8    10.5   48%   2.60  2.4%     0.72%     0.05%
+             oracle                                   40.5  1.00     40.5    16.3   22%   1.00  0.0%     0.85%     0.05%
+             fairness: blind + same memory            51.6  1.00     51.6    12.7   41%   2.60  2.4%     0.60%     0.05%
+   [Llama-8B MCTS] KVLearn-feature threshold for equal recompute: 0.11
+
+== Llama-8B MCTS | buffer 1 GB | region = write-through peak live / util | wall 106 min
+   util 80%: policy                                host GB   WAF  NAND GB life yr  fill mem GB  lost restore A restore B
+             no SSD (memory + drop)                    0.0  0.00      0.0     inf    0%   1.00 82.7%     0.17%     0.17%
+             write-through                           212.1  2.39    505.9     1.3   80%   0.00  0.0%     0.96%     0.06%  REGION FULL
+             write-back (alive)                      171.7  1.10    188.8     3.5   76%   1.00  0.0%     0.79%     0.05%
+             write-back + lifetime streams           171.7  1.04    177.8     3.7   76%   1.00  0.0%     0.79%     0.05%
+             reuse-count filter                       53.2  1.00     53.2    12.4   20%   1.00 37.3%     0.40%     0.10%
+             KVLearn-style (equal recompute)         119.8  1.00    119.9     5.5   46%   1.00  3.3%     0.72%     0.05%
+             blind admission (ours)                  105.5  1.00    105.6     6.2   47%   1.00  3.0%     0.70%     0.05%
+             blind + lifetime streams                105.5  1.00    105.5     6.2   47%   1.00  3.0%     0.70%     0.05%
+             + probation 60 s                         90.8  1.00     90.8     7.2   46%   2.26  3.0%     0.57%     0.04%
+             + lifetime streams (full)                90.8  1.00     90.8     7.2   46%   2.26  3.0%     0.57%     0.04%
+             oracle                                   62.5  1.00     62.5    10.5   24%   1.00  0.0%     0.63%     0.04%
+             fairness: blind + same memory            79.9  1.00     79.9     8.2   42%   2.26  3.0%     0.51%     0.04%
+   util 90%: policy                                host GB   WAF  NAND GB life yr  fill mem GB  lost restore A restore B
+             no SSD (memory + drop)                    0.0  0.00      0.0     inf    0%   1.00 82.7%     0.17%     0.17%
+             write-through                           212.1  2.69    569.5     1.2   90%   0.00  0.0%     0.96%     0.06%  REGION FULL
+             write-back (alive)                      171.7  1.21    207.0     3.2   86%   1.00  0.0%     0.79%     0.05%
+             write-back + lifetime streams           171.7  1.11    190.1     3.5   86%   1.00  0.0%     0.79%     0.05%
+             reuse-count filter                       53.2  1.00     53.2    12.4   23%   1.00 37.3%     0.40%     0.10%
+             KVLearn-style (equal recompute)         119.8  1.00    120.3     5.5   52%   1.00  3.3%     0.72%     0.05%
+             blind admission (ours)                  105.5  1.01    106.2     6.2   53%   1.00  3.0%     0.70%     0.05%
+             blind + lifetime streams                105.5  1.00    105.5     6.2   53%   1.00  3.0%     0.70%     0.05%
+             + probation 60 s                         90.8  1.00     90.9     7.2   52%   2.26  3.0%     0.57%     0.04%
+             + lifetime streams (full)                90.8  1.00     90.8     7.2   52%   2.26  3.0%     0.57%     0.04%
+             oracle                                   62.5  1.00     62.5    10.5   27%   1.00  0.0%     0.63%     0.04%
+             fairness: blind + same memory            79.9  1.00     79.9     8.2   48%   2.26  3.0%     0.51%     0.04%
+   [L3B BFS] KVLearn-feature threshold for equal recompute: 0.07
+
+== L3B BFS | buffer 1 GB | region = write-through peak live / util | wall 36 min
+   util 80%: policy                                host GB   WAF  NAND GB life yr  fill mem GB  lost restore A restore B
+             no SSD (memory + drop)                    0.0  0.00      0.0     inf    0%   1.00 36.4%     0.01%     0.01%
+             write-through                            52.7  2.56    135.2     4.9   80%   0.00  0.0%     0.13%     0.01%  REGION FULL
+             write-back (alive)                       32.4  1.02     32.9    20.0   70%   1.00  0.0%     0.05%     0.00%
+             write-back + lifetime streams            32.4  1.00     32.4    20.3   70%   1.00  0.0%     0.05%     0.00%
+             reuse-count filter                        1.3  1.00      1.3   500.9    4%   1.00 36.4%     0.01%     0.01%
+             KVLearn-style (equal recompute)          19.8  1.00     19.8    33.2   49%   1.00 21.4%     0.03%     0.01%
+             blind admission (ours)                    8.8  1.00      8.8    74.9   27%   1.00 22.9%     0.03%     0.01%
+             blind + lifetime streams                  8.8  1.00      8.8    74.9   27%   1.00 22.9%     0.03%     0.01%
+             + probation 60 s                          8.4  1.00      8.4    78.3   25%   1.54 22.9%     0.02%     0.01%
+             + lifetime streams (full)                 8.4  1.00      8.4    78.3   25%   1.54 22.9%     0.02%     0.01%
+             oracle                                    0.0  0.00      0.0     inf    0%   0.43  0.0%     0.00%     0.00%
+             fairness: blind + same memory             6.1  1.00      6.1   107.0   21%   1.54 22.9%     0.02%     0.01%
+   util 90%: policy                                host GB   WAF  NAND GB life yr  fill mem GB  lost restore A restore B
+             no SSD (memory + drop)                    0.0  0.00      0.0     inf    0%   1.00 36.4%     0.01%     0.01%
+             write-through                            52.7  2.50    131.7     5.0   90%   0.00  0.0%     0.13%     0.01%  REGION FULL
+             write-back (alive)                       32.4  1.07     34.7    19.0   79%   1.00  0.0%     0.05%     0.00%
+             write-back + lifetime streams            32.4  1.04     33.6    19.6   79%   1.00  0.0%     0.05%     0.00%
+             reuse-count filter                        1.3  1.00      1.3   500.9    4%   1.00 36.4%     0.01%     0.01%
+             KVLearn-style (equal recompute)          19.8  1.00     19.8    33.2   55%   1.00 21.4%     0.03%     0.01%
+             blind admission (ours)                    8.8  1.00      8.8    74.9   30%   1.00 22.9%     0.03%     0.01%
+             blind + lifetime streams                  8.8  1.00      8.8    74.9   30%   1.00 22.9%     0.03%     0.01%
+             + probation 60 s                          8.4  1.00      8.4    78.3   28%   1.54 22.9%     0.02%     0.01%
+             + lifetime streams (full)                 8.4  1.00      8.4    78.3   28%   1.54 22.9%     0.02%     0.01%
+             oracle                                    0.0  0.00      0.0     inf    0%   0.43  0.0%     0.00%     0.00%
+             fairness: blind + same memory             6.1  1.00      6.1   107.0   24%   1.54 22.9%     0.02%     0.01%
+   [Llama-8B BFS] KVLearn-feature threshold for equal recompute: 0.10
+
+== Llama-8B BFS | buffer 1 GB | region = write-through peak live / util | wall 61 min
+   util 80%: policy                                host GB   WAF  NAND GB life yr  fill mem GB  lost restore A restore B
+             no SSD (memory + drop)                    0.0  0.00      0.0     inf    0%   1.00 48.9%     0.01%     0.01%
+             write-through                            52.1  2.31    120.5     5.5   80%   0.00  0.0%     0.08%     0.00%  REGION FULL
+             write-back (alive)                       31.8  1.03     32.6    20.1   73%   1.00  0.0%     0.04%     0.00%
+             write-back + lifetime streams            31.8  1.00     31.9    20.6   73%   1.00  0.0%     0.04%     0.00%
+             reuse-count filter                        1.6  1.00      1.6   410.9    6%   1.00 41.8%     0.01%     0.01%
+             KVLearn-style (equal recompute)          10.3  1.00     10.3    63.9   27%   1.00 39.9%     0.02%     0.01%
+             blind admission (ours)                    5.7  1.00      5.7   115.9   14%   1.00 41.0%     0.02%     0.01%
+             blind + lifetime streams                  5.7  1.00      5.7   115.9   14%   1.00 41.0%     0.02%     0.01%
+             + probation 60 s                          5.7  1.00      5.7   116.2   14%   1.13 41.0%     0.02%     0.01%
+             + lifetime streams (full)                 5.7  1.00      5.7   116.2   14%   1.13 41.0%     0.02%     0.01%
+             oracle                                    0.0  0.00      0.0     inf    0%   0.48  0.0%     0.00%     0.00%
+             fairness: blind + same memory             5.3  1.00      5.3   124.6   13%   1.13 41.0%     0.02%     0.01%
+   util 90%: policy                                host GB   WAF  NAND GB life yr  fill mem GB  lost restore A restore B
+             no SSD (memory + drop)                    0.0  0.00      0.0     inf    0%   1.00 48.9%     0.01%     0.01%
+             write-through                            52.1  2.34    121.7     5.4   90%   0.00  0.0%     0.08%     0.00%  REGION FULL
+             write-back (alive)                       31.8  1.07     34.0    19.3   82%   1.00  0.0%     0.04%     0.00%
+             write-back + lifetime streams            31.8  1.02     32.5    20.2   82%   1.00  0.0%     0.04%     0.00%
+             reuse-count filter                        1.6  1.00      1.6   410.9    7%   1.00 41.8%     0.01%     0.01%
+             KVLearn-style (equal recompute)          10.3  1.00     10.3    63.9   31%   1.00 39.9%     0.02%     0.01%
+             blind admission (ours)                    5.7  1.00      5.7   115.9   16%   1.00 41.0%     0.02%     0.01%
+             blind + lifetime streams                  5.7  1.00      5.7   115.9   16%   1.00 41.0%     0.02%     0.01%
+             + probation 60 s                          5.7  1.00      5.7   116.2   16%   1.13 41.0%     0.02%     0.01%
+             + lifetime streams (full)                 5.7  1.00      5.7   116.2   16%   1.13 41.0%     0.02%     0.01%
+             oracle                                    0.0  0.00      0.0     inf    0%   0.48  0.0%     0.00%     0.00%
+             fairness: blind + same memory             5.3  1.00      5.3   124.6   15%   1.13 41.0%     0.02%     0.01%
+
+-> /mnt/c/Users/Viswas/code/orchastrator/runs/e6/pipeline.json

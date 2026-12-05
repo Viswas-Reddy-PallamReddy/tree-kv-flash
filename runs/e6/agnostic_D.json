@@ -1,0 +1,377 @@
+{
+ "W1 MCTS": {
+  "rows": 62004,
+  "pos": 0.20561576672472745,
+  "auc_agnostic": 0.8915863791467054,
+  "auc_aware": 0.8964402469969062,
+  "auc_single": {
+   "depth": 0.8391099219296214,
+   "ctx_tok": 0.7496885673561718,
+   "tok": 0.5113640478202478,
+   "hits": 0.6895902456683811,
+   "idle": 0.5910816447043854,
+   "age": 0.5781829501154782,
+   "n_kids": 0.6561972424341131,
+   "kids_hit": 0.6597940054318961,
+   "n_sib": 0.5,
+   "sib_hit": 0.7643314573751772,
+   "parent_idle": 0.7034705543056679,
+   "tree_it": 0.679270869264457,
+   "tree_nodes": 0.679270869264457,
+   "win_overlap": 0.564970893197019,
+   "win_new": 0.6275889425273662
+  },
+  "auc_transfer": 0.8941389835062153,
+  "admission": [
+   {
+    "rule": "all",
+    "written": 532099.0,
+    "read": 224691.0,
+    "dropped_needed": 0.0,
+    "needed": 331262.0
+   },
+   {
+    "rule": "hits>=1",
+    "written": 216181.0,
+    "read": 124875.0,
+    "dropped_needed": 99816.0,
+    "needed": 331262.0
+   },
+   {
+    "rule": "learned p>=0.1",
+    "written": 515491.0,
+    "read": 224549.0,
+    "dropped_needed": 142.0,
+    "needed": 331262.0
+   },
+   {
+    "rule": "learned p>=0.2",
+    "written": 471398.0,
+    "read": 223004.0,
+    "dropped_needed": 1687.0,
+    "needed": 331262.0
+   },
+   {
+    "rule": "learned p>=0.3",
+    "written": 439656.0,
+    "read": 220386.0,
+    "dropped_needed": 4305.0,
+    "needed": 331262.0
+   },
+   {
+    "rule": "learned p>=0.5",
+    "written": 383141.0,
+    "read": 213556.0,
+    "dropped_needed": 11135.0,
+    "needed": 331262.0
+   },
+   {
+    "rule": "oracle",
+    "written": 224691.0,
+    "read": 224691.0,
+    "dropped_needed": 0.0,
+    "needed": 331262.0
+   }
+  ]
+ },
+ "hard MCTS": {
+  "rows": 292917,
+  "pos": 0.12638051052004493,
+  "auc_agnostic": 0.8922012555656109,
+  "auc_aware": 0.8970752218158784,
+  "auc_single": {
+   "depth": 0.8308874843118713,
+   "ctx_tok": 0.7332782686634757,
+   "tok": 0.5106515019537037,
+   "hits": 0.7266115302053654,
+   "idle": 0.6219202202535168,
+   "age": 0.5947259454495716,
+   "n_kids": 0.6795422245489942,
+   "kids_hit": 0.7007567810045764,
+   "n_sib": 0.5,
+   "sib_hit": 0.7772821136369163,
+   "parent_idle": 0.7225165365511198,
+   "tree_it": 0.6623720038738092,
+   "tree_nodes": 0.6623720038738092,
+   "win_overlap": 0.5658490706955701,
+   "win_new": 0.6191392980951262
+  },
+  "auc_transfer": 0.8474620562964634,
+  "admission": [
+   {
+    "rule": "all",
+    "written": 1551489.0,
+    "read": 772898.0,
+    "dropped_needed": 0.0,
+    "needed": 1030804.0
+   },
+   {
+    "rule": "hits>=1",
+    "written": 762225.0,
+    "read": 509055.0,
+    "dropped_needed": 263843.0,
+    "needed": 1030804.0
+   },
+   {
+    "rule": "learned p>=0.1",
+    "written": 719010.0,
+    "read": 596277.0,
+    "dropped_needed": 176621.0,
+    "needed": 1030804.0
+   },
+   {
+    "rule": "learned p>=0.2",
+    "written": 557655.0,
+    "read": 487904.0,
+    "dropped_needed": 284994.0,
+    "needed": 1030804.0
+   },
+   {
+    "rule": "learned p>=0.3",
+    "written": 470249.0,
+    "read": 423368.0,
+    "dropped_needed": 349530.0,
+    "needed": 1030804.0
+   },
+   {
+    "rule": "learned p>=0.5",
+    "written": 356367.0,
+    "read": 333427.0,
+    "dropped_needed": 439471.0,
+    "needed": 1030804.0
+   },
+   {
+    "rule": "oracle",
+    "written": 772898.0,
+    "read": 772898.0,
+    "dropped_needed": 0.0,
+    "needed": 1030804.0
+   }
+  ]
+ },
+ "W1 BFS": {
+  "rows": 32154,
+  "pos": 0.18560676743173476,
+  "auc_agnostic": 0.9223452291904746,
+  "auc_aware": 0.9145122416681324,
+  "auc_single": {
+   "depth": 0.5715336072024652,
+   "ctx_tok": 0.5500579646349307,
+   "tok": 0.5209215180368774,
+   "hits": 0.8383620839697206,
+   "idle": 0.8962928465807303,
+   "age": 0.5215080687468019,
+   "n_kids": 0.7810270000301003,
+   "kids_hit": 0.7935486019124068,
+   "n_sib": 0.5,
+   "sib_hit": 0.5634785955350556,
+   "parent_idle": 0.753923474908005,
+   "tree_it": 0.5750093544808034,
+   "tree_nodes": 0.5750093544808034,
+   "win_overlap": 0.5026316939919802,
+   "win_new": 0.5054503432241488
+  },
+  "auc_transfer": 0.9356447522303325,
+  "admission": [
+   {
+    "rule": "all",
+    "written": 148240.0,
+    "read": 27506.0,
+    "dropped_needed": 0.0,
+    "needed": 560693.0
+   },
+   {
+    "rule": "hits>=1",
+    "written": 32312.0,
+    "read": 9636.0,
+    "dropped_needed": 17870.0,
+    "needed": 560693.0
+   },
+   {
+    "rule": "learned p>=0.1",
+    "written": 114740.0,
+    "read": 26170.0,
+    "dropped_needed": 1336.0,
+    "needed": 560693.0
+   },
+   {
+    "rule": "learned p>=0.2",
+    "written": 72664.0,
+    "read": 20474.0,
+    "dropped_needed": 7032.0,
+    "needed": 560693.0
+   },
+   {
+    "rule": "learned p>=0.3",
+    "written": 45192.0,
+    "read": 14436.0,
+    "dropped_needed": 13070.0,
+    "needed": 560693.0
+   },
+   {
+    "rule": "learned p>=0.5",
+    "written": 12394.0,
+    "read": 4016.0,
+    "dropped_needed": 23490.0,
+    "needed": 560693.0
+   },
+   {
+    "rule": "oracle",
+    "written": 27506.0,
+    "read": 27506.0,
+    "dropped_needed": 0.0,
+    "needed": 560693.0
+   }
+  ]
+ },
+ "hard BFS": {
+  "rows": 266469,
+  "pos": 0.12348153068461998,
+  "auc_agnostic": 0.9585508391301334,
+  "auc_aware": 0.9567113504202447,
+  "auc_single": {
+   "depth": 0.6019367204393175,
+   "ctx_tok": 0.5813151535115685,
+   "tok": 0.5038485954699901,
+   "hits": 0.8774434123884784,
+   "idle": 0.9424018050844372,
+   "age": 0.5183402775562487,
+   "n_kids": 0.7903533223023974,
+   "kids_hit": 0.8302964870728093,
+   "n_sib": 0.5,
+   "sib_hit": 0.5222154750528012,
+   "parent_idle": 0.846919537827424,
+   "tree_it": 0.6141168666658141,
+   "tree_nodes": 0.6141168666658141,
+   "win_overlap": 0.5074547706408968,
+   "win_new": 0.5015780731253652
+  },
+  "auc_transfer": 0.951412035322708,
+  "admission": [
+   {
+    "rule": "all",
+    "written": 639413.0,
+    "read": 157498.0,
+    "dropped_needed": 0.0,
+    "needed": 3091411.0
+   },
+   {
+    "rule": "hits>=1",
+    "written": 168570.0,
+    "read": 53782.0,
+    "dropped_needed": 103716.0,
+    "needed": 3091411.0
+   },
+   {
+    "rule": "learned p>=0.1",
+    "written": 357279.0,
+    "read": 112946.0,
+    "dropped_needed": 44552.0,
+    "needed": 3091411.0
+   },
+   {
+    "rule": "learned p>=0.2",
+    "written": 174512.0,
+    "read": 65455.0,
+    "dropped_needed": 92043.0,
+    "needed": 3091411.0
+   },
+   {
+    "rule": "learned p>=0.3",
+    "written": 88246.0,
+    "read": 39564.0,
+    "dropped_needed": 117934.0,
+    "needed": 3091411.0
+   },
+   {
+    "rule": "learned p>=0.5",
+    "written": 15399.0,
+    "read": 8922.0,
+    "dropped_needed": 148576.0,
+    "needed": 3091411.0
+   },
+   {
+    "rule": "oracle",
+    "written": 157498.0,
+    "read": 157498.0,
+    "dropped_needed": 0.0,
+    "needed": 3091411.0
+   }
+  ]
+ },
+ "W1 DFS": {
+  "rows": 7506,
+  "pos": 0.2895017319477751,
+  "auc_agnostic": 0.9340735372122746,
+  "auc_aware": 0.9380760883381258,
+  "auc_single": {
+   "depth": 0.5069976474311974,
+   "ctx_tok": 0.5053521522729778,
+   "tok": 0.5065060008496274,
+   "hits": 0.8980106240533267,
+   "idle": 0.9111450304346277,
+   "age": 0.5008206334340903,
+   "n_kids": 0.8868133785512997,
+   "kids_hit": 0.8586524491420843,
+   "n_sib": 0.5,
+   "sib_hit": 0.8617914798920215,
+   "parent_idle": 0.5340333770860679,
+   "tree_it": 0.5033920378192067,
+   "tree_nodes": 0.5033920378192067,
+   "win_overlap": 0.5040132081425821,
+   "win_new": 0.5026854387787179
+  },
+  "auc_transfer": 0.9652244717204628,
+  "admission": [
+   {
+    "rule": "all",
+    "written": 53358.0,
+    "read": 5589.0,
+    "dropped_needed": 0.0,
+    "needed": 275019.0
+   },
+   {
+    "rule": "hits>=1",
+    "written": 1011.0,
+    "read": 0.0,
+    "dropped_needed": 5589.0,
+    "needed": 275019.0
+   },
+   {
+    "rule": "learned p>=0.1",
+    "written": 39053.0,
+    "read": 5278.0,
+    "dropped_needed": 311.0,
+    "needed": 275019.0
+   },
+   {
+    "rule": "learned p>=0.2",
+    "written": 23171.0,
+    "read": 4850.0,
+    "dropped_needed": 739.0,
+    "needed": 275019.0
+   },
+   {
+    "rule": "learned p>=0.3",
+    "written": 11095.0,
+    "read": 2639.0,
+    "dropped_needed": 2950.0,
+    "needed": 275019.0
+   },
+   {
+    "rule": "learned p>=0.5",
+    "written": 1588.0,
+    "read": 441.0,
+    "dropped_needed": 5148.0,
+    "needed": 275019.0
+   },
+   {
+    "rule": "oracle",
+    "written": 5589.0,
+    "read": 5589.0,
+    "dropped_needed": 0.0,
+    "needed": 275019.0
+   }
+  ]
+ }
+}

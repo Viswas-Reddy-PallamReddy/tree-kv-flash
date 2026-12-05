@@ -1,0 +1,58 @@
+
+== B. P(node reused within 8 iterations), agnostic features only (aware = + N, Q, PRM value)
+   W1 MCTS      62004 rows, 20.6% positive | GBDT agnostic AUC 0.892, +aware 0.896 | best single features: depth 0.84, sib_hit 0.76, ctx_tok 0.75, parent_idle 0.70, hits 0.69, tree_it 0.68
+   hard MCTS   292917 rows, 12.6% positive | GBDT agnostic AUC 0.892, +aware 0.897 | best single features: depth 0.83, sib_hit 0.78, ctx_tok 0.73, hits 0.73, parent_idle 0.72, kids_hit 0.70
+   W1 BFS       32154 rows, 18.6% positive | GBDT agnostic AUC 0.922, +aware 0.915 | best single features: idle 0.90, hits 0.84, kids_hit 0.79, n_kids 0.78, parent_idle 0.75, tree_it 0.58
+   hard BFS    266469 rows, 12.3% positive | GBDT agnostic AUC 0.959, +aware 0.957 | best single features: idle 0.94, hits 0.88, parent_idle 0.85, kids_hit 0.83, n_kids 0.79, tree_it 0.61
+   W1 DFS        7506 rows, 29.0% positive | GBDT agnostic AUC 0.934, +aware 0.938 | best single features: idle 0.91, hits 0.90, n_kids 0.89, sib_hit 0.86, kids_hit 0.86, parent_idle 0.53
+   transfer (trained only on the OTHER runs, agnostic features):
+     -> W1 MCTS    AUC 0.894
+     -> hard MCTS  AUC 0.847
+     -> W1 BFS     AUC 0.936
+     -> hard BFS   AUC 0.951
+     -> W1 DFS     AUC 0.965
+     -> W1 MCTS    AUC 0.832  (label: ever reused, for D)
+     -> hard MCTS  AUC 0.847  (label: ever reused, for D)
+     -> W1 BFS     AUC 0.917  (label: ever reused, for D)
+     -> hard BFS   AUC 0.906  (label: ever reused, for D)
+     -> W1 DFS     AUC 0.962  (label: ever reused, for D)
+
+== D. SSD admission at eviction (memory: LRU node cache, C=1024 tokens per tree); learned = other-runs model of P(ever reused)
+   run        rule               written never read  needed but dropped  (tokens; share of needed)
+   W1 MCTS    all                 532099        58%         0 ( 0.0%)
+   W1 MCTS    hits>=1             216181        42%     99816 (30.1%)
+   W1 MCTS    learned p>=0.1      515491        56%       142 ( 0.0%)
+   W1 MCTS    learned p>=0.2      471398        53%      1687 ( 0.5%)
+   W1 MCTS    learned p>=0.3      439656        50%      4305 ( 1.3%)
+   W1 MCTS    learned p>=0.5      383141        44%     11135 ( 3.4%)
+   W1 MCTS    oracle              224691         0%         0 ( 0.0%)
+   hard MCTS  all                1551489        50%         0 ( 0.0%)
+   hard MCTS  hits>=1             762225        33%    263843 (25.6%)
+   hard MCTS  learned p>=0.1      719010        17%    176621 (17.1%)
+   hard MCTS  learned p>=0.2      557655        13%    284994 (27.6%)
+   hard MCTS  learned p>=0.3      470249        10%    349530 (33.9%)
+   hard MCTS  learned p>=0.5      356367         6%    439471 (42.6%)
+   hard MCTS  oracle              772898         0%         0 ( 0.0%)
+   W1 BFS     all                 148240        81%         0 ( 0.0%)
+   W1 BFS     hits>=1              32312        70%     17870 ( 3.2%)
+   W1 BFS     learned p>=0.1      114740        77%      1336 ( 0.2%)
+   W1 BFS     learned p>=0.2       72664        72%      7032 ( 1.3%)
+   W1 BFS     learned p>=0.3       45192        68%     13070 ( 2.3%)
+   W1 BFS     learned p>=0.5       12394        68%     23490 ( 4.2%)
+   W1 BFS     oracle               27506         0%         0 ( 0.0%)
+   hard BFS   all                 639413        75%         0 ( 0.0%)
+   hard BFS   hits>=1             168570        68%    103716 ( 3.4%)
+   hard BFS   learned p>=0.1      357279        68%     44552 ( 1.4%)
+   hard BFS   learned p>=0.2      174512        62%     92043 ( 3.0%)
+   hard BFS   learned p>=0.3       88246        55%    117934 ( 3.8%)
+   hard BFS   learned p>=0.5       15399        42%    148576 ( 4.8%)
+   hard BFS   oracle              157498         0%         0 ( 0.0%)
+   W1 DFS     all                  53358        90%         0 ( 0.0%)
+   W1 DFS     hits>=1               1011       100%      5589 ( 2.0%)
+   W1 DFS     learned p>=0.1       39053        86%       311 ( 0.1%)
+   W1 DFS     learned p>=0.2       23171        79%       739 ( 0.3%)
+   W1 DFS     learned p>=0.3       11095        76%      2950 ( 1.1%)
+   W1 DFS     learned p>=0.5        1588        72%      5148 ( 1.9%)
+   W1 DFS     oracle                5589         0%         0 ( 0.0%)
+
+-> ../runs/e6/agnostic_D.json

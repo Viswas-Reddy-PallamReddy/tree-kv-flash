@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Which tree-search KV deserves a flash write</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap"> <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"> <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+html, body { margin:0; padding:0; background:#0B1219; }
+body { counter-reset: page; }
+section { width:1920px; height:1080px; box-sizing:border-box; position:relative; overflow:hidden; }
+h1, h2, h3, p, ul { margin:0; }
+ul { padding-left:1.2em; }
+li { margin-bottom:10px; }
+table { border-collapse:collapse; }
+th, td { text-align:left; padding:0.35em 0.6em; border-bottom:1px solid #D5D0C4; vertical-align:top; }
+th { font-weight:600; border-bottom:2px solid #13212E; }
+svg.xconn { position:absolute; left:0; top:0; width:100%; height:100%; overflow:visible; pointer-events:none; }
+@media screen {
+  #stage { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; }
+  #stage section { display:none; transform-origin:center center; flex:none; }
+  #stage section.on { display:flex; }
+  #hint { position:fixed; right:16px; bottom:10px; font:14px Arial, sans-serif; color:#8A939D; }
+}
+@media print {
+  @page { size:1920px 1080px; margin:0; }
+  html, body { background:none; }
+  #stage section { display:flex !important; transform:none !important; break-after:page; page-break-after:always; }
+  #hint { display:none; }
+}
+
+/* palette: ink #13212E, paper #F6F4EF, panel #ECE9E1, fast-memory blue #2F6FB0, flash orange #E0712B (text on light: #A84E16), drop grey #B7BEC6, soft text #4A5563 */
+section { background:#F6F4EF; color:#13212E; font-family:'Inter', Arial, sans-serif; font-size:28px; padding:128px 128px 160px; display:flex; flex-direction:column; gap:40px; counter-increment: page; }
+section.dark { background:#13212E; color:#F6F4EF; }
+section.accent { background:#E0712B; color:#13212E; }
+section.open { padding:128px; }
+
+h1 { font-family:'Space Grotesk', Arial, sans-serif; font-size:96px; font-weight:600; line-height:1.05; }
+h2 { font-family:'Space Grotesk', Arial, sans-serif; font-size:56px; font-weight:600; line-height:1.1; }
+h3 { font-family:'Space Grotesk', Arial, sans-serif; font-size:36px; font-weight:600; line-height:1.2; }
+p { font-size:28px; line-height:1.35; }
+
+.head { display:flex; flex-direction:column; gap:12px; }
+.eyebrow { font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; letter-spacing:2px; color:#A84E16; }
+.dark .eyebrow { color:#E0712B; }
+.lede { font-size:32px; line-height:1.35; color:#4A5563; width:1500px; }
+.dark .lede { color:#C3CCD6; }
+.soft { color:#4A5563; }
+.small { font-size:24px; line-height:1.35; }
+.mono { font-family:'JetBrains Mono', 'Courier New', monospace; }
+
+.tag { font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; line-height:1.3; color:#13212E; background:#E3DFD5; padding:6px 16px; border-radius:8px; align-self:flex-start; }
+.headrow { display:flex; justify-content:space-between; align-items:flex-end; gap:32px; }
+
+.footer { position:absolute; left:128px; bottom:64px; width:1500px; font-size:24px; line-height:1.3; color:#6B7480; }
+.pg { position:absolute; right:128px; bottom:64px; width:120px; height:32px; }
+.pg::after { content: counter(page); font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; color:#6B7480; }
+
+/* cards */
+.row { display:flex; gap:32px; }
+.card { flex:1; background:#FBFAF7; border:2px solid #DDD8CC; border-radius:16px; padding:32px; display:flex; flex-direction:column; gap:14px; }
+.card .big { font-family:'Space Grotesk', Arial, sans-serif; font-size:72px; font-weight:600; line-height:1; }
+.card .cap { font-size:26px; line-height:1.35; color:#4A5563; }
+.card .cardtitle { font-size:36px; }
+.k-blue { color:#2F6FB0; }
+.k-orange { color:#A84E16; }
+.k-ink { color:#13212E; }
+
+/* outcome boxes (keep / write / drop) */
+.opt { flex:1; border-radius:16px; padding:32px; display:flex; flex-direction:column; gap:12px; }
+.opt-keep { background:#DCE8F5; border:2px solid #2F6FB0; }
+.opt-write { background:#F7DFCC; border:2px solid #E0712B; }
+.opt-drop { background:#E6E8EB; border:2px solid #8A939D; }
+.opt .optname { font-family:'Space Grotesk', Arial, sans-serif; font-size:40px; font-weight:600; line-height:1.1; }
+.opt .optcost { font-size:28px; line-height:1.35; }
+
+/* tables */
+.tbl { font-size:28px; color:#13212E; width:1664px; }
+.tbl26 { font-size:26px; color:#13212E; width:1664px; }
+.tbl tr.hl, .tbl26 tr.hl { background:#F2E3D6; }
+
+/* diagram boxes (pinned) */
+.dhost { position:relative; width:1664px; }
+.zone { position:absolute; border-radius:20px; box-sizing:border-box; }
+.zone-a { background:#ECE9E1; }
+.zone-b { background:#E4EAF1; }
+.zlabel { position:absolute; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; letter-spacing:2px; color:#A84E16; }
+.zlabel-b { color:#2F6FB0; }
+.dbox { position:absolute; box-sizing:border-box; background:#FBFAF7; border:2px solid #C9C3B5; border-radius:14px; padding:16px 20px; font-size:24px; line-height:1.3; color:#13212E; }
+.dbox-dark { background:#13212E; border:2px solid #13212E; color:#F6F4EF; }
+.dbox-keep { background:#DCE8F5; border:2px solid #2F6FB0; }
+.dbox-write { background:#F7DFCC; border:2px solid #E0712B; }
+.dbox-drop { background:#E6E8EB; border:2px solid #8A939D; }
+.conn { color:#4A5563; border-width:3px; }
+
+/* bar charts */
+.legend { display:flex; gap:40px; align-items:center; }
+.lg { display:flex; gap:12px; align-items:center; }
+.sw { width:28px; height:28px; border-radius:6px; }
+.sw-lru { background:#B7BEC6; }
+.sw-learn { background:#2F6FB0; }
+.sw-opt { background:#13212E; }
+.sw-keep { background:#2F6FB0; }
+.sw-write { background:#E0712B; }
+.sw-drop { background:#B7BEC6; }
+.lgtext { font-size:24px; color:#4A5563; }
+
+.grp { display:flex; gap:24px; align-items:center; }
+.grplabel { width:300px; font-size:26px; line-height:1.3; }
+.bars { display:flex; flex-direction:column; gap:8px; }
+.barrow { display:flex; gap:12px; align-items:center; }
+.bar { height:30px; border-radius:4px; }
+.b-lru { background:#B7BEC6; }
+.b-learn { background:#2F6FB0; }
+.b-opt { background:#13212E; }
+.barval { font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; color:#4A5563; }
+
+.lvrow { display:flex; gap:24px; align-items:center; }
+.lvname { width:90px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:26px; }
+.stack { width:920px; display:flex; height:44px; }
+.s-keep { background:#2F6FB0; height:44px; }
+.s-write { background:#E0712B; height:44px; }
+.s-drop { background:#B7BEC6; height:44px; }
+.lvback { width:300px; font-size:26px; color:#4A5563; }
+
+/* statement + closing */
+.statement-line { font-family:'Space Grotesk', Arial, sans-serif; font-size:88px; font-weight:600; line-height:1.1; width:1500px; }
+.statement-sub { font-size:36px; line-height:1.4; width:1400px; }
+.col { flex:1; display:flex; flex-direction:column; gap:20px; }
+.list { font-size:28px; line-height:1.4; }
+.dark .list { color:#E4E9EE; }
+.coltitle { font-size:36px; }
+
+/* method slides */
+.steps { font-size:26px; line-height:1.38; padding-left:1.4em; margin:0; }
+.steps li { margin-bottom:12px; }
+.kvcard { display:flex; gap:28px; align-items:center; background:#FBFAF7; border:2px solid #DDD8CC; border-radius:16px; padding:24px 28px; }
+.kvbig { font-family:'Space Grotesk', Arial, sans-serif; font-size:64px; font-weight:600; line-height:1; white-space:nowrap; }
+.kvcap { font-size:24px; line-height:1.35; color:#4A5563; }
+
+/* why-branch bars */
+.vrow { display:flex; align-items:center; gap:16px; height:42px; }
+.vlab { width:56px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:22px; }
+.vtrack { position:relative; width:560px; height:28px; background:#ECE9E1; border-radius:4px; }
+.vfill { height:28px; background:#2F6FB0; border-radius:4px; }
+.vhalf { position:absolute; left:280px; top:-6px; height:40px; border-left:2px dashed #13212E; }
+.vnum { width:72px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:22px; color:#4A5563; }
+.vmark { font-size:22px; font-weight:600; white-space:nowrap; }
+.ok { color:#2F6FB0; }
+.bad { color:#A84E16; }
+
+/* GoT results: inline bars */
+.cbar, .rbar { display:flex; align-items:center; gap:14px; height:34px; }
+.cbar .barval, .rbar .barval { width:84px; text-align:right; white-space:nowrap; }
+.track { position:relative; height:26px; }
+.track .b { height:26px; border-radius:4px; background:#2F6FB0; }
+.cbar .lim { position:absolute; left:180px; top:-10px; height:46px; border-left:3px dashed #A84E16; }
+
+/* drive-life formula + future grid */
+.eqbox { background:#FBFAF7; border:2px solid #DDD8CC; border-radius:12px; padding:14px 18px; display:flex; flex-direction:column; gap:6px; }
+.eqbox p { font-family:'JetBrains Mono', 'Courier New', monospace; font-size:19px; line-height:1.35; color:#13212E; }
+.fgrid { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+
+/* takeaway line under each chart */
+.thread { margin-top:auto; border-top:3px solid #13212E; padding-top:16px; }
+.thread .so { font-size:30px; line-height:1.3; font-weight:600; color:#13212E; width:1600px; }
+#res-keep .bar { height:26px; }
+section > * { flex-shrink:0; }
+
+.pg::after { content: attr(data-n); }</style></head>
+<body><div id="stage">
+<section id="cover" class="dark open" style="flex-direction:row; align-items:center; gap:48px">
+<div style="width:856px; display:flex; flex-direction:column; gap:32px">
+<h1>Which tree-search KV deserves a flash write?</h1>
+<p class="lede" style="width:820px">Endurance-aware KV caching for branching LLM inference</p>
+<div style="display:flex; flex-direction:column; gap:8px"><p style="font-size:30px; color:#F6F4EF">P Viswas Reddy · Tanikonda Vyshnavi</p><p class="small" style="color:#C3CCD6">Course instructor: Dr. Priyesh Shukla</p></div>
+</div>
+<div style="display:flex; flex-direction:column; gap:20px">
+<svg width="760" height="580" viewBox="0 0 760 580" aria-label="A search tree: shallow levels hot, a middle band warm, deep levels cold"><line x1="380" y1="30" x2="40" y2="134" stroke="#3C4C5C" stroke-width="3"/><line x1="380" y1="30" x2="380" y2="134" stroke="#3C4C5C" stroke-width="3"/><line x1="380" y1="30" x2="720" y2="134" stroke="#3C4C5C" stroke-width="3"/><line x1="40" y1="134" x2="40" y2="238" stroke="#3C4C5C" stroke-width="3"/><line x1="40" y1="134" x2="176" y2="238" stroke="#3C4C5C" stroke-width="3"/><line x1="380" y1="134" x2="312" y2="238" stroke="#3C4C5C" stroke-width="3"/><line x1="380" y1="134" x2="448" y2="238" stroke="#3C4C5C" stroke-width="3"/><line x1="720" y1="134" x2="584" y2="238" stroke="#3C4C5C" stroke-width="3"/><line x1="720" y1="134" x2="720" y2="238" stroke="#3C4C5C" stroke-width="3"/><line x1="40" y1="238" x2="40" y2="342" stroke="#3C4C5C" stroke-width="3"/><line x1="40" y1="238" x2="137" y2="342" stroke="#3C4C5C" stroke-width="3"/><line x1="176" y1="238" x2="234" y2="342" stroke="#3C4C5C" stroke-width="3"/><line x1="312" y1="238" x2="331" y2="342" stroke="#3C4C5C" stroke-width="3"/><line x1="312" y1="238" x2="429" y2="342" stroke="#3C4C5C" stroke-width="3"/><line x1="448" y1="238" x2="526" y2="342" stroke="#3C4C5C" stroke-width="3"/><line x1="584" y1="238" x2="623" y2="342" stroke="#3C4C5C" stroke-width="3"/><line x1="720" y1="238" x2="720" y2="342" stroke="#3C4C5C" stroke-width="3"/><line x1="40" y1="342" x2="40" y2="446" stroke="#3C4C5C" stroke-width="3"/><line x1="40" y1="342" x2="116" y2="446" stroke="#3C4C5C" stroke-width="3"/><line x1="137" y1="342" x2="191" y2="446" stroke="#3C4C5C" stroke-width="3"/><line x1="234" y1="342" x2="267" y2="446" stroke="#3C4C5C" stroke-width="3"/><line x1="331" y1="342" x2="342" y2="446" stroke="#3C4C5C" stroke-width="3"/><line x1="331" y1="342" x2="418" y2="446" stroke="#3C4C5C" stroke-width="3"/><line x1="429" y1="342" x2="493" y2="446" stroke="#3C4C5C" stroke-width="3"/><line x1="526" y1="342" x2="569" y2="446" stroke="#3C4C5C" stroke-width="3"/><line x1="623" y1="342" x2="644" y2="446" stroke="#3C4C5C" stroke-width="3"/><line x1="720" y1="342" x2="720" y2="446" stroke="#3C4C5C" stroke-width="3"/><line x1="40" y1="446" x2="40" y2="550" stroke="#3C4C5C" stroke-width="3"/><line x1="116" y1="446" x2="116" y2="550" stroke="#3C4C5C" stroke-width="3"/><line x1="116" y1="446" x2="191" y2="550" stroke="#3C4C5C" stroke-width="3"/><line x1="267" y1="446" x2="267" y2="550" stroke="#3C4C5C" stroke-width="3"/><line x1="342" y1="446" x2="342" y2="550" stroke="#3C4C5C" stroke-width="3"/><line x1="342" y1="446" x2="418" y2="550" stroke="#3C4C5C" stroke-width="3"/><line x1="418" y1="446" x2="493" y2="550" stroke="#3C4C5C" stroke-width="3"/><line x1="569" y1="446" x2="569" y2="550" stroke="#3C4C5C" stroke-width="3"/><line x1="644" y1="446" x2="644" y2="550" stroke="#3C4C5C" stroke-width="3"/><line x1="720" y1="446" x2="720" y2="550" stroke="#3C4C5C" stroke-width="3"/><circle cx="380" cy="30" r="13" fill="#5B9BD5"/><circle cx="40" cy="134" r="13" fill="#5B9BD5"/><circle cx="380" cy="134" r="13" fill="#5B9BD5"/><circle cx="720" cy="134" r="13" fill="#5B9BD5"/><circle cx="40" cy="238" r="13" fill="#5B9BD5"/><circle cx="176" cy="238" r="13" fill="#5B9BD5"/><circle cx="312" cy="238" r="13" fill="#5B9BD5"/><circle cx="448" cy="238" r="13" fill="#5B9BD5"/><circle cx="584" cy="238" r="13" fill="#5B9BD5"/><circle cx="720" cy="238" r="13" fill="#5B9BD5"/><circle cx="40" cy="342" r="13" fill="#5B9BD5"/><circle cx="137" cy="342" r="13" fill="#5B9BD5"/><circle cx="234" cy="342" r="13" fill="#E0712B"/><circle cx="331" cy="342" r="13" fill="#5B9BD5"/><circle cx="429" cy="342" r="13" fill="#5B9BD5"/><circle cx="526" cy="342" r="13" fill="#5B9BD5"/><circle cx="623" cy="342" r="13" fill="#E0712B"/><circle cx="720" cy="342" r="13" fill="#5B9BD5"/><circle cx="40" cy="446" r="13" fill="#E0712B"/><circle cx="116" cy="446" r="13" fill="#E0712B"/><circle cx="191" cy="446" r="13" fill="#5E6B78"/><circle cx="267" cy="446" r="13" fill="#E0712B"/><circle cx="342" cy="446" r="13" fill="#E0712B"/><circle cx="418" cy="446" r="13" fill="#5E6B78"/><circle cx="493" cy="446" r="13" fill="#E0712B"/><circle cx="569" cy="446" r="13" fill="#E0712B"/><circle cx="644" cy="446" r="13" fill="#5E6B78"/><circle cx="720" cy="446" r="13" fill="#E0712B"/><circle cx="40" cy="550" r="13" fill="#5E6B78"/><circle cx="116" cy="550" r="13" fill="#5E6B78"/><circle cx="191" cy="550" r="13" fill="#5E6B78"/><circle cx="267" cy="550" r="13" fill="#E0712B"/><circle cx="342" cy="550" r="13" fill="#5E6B78"/><circle cx="418" cy="550" r="13" fill="#5E6B78"/><circle cx="493" cy="550" r="13" fill="#5E6B78"/><circle cx="569" cy="550" r="13" fill="#5E6B78"/><circle cx="644" cy="550" r="13" fill="#5E6B78"/><circle cx="720" cy="550" r="13" fill="#5E6B78"/></svg>
+<div class="legend">
+<div class="lg"><div class="sw" style="background:#5B9BD5"></div><p class="lgtext" style="color:#C3CCD6">kept in fast memory</p></div>
+<div class="lg"><div class="sw" style="background:#E0712B"></div><p class="lgtext" style="color:#C3CCD6">written to SSD</p></div>
+<div class="lg"><div class="sw" style="background:#5E6B78"></div><p class="lgtext" style="color:#C3CCD6">dropped</p></div>
+</div>
+</div>
+</section>
+
+<section id="branching" style="gap:32px">
+<div class="head">
+<h2>Branching inference: explore many paths, keep the best</h2>
+</div>
+<div class="row" style="gap:48px; align-items:flex-start">
+<div style="width:820px; display:flex; flex-direction:column; gap:20px">
+<svg width="820" height="530" viewBox="0 0 820 530" role="img" aria-label="One chain of reasoning steps compared with a branching tree of steps that share the prompt"><text x="110" y="30" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="600" fill="#13212E" text-anchor="middle">One chain</text><rect x="44" y="62" width="132" height="44" rx="10" fill="#13212E"/><text x="110" y="92" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="600" fill="#F6F4EF" text-anchor="middle">prompt</text><line x1="110" y1="106" x2="110" y2="490" stroke="#C9CED4" stroke-width="3"/><circle cx="110" cy="174" r="14" fill="#2F6FB0"/><circle cx="110" cy="254" r="14" fill="#2F6FB0"/><circle cx="110" cy="334" r="14" fill="#2F6FB0"/><circle cx="110" cy="414" r="14" fill="#2F6FB0"/><rect x="96" y="476" width="28" height="28" rx="3" fill="#13212E"/><line x1="250" y1="10" x2="250" y2="530" stroke="#DDD8CC" stroke-width="2"/><text x="520" y="30" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="600" fill="#13212E" text-anchor="middle">Branching</text><line x1="520" y1="84" x2="410" y2="174" stroke="#C9CED4" stroke-width="3"/><line x1="520" y1="84" x2="570" y2="174" stroke="#C9CED4" stroke-width="3"/><line x1="520" y1="84" x2="714" y2="174" stroke="#C9CED4" stroke-width="3"/><line x1="410" y1="174" x2="362" y2="264" stroke="#C9CED4" stroke-width="3"/><line x1="410" y1="174" x2="458" y2="264" stroke="#C9CED4" stroke-width="3"/><line x1="362" y1="264" x2="330" y2="354" stroke="#C9CED4" stroke-width="3"/><line x1="362" y1="264" x2="394" y2="354" stroke="#C9CED4" stroke-width="3"/><line x1="570" y1="174" x2="522" y2="264" stroke="#C9CED4" stroke-width="3"/><line x1="570" y1="174" x2="618" y2="264" stroke="#C9CED4" stroke-width="3"/><line x1="522" y1="264" x2="522" y2="354" stroke="#C9CED4" stroke-width="3"/><line x1="618" y1="264" x2="586" y2="354" stroke="#C9CED4" stroke-width="3"/><line x1="618" y1="264" x2="650" y2="354" stroke="#C9CED4" stroke-width="3"/><rect x="454" y="62" width="132" height="44" rx="10" fill="#13212E"/><text x="520" y="92" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="600" fill="#F6F4EF" text-anchor="middle">prompt</text><circle cx="410" cy="174" r="14.0" fill="#2F6FB0"/><circle cx="362" cy="264" r="14.0" fill="#2F6FB0"/><rect x="316" y="340" width="28" height="28" rx="3" fill="#13212E"/><circle cx="394" cy="354" r="14.0" fill="#B7BEC6"/><circle cx="458" cy="264" r="14.0" fill="#B7BEC6"/><circle cx="570" cy="174" r="14.0" fill="#2F6FB0"/><circle cx="522" cy="264" r="14.0" fill="#2F6FB0"/><rect x="508" y="340" width="28" height="28" rx="3" fill="#13212E"/><circle cx="618" cy="264" r="14.0" fill="#2F6FB0"/><circle cx="586" cy="354" r="14.0" fill="#B7BEC6"/><rect x="636" y="340" width="28" height="28" rx="3" fill="#13212E"/><circle cx="714" cy="174" r="14.0" fill="#B7BEC6"/><rect x="542" y="247" width="104" height="34" rx="8" fill="#ECE9E1"/><text x="594" y="271" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#13212E" text-anchor="middle">PRM 0.82</text><text x="440" y="52" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#4A5563" text-anchor="end">prompt KV is</text><text x="440" y="76" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#4A5563" text-anchor="end">shared by all</text><text x="440" y="100" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#4A5563" text-anchor="end">branches</text></svg>
+<div class="legend">
+<div class="lg"><div class="sw" style="background:#2F6FB0; border-radius:50%"></div><p class="lgtext">extended (KV reused)</p></div>
+<div class="lg"><div class="sw" style="background:#B7BEC6; border-radius:50%"></div><p class="lgtext">never extended</p></div>
+<div class="lg"><div class="sw" style="background:#13212E"></div><p class="lgtext">answer</p></div>
+</div>
+</div>
+<div class="col" style="gap:22px">
+<p style="font-size:28px; line-height:1.4">Instead of writing one answer, the model writes many partial solutions that share a prefix, and a scorer decides which ones to continue.</p>
+<ul class="list" style="font-size:26px">
+<li><b>Node</b> = one reasoning step (text up to a blank line); its children continue from it.</li>
+<li><b>Process reward model (PRM)</b> scores every step.</li>
+<li><b>Search method</b> picks which node to extend next, which to abandon, and how to choose the final answer.</li>
+</ul>
+<div style="background:#13212E; border-radius:16px; padding:24px 28px">
+<p style="font-size:26px; line-height:1.4; color:#F6F4EF"><b>Systems view:</b> a node’s KV cache is its parent’s KV plus its own step. Children reuse it through prefix caching, but only while it is still in memory, and hundreds of branches sit idle while others run.</p>
+</div>
+</div>
+</div>
+<div class="thread"><p class="so">Every open branch keeps its whole prefix KV alive while it waits for its turn.</p></div>
+<div class="pg" data-n="2"></div>
+</section>
+
+<section id="why" style="gap:28px">
+<div class="headrow">
+<div class="head">
+<h2>One chain is unreliable; a vote over many is not</h2>
+</div>
+<p class="tag">measured</p>
+</div>
+<div class="row" style="gap:56px; align-items:flex-start">
+<div style="width:900px; display:flex; flex-direction:column; gap:6px">
+<p class="small soft" style="margin-bottom:8px">Traces (of 32) that reach the right answer, per AIME-2025 problem</p>
+<div class="vrow"><p class="vlab">P1</p><div class="vtrack"><div class="vfill" style="width:262px"></div><div class="vhalf"></div></div><p class="vnum">15/32</p><p class="vmark ok">✓ vote right</p></div>
+<div class="vrow"><p class="vlab">P2</p><div class="vtrack"><div class="vfill" style="width:228px"></div><div class="vhalf"></div></div><p class="vnum">13/32</p><p class="vmark ok">✓ vote right</p></div>
+<div class="vrow"><p class="vlab">P3</p><div class="vtrack"><div class="vfill" style="width:525px"></div><div class="vhalf"></div></div><p class="vnum">30/32</p><p class="vmark ok">✓ vote right</p></div>
+<div class="vrow"><p class="vlab">P4</p><div class="vtrack"><div class="vfill" style="width:402px"></div><div class="vhalf"></div></div><p class="vnum">23/32</p><p class="vmark ok">✓ vote right</p></div>
+<div class="vrow"><p class="vlab">P5</p><div class="vtrack"><div class="vfill" style="width:245px"></div><div class="vhalf"></div></div><p class="vnum">14/32</p><p class="vmark ok">✓ vote right</p></div>
+<div class="vrow"><p class="vlab">P6</p><div class="vtrack"><div class="vfill" style="width:525px"></div><div class="vhalf"></div></div><p class="vnum">30/32</p><p class="vmark ok">✓ vote right</p></div>
+<div class="vrow"><p class="vlab">P7</p><div class="vtrack"><div class="vfill" style="width:0px"></div><div class="vhalf"></div></div><p class="vnum">0/32</p><p class="vmark bad">✗ vote wrong</p></div>
+<div class="vrow"><p class="vlab">P8</p><div class="vtrack"><div class="vfill" style="width:280px"></div><div class="vhalf"></div></div><p class="vnum">16/32</p><p class="vmark ok">✓ vote right</p></div>
+<div class="vrow"><p class="vlab">P9</p><div class="vtrack"><div class="vfill" style="width:210px"></div><div class="vhalf"></div></div><p class="vnum">12/32</p><p class="vmark ok">✓ vote right</p></div>
+<div class="vrow"><p class="vlab">P10</p><div class="vtrack"><div class="vfill" style="width:18px"></div><div class="vhalf"></div></div><p class="vnum">1/32</p><p class="vmark bad">✗ vote wrong</p></div>
+<p class="small soft" style="margin-top:8px">Dashed line = 50%. R1-Distill-Llama-8B, 32 traces per problem, temperature 0.6.</p>
+</div>
+<div class="col" style="gap:24px">
+<div class="card" style="flex:none"><p class="big k-blue">48% → 80%</p><p class="cap">one trace right vs the vote of 32 traces right. On P1, P2, P5 and P9 fewer than half the traces are right, yet the vote is right: wrong answers disagree with each other.</p></div>
+<div class="card" style="flex:none"><p class="big k-orange" style="font-size:56px">32× the tokens</p><p class="cap">286k tokens per problem, about 37 GB of KV cache.</p></div>
+<p class="small soft">Published: search at test time lets a small model beat a 14× larger one at equal compute (Snell et al., 2408.03314); MCTS lifts a 7B model from 58.8% to 90.0% on MATH (rStar-Math, 2501.04519).</p>
+</div>
+</div>
+<div class="thread"><p class="so">Branching buys accuracy with tokens: 48% → 80% correct, for 32× the tokens and ≈37 GB of KV per problem.</p></div>
+<p class="footer">KV per token from the model config (128 KiB, bf16).</p>
+<div class="pg" data-n="3"></div>
+</section>
+
+<section id="where" style="gap:32px">
+<div class="head">
+<h2>Branching is used wherever answer quality matters</h2>
+</div>
+<div style="display:flex; flex-wrap:wrap; gap:32px; width:1664px">
+<div class="card" style="flex:none; width:533px; height:250px; box-sizing:border-box"><h3>Parallel thinking</h3><p class="cap">Sample many full reasoning traces and vote; stop weak traces early (self-consistency, DeepConf 2508.15260).</p></div>
+<div class="card" style="flex:none; width:533px; height:250px; box-sizing:border-box"><h3>Verifier-guided search</h3><p class="cap">A process reward model scores every step; beam or best-first search keeps the promising partial solutions.</p></div>
+<div class="card" style="flex:none; width:533px; height:250px; box-sizing:border-box"><h3>Tree search</h3><p class="cap">MCTS over reasoning steps for math (rStar-Math) and over proof steps in theorem proving (DeepSeek-Prover-V1.5).</p></div>
+<div class="card" style="flex:none; width:533px; height:250px; box-sizing:border-box"><h3>Code and agents</h3><p class="cap">Generate many candidate programs or action sequences, run tests or tools, keep what passes (AlphaCode).</p></div>
+<div class="card" style="flex:none; width:533px; height:250px; box-sizing:border-box"><h3>RL training</h3><p class="cap">GRPO samples a group of answers per prompt to score each against the group (DeepSeekMath); tree rollouts share prefixes.</p></div>
+<div class="card" style="flex:none; width:533px; height:250px; box-sizing:border-box"><h3>Serving engines</h3><p class="cap">SGLang keeps a radix tree of shared prefixes and has a fork primitive; vLLM has prefix caching and parallel sampling.</p></div>
+</div>
+<div class="thread"><p class="so">Many sequences share a prefix and are alive at the same time, so all their KV competes for the same GPU memory.</p></div>
+<div class="pg" data-n="4"></div>
+</section>
+
+<section id="m-bon" style="gap:32px">
+<div class="head">
+<h2>Best-of-N: many independent chains, then a vote</h2>
+</div>
+<div class="row" style="gap:48px; align-items:flex-start">
+<div style="width:820px; display:flex; flex-direction:column; gap:16px">
+<svg width="820" height="545" viewBox="0 0 820 545" role="img" aria-label="Six independent chains of steps from one prompt, each ending in an answer"><line x1="525" y1="40" x2="300" y2="128" stroke="#C9CED4" stroke-width="3"/><line x1="525" y1="40" x2="390" y2="128" stroke="#C9CED4" stroke-width="3"/><line x1="525" y1="40" x2="480" y2="128" stroke="#C9CED4" stroke-width="3"/><line x1="525" y1="40" x2="570" y2="128" stroke="#C9CED4" stroke-width="3"/><line x1="525" y1="40" x2="660" y2="128" stroke="#C9CED4" stroke-width="3"/><line x1="525" y1="40" x2="750" y2="128" stroke="#C9CED4" stroke-width="3"/><line x1="300" y1="128" x2="300" y2="216" stroke="#C9CED4" stroke-width="3"/><line x1="300" y1="216" x2="300" y2="304" stroke="#C9CED4" stroke-width="3"/><line x1="300" y1="304" x2="300" y2="392" stroke="#C9CED4" stroke-width="3"/><line x1="300" y1="392" x2="300" y2="480" stroke="#C9CED4" stroke-width="3"/><line x1="390" y1="128" x2="390" y2="216" stroke="#C9CED4" stroke-width="3"/><line x1="390" y1="216" x2="390" y2="304" stroke="#C9CED4" stroke-width="3"/><line x1="390" y1="304" x2="390" y2="392" stroke="#C9CED4" stroke-width="3"/><line x1="480" y1="128" x2="480" y2="216" stroke="#C9CED4" stroke-width="3"/><line x1="480" y1="216" x2="480" y2="304" stroke="#C9CED4" stroke-width="3"/><line x1="480" y1="304" x2="480" y2="392" stroke="#C9CED4" stroke-width="3"/><line x1="480" y1="392" x2="480" y2="480" stroke="#C9CED4" stroke-width="3"/><line x1="570" y1="128" x2="570" y2="216" stroke="#C9CED4" stroke-width="3"/><line x1="570" y1="216" x2="570" y2="304" stroke="#C9CED4" stroke-width="3"/><line x1="660" y1="128" x2="660" y2="216" stroke="#C9CED4" stroke-width="3"/><line x1="660" y1="216" x2="660" y2="304" stroke="#C9CED4" stroke-width="3"/><line x1="660" y1="304" x2="660" y2="392" stroke="#C9CED4" stroke-width="3"/><line x1="660" y1="392" x2="660" y2="480" stroke="#C9CED4" stroke-width="3"/><line x1="750" y1="128" x2="750" y2="216" stroke="#C9CED4" stroke-width="3"/><line x1="750" y1="216" x2="750" y2="304" stroke="#C9CED4" stroke-width="3"/><line x1="750" y1="304" x2="750" y2="392" stroke="#C9CED4" stroke-width="3"/><rect x="459" y="18" width="132" height="44" rx="10" fill="#13212E"/><text x="525" y="48" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="600" fill="#F6F4EF" text-anchor="middle">prompt</text><circle cx="300" cy="128" r="14.0" fill="#2F6FB0"/><circle cx="300" cy="216" r="14.0" fill="#2F6FB0"/><circle cx="300" cy="304" r="14.0" fill="#2F6FB0"/><circle cx="300" cy="392" r="14.0" fill="#2F6FB0"/><rect x="286" y="466" width="28" height="28" rx="3" fill="#13212E"/><circle cx="390" cy="128" r="14.0" fill="#2F6FB0"/><circle cx="390" cy="216" r="14.0" fill="#2F6FB0"/><circle cx="390" cy="304" r="14.0" fill="#2F6FB0"/><rect x="376" y="378" width="28" height="28" rx="3" fill="#13212E"/><circle cx="480" cy="128" r="14.0" fill="#2F6FB0"/><circle cx="480" cy="216" r="14.0" fill="#2F6FB0"/><circle cx="480" cy="304" r="14.0" fill="#2F6FB0"/><circle cx="480" cy="392" r="14.0" fill="#2F6FB0"/><rect x="466" y="466" width="28" height="28" rx="3" fill="#13212E"/><circle cx="570" cy="128" r="14.0" fill="#2F6FB0"/><circle cx="570" cy="216" r="14.0" fill="#2F6FB0"/><rect x="556" y="290" width="28" height="28" rx="3" fill="#13212E"/><circle cx="660" cy="128" r="14.0" fill="#2F6FB0"/><circle cx="660" cy="216" r="14.0" fill="#2F6FB0"/><circle cx="660" cy="304" r="14.0" fill="#2F6FB0"/><circle cx="660" cy="392" r="14.0" fill="#2F6FB0"/><rect x="646" y="466" width="28" height="28" rx="3" fill="#13212E"/><circle cx="750" cy="128" r="14.0" fill="#2F6FB0"/><circle cx="750" cy="216" r="14.0" fill="#2F6FB0"/><circle cx="750" cy="304" r="14.0" fill="#2F6FB0"/><rect x="736" y="378" width="28" height="28" rx="3" fill="#13212E"/><text x="410" y="530" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="400" fill="#4A5563" text-anchor="middle">6 of 16 chains shown  →  PRM-weighted vote over the answers</text><text x="448" y="46" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#A84E16" text-anchor="end">MATH-500 #12</text><text x="0" y="122" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#A84E16" text-anchor="start">step 1 · PRM 0.75</text><text x="0" y="147" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#13212E" text-anchor="start">divisors of 284, excl. 284</text><line x1="264" y1="140" x2="282" y2="132" stroke="#A84E16" stroke-width="2" stroke-dasharray="5 4"/><circle cx="300" cy="128" r="20" fill="none" stroke="#A84E16" stroke-width="3"/><text x="0" y="208" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#A84E16" text-anchor="start">step 2 · PRM 0.47</text><text x="0" y="233" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#13212E" text-anchor="start">1 + 4 + 71 + 284 = 360</text><text x="0" y="258" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#13212E" text-anchor="start">wrong, yet it continues</text><line x1="236" y1="228" x2="282" y2="219" stroke="#A84E16" stroke-width="2" stroke-dasharray="5 4"/><circle cx="300" cy="216" r="20" fill="none" stroke="#A84E16" stroke-width="3"/></svg>
+<p class="small soft">Every chain is extended one step per round; nothing is pruned. Orange: a real Llama-3.1-8B branch.</p>
+</div>
+<div class="col" style="gap:24px">
+<h3>How it works</h3>
+<ol class="steps">
+<li>Start N chains from the prompt.</li>
+<li>Each round, extend every unfinished chain by one step.</li>
+<li>Stop a chain when it gives an answer.</li>
+<li>Answer = vote over chains, weighted by PRM score.</li>
+</ol>
+<div class="kvcard"><p class="kvbig k-blue">≈ 100%</p><p class="kvcap">of evicted KV is needed again: every chain returns next round. 128 chains overflow the pool, so the order of chains matters more than which to keep.</p></div>
+</div>
+</div>
+<div class="thread"><p class="so">Every chain is resumed next round, so nearly all evicted KV is needed again.</p></div>
+<p class="footer">Our runs: N = 16 chains, ≤ 40 rounds; Llama-3.1-8B and gemma-4-E4B, 40 problems; MATH-500 level 5, RLHFlow Llama3.1-8B PRM, 8 problems at once. Reuse share: simulated on measured traces.</p>
+<div class="pg" data-n="5"></div>
+</section>
+
+<section id="m-beam" style="gap:32px">
+<div class="head">
+<h2>Beam: keep the best k paths at every step</h2>
+</div>
+<div class="row" style="gap:48px; align-items:flex-start">
+<div style="width:820px; display:flex; flex-direction:column; gap:16px">
+<svg width="820" height="500" viewBox="0 0 820 500" role="img" aria-label="Beam search with width 2: at each level the two best of six candidates are kept"><line x1="404" y1="40" x2="162" y2="152" stroke="#C9CED4" stroke-width="3"/><line x1="404" y1="40" x2="525" y2="152" stroke="#C9CED4" stroke-width="3"/><line x1="404" y1="40" x2="646" y2="152" stroke="#C9CED4" stroke-width="3"/><line x1="162" y1="152" x2="30" y2="264" stroke="#C9CED4" stroke-width="3"/><line x1="162" y1="152" x2="140" y2="264" stroke="#C9CED4" stroke-width="3"/><line x1="162" y1="152" x2="294" y2="264" stroke="#C9CED4" stroke-width="3"/><line x1="140" y1="264" x2="74" y2="376" stroke="#C9CED4" stroke-width="3"/><line x1="140" y1="264" x2="118" y2="376" stroke="#C9CED4" stroke-width="3"/><line x1="140" y1="264" x2="206" y2="376" stroke="#C9CED4" stroke-width="3"/><line x1="206" y1="376" x2="162" y2="488" stroke="#C9CED4" stroke-width="3"/><line x1="206" y1="376" x2="206" y2="488" stroke="#C9CED4" stroke-width="3"/><line x1="206" y1="376" x2="250" y2="488" stroke="#C9CED4" stroke-width="3"/><line x1="525" y1="152" x2="448" y2="264" stroke="#C9CED4" stroke-width="3"/><line x1="525" y1="152" x2="558" y2="264" stroke="#C9CED4" stroke-width="3"/><line x1="525" y1="152" x2="602" y2="264" stroke="#C9CED4" stroke-width="3"/><line x1="448" y1="264" x2="382" y2="376" stroke="#C9CED4" stroke-width="3"/><line x1="448" y1="264" x2="470" y2="376" stroke="#C9CED4" stroke-width="3"/><line x1="448" y1="264" x2="514" y2="376" stroke="#C9CED4" stroke-width="3"/><line x1="382" y1="376" x2="338" y2="488" stroke="#C9CED4" stroke-width="3"/><line x1="382" y1="376" x2="382" y2="488" stroke="#C9CED4" stroke-width="3"/><line x1="382" y1="376" x2="426" y2="488" stroke="#C9CED4" stroke-width="3"/><rect x="338" y="18" width="132" height="44" rx="10" fill="#13212E"/><text x="404" y="48" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="600" fill="#F6F4EF" text-anchor="middle">prompt</text><circle cx="162" cy="152" r="14.0" fill="#2F6FB0"/><circle cx="30" cy="264" r="14.0" fill="#B7BEC6"/><circle cx="140" cy="264" r="14.0" fill="#2F6FB0"/><circle cx="74" cy="376" r="14.0" fill="#B7BEC6"/><circle cx="118" cy="376" r="14.0" fill="#B7BEC6"/><circle cx="206" cy="376" r="14.0" fill="#2F6FB0"/><rect x="148" y="474" width="28" height="28" rx="3" fill="#13212E"/><circle cx="206" cy="488" r="14.0" fill="#B7BEC6"/><circle cx="250" cy="488" r="14.0" fill="#B7BEC6"/><circle cx="294" cy="264" r="14.0" fill="#B7BEC6"/><circle cx="525" cy="152" r="14.0" fill="#2F6FB0"/><circle cx="448" cy="264" r="14.0" fill="#2F6FB0"/><circle cx="382" cy="376" r="14.0" fill="#2F6FB0"/><circle cx="338" cy="488" r="14.0" fill="#B7BEC6"/><rect x="368" y="474" width="28" height="28" rx="3" fill="#13212E"/><circle cx="426" cy="488" r="14.0" fill="#B7BEC6"/><circle cx="470" cy="376" r="14.0" fill="#B7BEC6"/><circle cx="514" cy="376" r="14.0" fill="#B7BEC6"/><circle cx="558" cy="264" r="14.0" fill="#B7BEC6"/><circle cx="602" cy="264" r="14.0" fill="#B7BEC6"/><circle cx="646" cy="152" r="14.0" fill="#B7BEC6"/><text x="690" y="159" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#4A5563" text-anchor="start">keep 2 of 3</text><text x="690" y="271" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#4A5563" text-anchor="start">keep 2 of 6</text><text x="690" y="383" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#4A5563" text-anchor="start">keep 2 of 6</text><text x="690" y="495" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#4A5563" text-anchor="start">2 answers</text><text x="484" y="46" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#A84E16" text-anchor="start">MATH-500 #12</text><text x="0" y="74" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#A84E16" text-anchor="start">step 1 · PRM 0.62</text><text x="0" y="99" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#13212E" text-anchor="start">divisors 1, 2, 4, 71, 142</text><line x1="130" y1="108" x2="152" y2="139" stroke="#A84E16" stroke-width="2" stroke-dasharray="5 4"/><circle cx="162" cy="152" r="20" fill="none" stroke="#A84E16" stroke-width="3"/><text x="222" y="312" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#A84E16" text-anchor="start">step 2 · PRM 0.95</text><text x="222" y="337" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#13212E" text-anchor="start">sum = 220</text><line x1="220" y1="305" x2="156" y2="274" stroke="#A84E16" stroke-width="2" stroke-dasharray="5 4"/><circle cx="140" cy="264" r="20" fill="none" stroke="#A84E16" stroke-width="3"/></svg>
+<p class="small soft">Illustration: width 2, 3 children per beam. Our runs: width 4, 4 children (16 candidates per step). Orange: a real Llama-3.1-8B branch.</p>
+</div>
+<div class="col" style="gap:24px">
+<h3>How it works</h3>
+<ol class="steps">
+<li>Expand each of the k beams into several children.</li>
+<li>Score all children with the PRM.</li>
+<li>Keep the k best; prune the rest at once.</li>
+<li>Repeat until answers are found or the budget ends.</li>
+</ol>
+<div class="kvcard"><p class="kvbig k-blue">≈ 100%</p><p class="kvcap">of evicted live KV comes back: survivors are extended at the next step. Pruned branches die immediately, so they never need a write.</p></div>
+</div>
+</div>
+<div class="thread"><p class="so">Pruned paths die instantly; only the survivors' KV is needed again.</p></div>
+<p class="footer">Our runs: width 4 × 4 children, ≤ 120 expansions; Llama-3.1-8B and gemma-4-E4B, 30 problems; MATH-500 level 5, RLHFlow Llama3.1-8B PRM, 8 problems at once. Reuse share: simulated on measured traces.</p>
+<div class="pg" data-n="6"></div>
+</section>
+
+<section id="m-bfs" style="gap:32px">
+<div class="head">
+<h2>Best-first: always expand the best-scored open node</h2>
+</div>
+<div class="row" style="gap:48px; align-items:flex-start">
+<div style="width:820px; display:flex; flex-direction:column; gap:16px">
+<svg width="820" height="520" viewBox="0 0 820 520" role="img" aria-label="Best-first search: expansions 1 to 3 dive down one path, hit a dead end, then jump back to another node"><line x1="396" y1="40" x2="60" y2="152" stroke="#C9CED4" stroke-width="3"/><line x1="396" y1="40" x2="452" y2="152" stroke="#C9CED4" stroke-width="3"/><line x1="396" y1="40" x2="732" y2="152" stroke="#C9CED4" stroke-width="3"/><line x1="452" y1="152" x2="228" y2="264" stroke="#C9CED4" stroke-width="3"/><line x1="452" y1="152" x2="508" y2="264" stroke="#C9CED4" stroke-width="3"/><line x1="452" y1="152" x2="676" y2="264" stroke="#C9CED4" stroke-width="3"/><line x1="228" y1="264" x2="116" y2="376" stroke="#C9CED4" stroke-width="3"/><line x1="228" y1="264" x2="228" y2="376" stroke="#C9CED4" stroke-width="3"/><line x1="228" y1="264" x2="340" y2="376" stroke="#C9CED4" stroke-width="3"/><line x1="228" y1="376" x2="172" y2="488" stroke="#C9CED4" stroke-width="3"/><line x1="228" y1="376" x2="228" y2="488" stroke="#C9CED4" stroke-width="3"/><line x1="228" y1="376" x2="284" y2="488" stroke="#C9CED4" stroke-width="3"/><line x1="508" y1="264" x2="396" y2="376" stroke="#C9CED4" stroke-width="3"/><line x1="508" y1="264" x2="508" y2="376" stroke="#C9CED4" stroke-width="3"/><line x1="508" y1="264" x2="620" y2="376" stroke="#C9CED4" stroke-width="3"/><line x1="508" y1="376" x2="452" y2="488" stroke="#C9CED4" stroke-width="3"/><line x1="508" y1="376" x2="508" y2="488" stroke="#C9CED4" stroke-width="3"/><line x1="508" y1="376" x2="564" y2="488" stroke="#C9CED4" stroke-width="3"/><rect x="330" y="18" width="132" height="44" rx="10" fill="#13212E"/><text x="396" y="48" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="600" fill="#F6F4EF" text-anchor="middle">prompt</text><circle cx="60" cy="152" r="14.0" fill="#B7BEC6"/><circle cx="452" cy="152" r="14.0" fill="#2F6FB0"/><text x="452" y="159" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#FFFFFF" text-anchor="middle">1</text><circle cx="228" cy="264" r="14.0" fill="#2F6FB0"/><text x="228" y="271" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#FFFFFF" text-anchor="middle">4</text><circle cx="116" cy="376" r="14.0" fill="#B7BEC6"/><circle cx="228" cy="376" r="14.0" fill="#2F6FB0"/><text x="228" y="383" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#FFFFFF" text-anchor="middle">5</text><circle cx="172" cy="488" r="14.0" fill="#B7BEC6"/><rect x="214" y="474" width="28" height="28" rx="3" fill="#13212E"/><circle cx="284" cy="488" r="14.0" fill="#B7BEC6"/><circle cx="340" cy="376" r="14.0" fill="#B7BEC6"/><circle cx="508" cy="264" r="14.0" fill="#2F6FB0"/><text x="508" y="271" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#FFFFFF" text-anchor="middle">2</text><circle cx="396" cy="376" r="14.0" fill="#B7BEC6"/><circle cx="508" cy="376" r="14.0" fill="#2F6FB0"/><text x="508" y="383" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#FFFFFF" text-anchor="middle">3</text><circle cx="452" cy="488" r="14.0" fill="#B7BEC6"/><circle cx="508" cy="488" r="14.0" fill="#B7BEC6"/><circle cx="564" cy="488" r="14.0" fill="#B7BEC6"/><circle cx="620" cy="376" r="14.0" fill="#B7BEC6"/><circle cx="676" cy="264" r="14.0" fill="#B7BEC6"/><circle cx="732" cy="152" r="14.0" fill="#B7BEC6"/><text x="590" y="495" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#13212E" text-anchor="start">dead end:</text><text x="590" y="519" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#4A5563" text-anchor="start">children score low</text><text x="198" y="238" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#13212E" text-anchor="end">jump back</text><text x="474" y="46" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#A84E16" text-anchor="start">MATH-500 #12</text><text x="196" y="140" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#A84E16" text-anchor="start">step 1 · PRM 0.73</text><text x="196" y="165" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#13212E" text-anchor="start">divisors below 284</text><line x1="388" y1="152" x2="433" y2="153" stroke="#A84E16" stroke-width="2" stroke-dasharray="5 4"/><circle cx="452" cy="152" r="20" fill="none" stroke="#A84E16" stroke-width="3"/><text x="600" y="300" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#A84E16" text-anchor="start">step 2 · PRM 0.93</text><text x="600" y="325" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#13212E" text-anchor="start">sum = 220</text><line x1="598" y1="294" x2="526" y2="270" stroke="#A84E16" stroke-width="2" stroke-dasharray="5 4"/><circle cx="508" cy="264" r="20" fill="none" stroke="#A84E16" stroke-width="3"/></svg>
+<p class="small soft">Numbers = expansion order. After a dead end the search jumps to the best open node anywhere in the tree. Orange: a real Llama-3.1-8B branch.</p>
+</div>
+<div class="col" style="gap:24px">
+<h3>How it works</h3>
+<ol class="steps">
+<li>Keep every scored, unexpanded node in a priority queue.</li>
+<li>Pop the node with the highest PRM score and expand it.</li>
+<li>Score its children and push them into the queue.</li>
+<li>Stop after enough answers or 128 expansions.</li>
+</ol>
+<div class="kvcard"><p class="kvbig k-orange">2–13%</p><p class="kvcap">of evicted KV comes back: the search dives deep (depth 14–17) and rarely returns to siblings it skipped. The deepest nodes are the hot ones.</p></div>
+</div>
+</div>
+<div class="thread"><p class="so">The search jumps across the tree, so most evicted KV is never touched again.</p></div>
+<p class="footer">Our runs: 3 children per expansion, ≤ 128 expansions; Llama-3.2-3B, Llama-3.1-8B and gemma-4-E4B, 40 problems; MATH-500 level 5, RLHFlow Llama3.1-8B PRM, 8 problems at once. Reuse share: simulated on measured traces.</p>
+<div class="pg" data-n="7"></div>
+</section>
+
+<section id="m-mcts" style="gap:20px">
+<div class="head">
+<h2>MCTS: re-descend from the root on every iteration</h2>
+</div>
+<div class="row" style="gap:48px; align-items:flex-start">
+<div style="width:820px; display:flex; flex-direction:column; gap:16px">
+<svg width="820" height="540" viewBox="0 0 820 540" role="img" aria-label="MCTS tree: nodes near the root are visited many times; one selected path from the root is expanded"><line x1="522" y1="40" x2="325" y2="134" stroke="#13212E" stroke-width="6"/><line x1="522" y1="40" x2="580" y2="134" stroke="#C9CED4" stroke-width="3"/><line x1="522" y1="40" x2="720" y2="134" stroke="#C9CED4" stroke-width="3"/><line x1="325" y1="134" x2="210" y2="228" stroke="#13212E" stroke-width="6"/><line x1="325" y1="134" x2="360" y2="228" stroke="#C9CED4" stroke-width="3"/><line x1="325" y1="134" x2="440" y2="228" stroke="#C9CED4" stroke-width="3"/><line x1="210" y1="228" x2="140" y2="322" stroke="#13212E" stroke-width="6"/><line x1="210" y1="228" x2="240" y2="322" stroke="#C9CED4" stroke-width="3"/><line x1="210" y1="228" x2="280" y2="322" stroke="#C9CED4" stroke-width="3"/><line x1="140" y1="322" x2="80" y2="416" stroke="#13212E" stroke-width="6"/><line x1="140" y1="322" x2="160" y2="416" stroke="#C9CED4" stroke-width="3"/><line x1="140" y1="322" x2="200" y2="416" stroke="#C9CED4" stroke-width="3"/><line x1="80" y1="416" x2="40" y2="510" stroke="#C9CED4" stroke-width="3" stroke-dasharray="8 6"/><line x1="80" y1="416" x2="80" y2="510" stroke="#C9CED4" stroke-width="3" stroke-dasharray="8 6"/><line x1="80" y1="416" x2="120" y2="510" stroke="#C9CED4" stroke-width="3" stroke-dasharray="8 6"/><line x1="360" y1="228" x2="320" y2="322" stroke="#C9CED4" stroke-width="3"/><line x1="360" y1="228" x2="360" y2="322" stroke="#C9CED4" stroke-width="3"/><line x1="360" y1="228" x2="400" y2="322" stroke="#C9CED4" stroke-width="3"/><line x1="580" y1="134" x2="520" y2="228" stroke="#C9CED4" stroke-width="3"/><line x1="580" y1="134" x2="600" y2="228" stroke="#C9CED4" stroke-width="3"/><line x1="580" y1="134" x2="640" y2="228" stroke="#C9CED4" stroke-width="3"/><line x1="520" y1="228" x2="480" y2="322" stroke="#C9CED4" stroke-width="3"/><line x1="520" y1="228" x2="520" y2="322" stroke="#C9CED4" stroke-width="3"/><line x1="520" y1="228" x2="560" y2="322" stroke="#C9CED4" stroke-width="3"/><line x1="720" y1="134" x2="680" y2="228" stroke="#C9CED4" stroke-width="3"/><line x1="720" y1="134" x2="720" y2="228" stroke="#C9CED4" stroke-width="3"/><line x1="720" y1="134" x2="760" y2="228" stroke="#C9CED4" stroke-width="3"/><rect x="456" y="18" width="132" height="44" rx="10" fill="#13212E"/><text x="522" y="48" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="600" fill="#F6F4EF" text-anchor="middle">prompt</text><circle cx="325" cy="134" r="29.1" fill="#2F6FB0"/><circle cx="210" cy="228" r="24.2" fill="#2F6FB0"/><circle cx="140" cy="322" r="20.3" fill="#2F6FB0"/><circle cx="80" cy="416" r="17.3" fill="#2F6FB0"/><circle cx="40" cy="510" r="13" fill="#F6F4EF" stroke="#2F6FB0" stroke-width="3" stroke-dasharray="5 4"/><circle cx="80" cy="510" r="13" fill="#F6F4EF" stroke="#2F6FB0" stroke-width="3" stroke-dasharray="5 4"/><circle cx="120" cy="510" r="13" fill="#F6F4EF" stroke="#2F6FB0" stroke-width="3" stroke-dasharray="5 4"/><circle cx="160" cy="416" r="14.9" fill="#9DB8D3"/><circle cx="200" cy="416" r="13.2" fill="#9DB8D3"/><circle cx="240" cy="322" r="17.0" fill="#2F6FB0"/><circle cx="280" cy="322" r="14.9" fill="#9DB8D3"/><circle cx="360" cy="228" r="20.0" fill="#2F6FB0"/><circle cx="320" cy="322" r="16.2" fill="#9DB8D3"/><circle cx="360" cy="322" r="15.3" fill="#9DB8D3"/><circle cx="400" cy="322" r="13.8" fill="#9DB8D3"/><circle cx="440" cy="228" r="15.8" fill="#9DB8D3"/><circle cx="580" cy="134" r="24.4" fill="#2F6FB0"/><circle cx="520" cy="228" r="19.7" fill="#2F6FB0"/><circle cx="480" cy="322" r="15.8" fill="#9DB8D3"/><circle cx="520" cy="322" r="15.3" fill="#9DB8D3"/><circle cx="560" cy="322" r="13.8" fill="#9DB8D3"/><circle cx="600" cy="228" r="17.7" fill="#2F6FB0"/><circle cx="640" cy="228" r="15.3" fill="#9DB8D3"/><circle cx="720" cy="134" r="18.6" fill="#2F6FB0"/><circle cx="680" cy="228" r="15.3" fill="#9DB8D3"/><circle cx="720" cy="228" r="14.4" fill="#9DB8D3"/><circle cx="760" cy="228" r="13.2" fill="#9DB8D3"/><text x="598" y="48" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#13212E" text-anchor="start">N = 128</text><text x="288" y="141" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#13212E" text-anchor="end">70</text><text x="610" y="124" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#13212E" text-anchor="start">41</text><text x="745" y="124" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#13212E" text-anchor="start">16</text><text x="178" y="235" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#13212E" text-anchor="end">40</text><text x="112" y="329" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#13212E" text-anchor="end">22</text><text x="55" y="423" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#13212E" text-anchor="end">12</text><text x="144" y="518" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#13212E" text-anchor="start">② expand 3, ③ PRM</text><text x="438" y="117" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#13212E" text-anchor="start">① select</text><text x="150" y="282" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#13212E" text-anchor="end">④ back up ↑</text><text x="444" y="46" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#A84E16" text-anchor="end">MATH-500 #12</text><text x="0" y="66" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#A84E16" text-anchor="start">step 1 · PRM 0.62</text><text x="0" y="91" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#13212E" text-anchor="start">divisors of 284: 1, 2, 4, 71, 142</text><line x1="282" y1="98" x2="302" y2="113" stroke="#A84E16" stroke-width="2" stroke-dasharray="5 4"/><circle cx="325" cy="134" r="35" fill="none" stroke="#A84E16" stroke-width="3"/><text x="0" y="130" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#A84E16" text-anchor="start">step 2 · PRM 0.94</text><text x="0" y="155" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#13212E" text-anchor="start">1 + 2 + 4 + 71 + 142 = 220</text><line x1="110" y1="164" x2="190" y2="214" stroke="#A84E16" stroke-width="2" stroke-dasharray="5 4"/><circle cx="210" cy="228" r="30" fill="none" stroke="#A84E16" stroke-width="3"/></svg>
+<p class="small soft">Node size and numbers = visit count N. Dark line = this iteration’s path; dashed = new children. Orange: a real Llama-3.1-8B branch.</p>
+</div>
+<div class="col" style="gap:24px">
+<h3>How it works</h3>
+<ol class="steps">
+<li><b>Select:</b> from the root, follow the child with the best UCT score (value + exploration bonus).</li>
+<li><b>Expand:</b> generate 3 children of the leaf.</li>
+<li><b>Evaluate:</b> the PRM scores each child.</li>
+<li><b>Back up:</b> update visits and mean value along the path; repeat.</li>
+</ol>
+<div class="kvcard"><p class="kvbig k-blue">34–37%</p><p class="kvcap">of evicted KV comes back. Every iteration passes through the shallow levels, so they stay hot; deep nodes (median tree depth 6) go cold.</p></div>
+</div>
+</div>
+<div class="thread"><p class="so">Shallow nodes are revisited every iteration; deep nodes almost never.</p></div>
+<p class="footer">Our runs: 3 children, c = 1.0, ≤ 128 expansions; Llama-3.2-3B, Llama-3.1-8B, gemma-4-E4B, gemma-4-12B; 40 problems; MATH-500 level 5, RLHFlow Llama3.1-8B PRM, 8 problems at once. Reuse share: simulated on measured traces.</p>
+<div class="pg" data-n="8"></div>
+</section>
+
+<section id="m-got" style="gap:20px">
+<div class="head">
+<h2>Graph of Thoughts: branches can also merge</h2>
+</div>
+<div class="row" style="gap:48px; align-items:flex-start">
+<div style="width:820px; display:flex; flex-direction:column; gap:16px">
+<svg width="820" height="540" viewBox="0 0 820 540" role="img" aria-label="Graph of Thoughts: the prompt branches into A, B and C; C's child is pruned; A2 and B1 merge into an aggregate node, which is refined and the best kept"><line x1="410" y1="40" x2="170" y2="130" stroke="#C9CED4" stroke-width="3"/><line x1="410" y1="40" x2="410" y2="130" stroke="#C9CED4" stroke-width="3"/><line x1="410" y1="40" x2="650" y2="130" stroke="#C9CED4" stroke-width="3"/><line x1="170" y1="130" x2="90" y2="230" stroke="#C9CED4" stroke-width="3"/><line x1="170" y1="130" x2="250" y2="230" stroke="#13212E" stroke-width="6"/><line x1="410" y1="130" x2="410" y2="230" stroke="#13212E" stroke-width="6"/><line x1="650" y1="130" x2="650" y2="230" stroke="#C9CED4" stroke-width="3" stroke-dasharray="8 6"/><line x1="250" y1="230" x2="330" y2="340" stroke="#13212E" stroke-width="6"/><line x1="410" y1="230" x2="330" y2="340" stroke="#13212E" stroke-width="6"/><line x1="330" y1="340" x2="330" y2="420" stroke="#13212E" stroke-width="6"/><line x1="330" y1="420" x2="330" y2="500" stroke="#13212E" stroke-width="6"/><path d="M 356 404 C 420 380, 420 460, 356 436" fill="none" stroke="#13212E" stroke-width="3"/><path d="M 356 436 l 12 -2 l -6 10 Z" fill="#13212E"/><rect x="344" y="18" width="132" height="44" rx="10" fill="#13212E"/><text x="410" y="48" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="600" fill="#F6F4EF" text-anchor="middle">prompt</text><circle cx="170" cy="130" r="24" fill="#2F6FB0"/><circle cx="410" cy="130" r="24" fill="#2F6FB0"/><circle cx="650" cy="130" r="24" fill="#2F6FB0"/><circle cx="90" cy="230" r="20" fill="#9DB8D3"/><circle cx="250" cy="230" r="20" fill="#2F6FB0"/><circle cx="410" cy="230" r="20" fill="#2F6FB0"/><circle cx="650" cy="230" r="20" fill="#F6F4EF" stroke="#8A939D" stroke-width="3" stroke-dasharray="5 4"/><text x="650" y="238" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="600" fill="#8A939D" text-anchor="middle">×</text><rect x="270" y="318" width="120" height="44" rx="10" fill="#13212E"/><rect x="270" y="398" width="120" height="44" rx="10" fill="#13212E"/><rect x="270" y="478" width="120" height="44" rx="10" fill="#13212E"/><text x="170" y="138" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#F6F4EF" text-anchor="middle">A</text><text x="410" y="138" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#F6F4EF" text-anchor="middle">B</text><text x="650" y="138" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#F6F4EF" text-anchor="middle">C</text><text x="58" y="237" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#13212E" text-anchor="end">A1</text><text x="218" y="237" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#13212E" text-anchor="end">A2</text><text x="442" y="237" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#13212E" text-anchor="start">B1</text><text x="682" y="237" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#13212E" text-anchor="start">C1 pruned</text><text x="330" y="347" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#F6F4EF" text-anchor="middle">aggregate</text><text x="330" y="427" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#F6F4EF" text-anchor="middle">refine</text><text x="330" y="507" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#F6F4EF" text-anchor="middle">keep best</text><text x="420" y="347" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#13212E" text-anchor="start">← two parents: a DAG, not a tree</text><text x="432" y="427" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#13212E" text-anchor="start">loop</text><text x="490" y="46" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#A84E16" text-anchor="start">sort 32 numbers</text><text x="330" y="222" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#A84E16" text-anchor="middle">sorted</text><text x="330" y="244" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#A84E16" text-anchor="middle">sublists</text><text x="420" y="374" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#A84E16" text-anchor="start">merges them into one sorted list</text></svg>
+<p class="small soft">Dark line = the path to the answer, including the merge. Dashed = pruned. Orange: an illustrative Sort-32 example.</p>
+</div>
+<div class="col" style="gap:24px">
+<h3>How it works</h3>
+<ol class="steps">
+<li><b>Generate:</b> write k thoughts from a node.</li>
+<li><b>Score:</b> rate each thought; prune the weak ones.</li>
+<li><b>Aggregate:</b> merge several thoughts into one new node.</li>
+<li><b>Refine:</b> improve that node in a loop, then keep the best.</li>
+</ol>
+<div class="kvcard"><p class="kvbig k-blue">40.5%</p><p class="kvcap">of KV tokens are ever read again; 59.5% are written once and never reused. A fixed script branches k ways at every step, even when the model is sure, so graphs stay shallow (5–6 hops) but wide.</p></div>
+</div>
+</div>
+<div class="thread"><p class="so">Merging adds a second way back: a branch is needed again when it is aggregated, not only when it is extended.</p></div>
+<p class="footer">Static GoT runs (fixed generate, score, aggregate, keep-best script), Sort-32 task. In a merge prompt the branches’ text follows a new instruction, so prefix caching usually reuses only the shared start.</p>
+<div class="pg" data-n="9"></div>
+</section>
+
+<section id="deadkv" style="gap:24px">
+<div class="headrow">
+<div class="head">
+<h2>In pruning searches, most KV is soon dead</h2>
+</div>
+<p class="tag">measured traces</p>
+</div>
+<div class="row">
+<div class="card"><h3>Beam</h3><p class="big k-orange">74–78%</p><p class="cap">of generated tokens belong to candidates pruned at the next step, a median 1.6–3.4 s after they were written.</p></div>
+<div class="card"><h3>MCTS</h3><p class="big k-orange">63–66%</p><p class="cap">of evicted KV is never requested again: abandoned branches and finished answers.</p></div>
+<div class="card"><h3>Best-first</h3><p class="big k-orange">87–98%</p><p class="cap">of evicted KV is never requested again: the search dives deep and rarely goes back.</p></div>
+</div>
+<div style="background:#13212E; border-radius:16px; padding:28px 36px; display:flex; flex-direction:column; gap:10px">
+<p style="font-size:30px; line-height:1.35; color:#F6F4EF"><b>Pushing it to SSD wastes endurance.</b> Writing every evicted node (write-on-evict, as engine SSD tiers do when enabled) stores mostly dead data.</p>
+<p style="font-size:26px; line-height:1.35; color:#C3CCD6">gemma-4-12B beam search: 332–408 GB written per 92 problems at a 1–4 GiB pool, and 80–98% of it is already dead when written.</p>
+</div>
+<div class="thread"><p class="so">Most branch KV is needed for a few seconds, then never again.</p></div>
+<p class="footer">Beam: Llama-3.2-3B, gemma-4-E4B, gemma-4-12B, MATH-500. MCTS / best-first: shared-pool LRU replay of 3–4 models. GB from config bytes per token.</p>
+<div class="pg" data-n="10"></div>
+</section>
+
+<section id="problem">
+<div class="head">
+<h2>So every evicted node needs a fate: keep, write or drop</h2>
+</div>
+<p class="lede">Tree search keeps many partial reasoning paths alive at once. Their shared prefixes are KV-cache nodes; when the GPU pool is full, every evicted node needs a fate:</p>
+<div class="row">
+<div class="opt opt-keep">
+<p class="optname">Keep</p>
+<p class="optcost">Costs scarce fast memory (HBM or DRAM).</p>
+</div>
+<div class="opt opt-write">
+<p class="optname">Write to SSD</p>
+<p class="optcost">Costs flash endurance: NAND survives limited program/erase cycles.</p>
+</div>
+<div class="opt opt-drop">
+<p class="optname">Drop</p>
+<p class="optcost">Costs GPU time, but only if the node is revisited.</p>
+</div>
+</div>
+<div style="background:#13212E; border-radius:16px; padding:32px 40px; display:flex; flex-direction:column; gap:12px">
+<p style="font-size:32px; line-height:1.35; color:#F6F4EF"><b>Goal:</b> decide keep, write or drop for every node so that SSD writes are minimal and recompute stays small, using only what the serving engine can see.</p>
+</div>
+<div class="thread"><p class="so">Today's default (LRU, write every evicted node): gemma-4-12B MCTS writes 548 GB per 40 problems, about 1.2 years of life for a 4 TB drive*.</p></div>
+<p class="footer">*Assumed 1,500 P/E cycles, 1,000 problems/day, write amplification 1; simulated on measured traces.</p>
+<div class="pg" data-n="11"></div>
+</section>
+
+<section id="prior">
+<div class="head">
+<h2>Prior work is either tree-aware or flash-aware, not both</h2>
+</div>
+<table class="tbl26" style="font-size:24px">
+<tr><th style="width:30%">Work</th><th style="width:46%">What it does</th><th style="width:11%">Tree-aware</th><th style="width:13%">Flash wear</th></tr>
+<tr><td>SGLang RadixAttention</td><td>prefix-tree KV reuse, LRU eviction</td><td>yes</td><td>no</td></tr>
+<tr><td>KVFlow (2507.07400)</td><td>workflow-aware KV eviction and prefetch for agents</td><td>agent graph</td><td>no</td></tr>
+<tr><td>ArborKV (2605.22106)</td><td>search-aware lossy token eviction, GPU only</td><td>yes</td><td>no</td></tr>
+<tr><td>Write-aware flash KV (2609.07175, TAMER, Mayfly, HBFWeave)</td><td>cut flash writes for offloaded KV</td><td>no</td><td>yes</td></tr>
+<tr><td>LifeKV (IISWC ’26), MQSim 2.0</td><td>lifetime-aware placement on FDP SSDs</td><td>no</td><td>yes</td></tr>
+<tr><td>Parrot</td><td>imitates the optimal eviction policy (CPU caches)</td><td>no</td><td>no</td></tr>
+<tr class="hl"><td><b>This work</b></td><td>keep / write / drop per tree node, engine-only gates</td><td>yes</td><td>yes</td></tr>
+</table>
+<p class="soft">Our arXiv search found no prior work that uses search-tree structure to minimize flash writes.</p>
+<div class="thread"><p class="so">Tree-aware systems ignore flash wear; flash-aware systems ignore the tree. None decides keep, write or drop per node.</p></div>
+<div class="pg" data-n="12"></div>
+</section>
+
+<section id="rl" style="gap:28px">
+<div class="headrow">
+<div class="head">
+<h2>RL failed here; imitating the optimal worked</h2>
+</div>
+<p class="tag">simulated</p>
+</div>
+<div class="row" style="gap:48px; align-items:flex-start">
+<div style="width:520px; display:flex; flex-direction:column; gap:14px">
+<p class="dbox" style="position:static; font-size:24px"><b>State</b>: what the engine sees about the evicted node (size, hits, idle time, children, depth)</p>
+<p style="font-size:28px; text-align:center; color:#4A5563">↓</p>
+<p class="dbox dbox-dark" style="position:static; font-size:24px"><b>Agent</b> picks an action: drop · keep in memory · write to SSD</p>
+<p style="font-size:28px; text-align:center; color:#4A5563">↓</p>
+<p class="dbox" style="position:static; font-size:24px"><b>Reward</b> = − GB written − μ × restore time; μ raised until restore time ≤ 0.2% of GPU time</p>
+</div>
+<div class="col" style="gap:16px">
+<table class="tbl26" style="width:1096px; font-size:24px">
+<tr><th style="width:46%">Policy</th><th>SSD writes (GB)</th><th>Restore time</th><th>Meets budget</th></tr>
+<tr><td>Write every evicted node</td><td>47.1</td><td>0.115%</td><td>yes</td></tr>
+<tr><td>Optimal (knows the future)</td><td>14.5</td><td>0.079%</td><td>yes</td></tr>
+<tr><td>PPO</td><td>0.0</td><td>0.421%</td><td>no</td></tr>
+<tr><td>GRPO</td><td>0.0</td><td>0.405%</td><td>no</td></tr>
+<tr><td>DQN</td><td>23.2</td><td>0.202%</td><td>no</td></tr>
+<tr><td>Tabular Q-learning (RLCache)</td><td>16.2</td><td>0.240%</td><td>no</td></tr>
+<tr><td>Online experts (Cacheus)</td><td>0.0</td><td>0.378%</td><td>no</td></tr>
+<tr><td>Contextual bandit</td><td>3.8</td><td>0.308%</td><td>no</td></tr>
+<tr class="hl"><td>Imitate the optimal policy (Parrot)</td><td>21.8</td><td>0.164%</td><td>yes</td></tr>
+</table>
+</div>
+</div>
+<p class="soft" style="font-size:26px; line-height:1.35">Whether a node comes back is known only minutes after the decision: a sparse, late reward. Deep RL collapsed to “drop everything” and missed the budget. <b style="color:#13212E">So our gates learn by imitating the optimal decision.</b></p>
+<div class="thread"><p class="so">The reward arrives too late for RL; imitation works, if the cache has signals that predict reuse.</p></div>
+<p class="footer">Llama-3.2-3B MCTS, 1 GB memory buffer, 10 test problems; recompute 18.2 µs/token measured; SSD reload 25 GB/s assumed (fast path, where writing can pay off).</p>
+<div class="pg" data-n="13"></div>
+</section>
+
+<section id="shapes">
+<div class="headrow">
+<div class="head">
+<h2>What comes back depends, first, on the search shape</h2>
+</div>
+</div>
+<table class="tbl">
+<tr><th style="width:22%">Search shape</th><th style="width:40%">How it branches</th><th style="width:22%">Evicted KV reused later</th><th style="width:16%">Median tree depth</th></tr>
+<tr><td>Best-first</td><td>expands the best-scored leaf next</td><td>2–13%</td><td>14–17</td></tr>
+<tr><td>MCTS</td><td>re-descends from the root each time</td><td>34–37%</td><td>6</td></tr>
+<tr><td>Beam</td><td>keeps the top-k paths at every step</td><td>≈100% (survivors)</td><td>15–18</td></tr>
+<tr><td>Best-of-N, step-wise</td><td>N chains advance in turns</td><td>≈100%</td><td>20–28</td></tr>
+<tr><td>Graph of Thoughts (GoT)</td><td>branches <i>k</i> ways, then merges (aggregates) top paths into a DAG</td><td>40.5% (static script) / 68–79% (RL-steered)</td><td>5–6</td></tr>
+</table>
+<div class="row">
+<div class="card"><p class="cardtitle" style="font-family:'Space Grotesk', Arial, sans-serif; font-weight:600">Write everything</p><p class="cap">wastes endurance on MCTS and best-first: most written bytes are never read.</p></div>
+<div class="card"><p class="cardtitle" style="font-family:'Space Grotesk', Arial, sans-serif; font-weight:600">Drop everything</p><p class="cap">pays heavy recompute on beam and best-of-N, where almost everything returns.</p></div>
+</div>
+<div class="thread"><p class="so">No single fixed rule works: the right fate for a node depends on how the search branches.</p></div>
+<p class="footer">Share of evicted live KV requested again; LRU shared pool, 2–16 GB, simulated on measured traces.</p>
+<div class="pg" data-n="14"></div>
+</section>
+
+<section id="moe" style="padding-top:80px; gap:32px">
+<div class="head">
+<h2>Within a search, depth decides: levels act like MoE layers</h2>
+<p class="lede">Layer ↔ tree level · expert ↔ node · token routing ↔ request path · gate ↔ reuse predictor</p>
+</div>
+<div class="row" style="gap:48px; align-items:center">
+<div style="position:relative; width:1120px; height:580px">
+<svg width="760" height="580" viewBox="0 0 760 580" aria-label="An MCTS tree: levels 1 to 3 hot, level 4 and deeper cold"><line x1="380" y1="30" x2="40" y2="134" stroke="#C9CED4" stroke-width="3"/><line x1="380" y1="30" x2="380" y2="134" stroke="#C9CED4" stroke-width="3"/><line x1="380" y1="30" x2="720" y2="134" stroke="#C9CED4" stroke-width="3"/><line x1="40" y1="134" x2="40" y2="238" stroke="#C9CED4" stroke-width="3"/><line x1="40" y1="134" x2="176" y2="238" stroke="#C9CED4" stroke-width="3"/><line x1="380" y1="134" x2="312" y2="238" stroke="#C9CED4" stroke-width="3"/><line x1="380" y1="134" x2="448" y2="238" stroke="#C9CED4" stroke-width="3"/><line x1="720" y1="134" x2="584" y2="238" stroke="#C9CED4" stroke-width="3"/><line x1="720" y1="134" x2="720" y2="238" stroke="#C9CED4" stroke-width="3"/><line x1="40" y1="238" x2="40" y2="342" stroke="#C9CED4" stroke-width="3"/><line x1="40" y1="238" x2="137" y2="342" stroke="#C9CED4" stroke-width="3"/><line x1="176" y1="238" x2="234" y2="342" stroke="#C9CED4" stroke-width="3"/><line x1="312" y1="238" x2="331" y2="342" stroke="#C9CED4" stroke-width="3"/><line x1="312" y1="238" x2="429" y2="342" stroke="#C9CED4" stroke-width="3"/><line x1="448" y1="238" x2="526" y2="342" stroke="#C9CED4" stroke-width="3"/><line x1="584" y1="238" x2="623" y2="342" stroke="#C9CED4" stroke-width="3"/><line x1="720" y1="238" x2="720" y2="342" stroke="#C9CED4" stroke-width="3"/><line x1="40" y1="342" x2="40" y2="446" stroke="#C9CED4" stroke-width="3"/><line x1="40" y1="342" x2="116" y2="446" stroke="#C9CED4" stroke-width="3"/><line x1="137" y1="342" x2="191" y2="446" stroke="#C9CED4" stroke-width="3"/><line x1="234" y1="342" x2="267" y2="446" stroke="#C9CED4" stroke-width="3"/><line x1="331" y1="342" x2="342" y2="446" stroke="#C9CED4" stroke-width="3"/><line x1="331" y1="342" x2="418" y2="446" stroke="#C9CED4" stroke-width="3"/><line x1="429" y1="342" x2="493" y2="446" stroke="#C9CED4" stroke-width="3"/><line x1="526" y1="342" x2="569" y2="446" stroke="#C9CED4" stroke-width="3"/><line x1="623" y1="342" x2="644" y2="446" stroke="#C9CED4" stroke-width="3"/><line x1="720" y1="342" x2="720" y2="446" stroke="#C9CED4" stroke-width="3"/><line x1="40" y1="446" x2="40" y2="550" stroke="#C9CED4" stroke-width="3"/><line x1="116" y1="446" x2="116" y2="550" stroke="#C9CED4" stroke-width="3"/><line x1="116" y1="446" x2="191" y2="550" stroke="#C9CED4" stroke-width="3"/><line x1="267" y1="446" x2="267" y2="550" stroke="#C9CED4" stroke-width="3"/><line x1="342" y1="446" x2="342" y2="550" stroke="#C9CED4" stroke-width="3"/><line x1="342" y1="446" x2="418" y2="550" stroke="#C9CED4" stroke-width="3"/><line x1="418" y1="446" x2="493" y2="550" stroke="#C9CED4" stroke-width="3"/><line x1="569" y1="446" x2="569" y2="550" stroke="#C9CED4" stroke-width="3"/><line x1="644" y1="446" x2="644" y2="550" stroke="#C9CED4" stroke-width="3"/><line x1="720" y1="446" x2="720" y2="550" stroke="#C9CED4" stroke-width="3"/><circle cx="380" cy="30" r="13" fill="#2F6FB0"/><circle cx="40" cy="134" r="13" fill="#2F6FB0"/><circle cx="380" cy="134" r="13" fill="#2F6FB0"/><circle cx="720" cy="134" r="13" fill="#2F6FB0"/><circle cx="40" cy="238" r="13" fill="#2F6FB0"/><circle cx="176" cy="238" r="13" fill="#2F6FB0"/><circle cx="312" cy="238" r="13" fill="#2F6FB0"/><circle cx="448" cy="238" r="13" fill="#2F6FB0"/><circle cx="584" cy="238" r="13" fill="#2F6FB0"/><circle cx="720" cy="238" r="13" fill="#2F6FB0"/><circle cx="40" cy="342" r="13" fill="#2F6FB0"/><circle cx="137" cy="342" r="13" fill="#2F6FB0"/><circle cx="234" cy="342" r="13" fill="#2F6FB0"/><circle cx="331" cy="342" r="13" fill="#2F6FB0"/><circle cx="429" cy="342" r="13" fill="#2F6FB0"/><circle cx="526" cy="342" r="13" fill="#2F6FB0"/><circle cx="623" cy="342" r="13" fill="#2F6FB0"/><circle cx="720" cy="342" r="13" fill="#2F6FB0"/><circle cx="40" cy="446" r="13" fill="#B7BEC6"/><circle cx="116" cy="446" r="13" fill="#B7BEC6"/><circle cx="191" cy="446" r="13" fill="#B7BEC6"/><circle cx="267" cy="446" r="13" fill="#B7BEC6"/><circle cx="342" cy="446" r="13" fill="#B7BEC6"/><circle cx="418" cy="446" r="13" fill="#B7BEC6"/><circle cx="493" cy="446" r="13" fill="#B7BEC6"/><circle cx="569" cy="446" r="13" fill="#B7BEC6"/><circle cx="644" cy="446" r="13" fill="#B7BEC6"/><circle cx="720" cy="446" r="13" fill="#B7BEC6"/><circle cx="40" cy="550" r="13" fill="#B7BEC6"/><circle cx="116" cy="550" r="13" fill="#B7BEC6"/><circle cx="191" cy="550" r="13" fill="#B7BEC6"/><circle cx="267" cy="550" r="13" fill="#B7BEC6"/><circle cx="342" cy="550" r="13" fill="#B7BEC6"/><circle cx="418" cy="550" r="13" fill="#B7BEC6"/><circle cx="493" cy="550" r="13" fill="#B7BEC6"/><circle cx="569" cy="550" r="13" fill="#B7BEC6"/><circle cx="644" cy="550" r="13" fill="#B7BEC6"/><circle cx="720" cy="550" r="13" fill="#B7BEC6"/></svg>
+<svg class="xconn" aria-hidden="true"><defs><marker id="m77136631" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2F6FB0"/></marker></defs><path d="M 780 124 L 780 352" fill="none" stroke="#2F6FB0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg class="xconn" aria-hidden="true"><defs><marker id="m80056898" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#8A939D"/></marker></defs><path d="M 780 436 L 780 560" fill="none" stroke="#8A939D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<p style="position:absolute; left:808px; top:178px; width:312px; font-size:26px; line-height:1.3"><b>Levels 1–3</b><br>69–100% of nodes re-activated later</p>
+<p style="position:absolute; left:808px; top:458px; width:312px; font-size:26px; line-height:1.3"><b>Level 4 and deeper</b><br>at most 18% re-activated</p>
+</div>
+<div class="col" style="gap:24px">
+<div class="card" style="flex:none"><p class="big k-blue">96–100%</p><p class="cap">top-1 accuracy of the search’s own selection rule at predicting the next node at each level</p></div>
+<div class="card" style="flex:none"><p class="big k-ink">0–48%</p><p class="cap">for a visit-frequency counter</p></div>
+
+</div>
+</div>
+<div class="thread"><p class="so">Depth predicts reuse, and the search's own rule knows the next node, but the cache never sees that rule. It has to learn it.</p></div>
+<p class="footer">Measured on our MCTS traces. Best-first is the opposite: there the deepest nodes are the hot ones.</p>
+<div class="pg" data-n="15"></div>
+</section>
+
+<section id="method" style="gap:32px">
+<div class="head">
+<h2>Our approach: two learned gates pick keep, write or drop</h2>
+</div>
+<!-- M1 0,155,380,220  KEEP 500,180,360,170  FAST 1420,25,244,130  WRITE 980,285,320,200  SSD 1420,245,244,130  DROP 1420,415,244,130 -->
+<div class="dhost" style="height:545px">
+<p class="dbox" style="left:0px; top:155px; width:380px; height:220px"><b>Engine’s prefix tree</b><br>per-node signals: hits, idle time, age, child and sibling activity, depth</p>
+<p class="dbox dbox-dark" style="left:500px; top:180px; width:360px; height:170px"><b>Keep gate</b><br>P(reused within the next 8 requests); evict the lowest first</p>
+<p class="dbox dbox-keep" style="left:1420px; top:25px; width:244px; height:130px"><b>Fast memory</b><br>hot: never written</p>
+<p class="dbox dbox-dark" style="left:980px; top:285px; width:320px; height:200px"><b>Write gate</b><br>P(ever reused) ≥ θ → SSD<br>else → drop</p>
+<p class="dbox dbox-write" style="left:1420px; top:245px; width:244px; height:130px"><b>SSD</b><br>cold, likely back</p>
+<p class="dbox dbox-drop" style="left:1420px; top:415px; width:244px; height:130px"><b>Drop</b><br>recompute if revisited</p>
+<svg class="xconn" aria-hidden="true"><defs><marker id="m49504748" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#4A5563"/></marker></defs><path d="M 380 265 L 500 265" fill="none" stroke="#4A5563" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m49504748)"/></svg>
+<svg class="xconn" aria-hidden="true"><defs><marker id="m43911193" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#4A5563"/></marker></defs><path d="M 680 180 L 680 90 L 1420 90" fill="none" stroke="#4A5563" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m43911193)"/></svg>
+<svg class="xconn" aria-hidden="true"><defs><marker id="m70897995" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#4A5563"/></marker></defs><path d="M 680 350 L 680 385 L 980 385" fill="none" stroke="#4A5563" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m70897995)"/></svg>
+<svg class="xconn" aria-hidden="true"><defs><marker id="m61164681" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#4A5563"/></marker></defs><path d="M 1300 355 L 1360 355 L 1360 310 L 1420 310" fill="none" stroke="#4A5563" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m61164681)"/></svg>
+<svg class="xconn" aria-hidden="true"><defs><marker id="m61176523" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#4A5563"/></marker></defs><path d="M 1300 415 L 1360 415 L 1360 480 L 1420 480" fill="none" stroke="#4A5563" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m61176523)"/></svg>
+<p style="position:absolute; left:1000px; top:40px; width:300px; font-size:24px; color:#4A5563">high P: keep</p>
+<p style="position:absolute; left:700px; top:395px; width:220px; font-size:24px; color:#4A5563">evicted</p>
+</div>
+<div class="thread"><p class="so">Two small gates, trained to imitate the optimal decision from signals the serving engine already has.</p></div>
+<p class="footer">Both gates are gradient-boosted trees trained to imitate the optimal (Belady) decision on recorded traces, from engine-observable features only. Trained on Llama-3.2-3B runs, tested on other models and shapes; θ = 0.2 throughout.</p>
+<div class="pg" data-n="16"></div>
+</section>
+
+<section id="pipeline" style="gap:32px">
+<div class="head">
+<h2>We ran real searches and replayed the cache offline</h2>
+</div>
+<!-- zoneA 0,0,760,560  A1 32,80,696,130  A2 32,260,328,130  A3 400,260,328,130  A4 32,430,696,110 | zoneB 840,0,824,560  B1 872,80,760,110  B2 872,226,760,110  B3 872,372,760,160 -->
+<div class="dhost" style="height:560px">
+<div class="zone zone-a" style="left:0px; top:0px; width:760px; height:560px"></div>
+<div class="zone zone-b" style="left:840px; top:0px; width:824px; height:560px"></div>
+<p class="zlabel" style="left:32px; top:24px; width:640px">DGX SPARK (GB10) · MEASURED</p>
+<p class="zlabel zlabel-b" style="left:872px; top:24px; width:700px">LAPTOP REPLAY · SIMULATED</p>
+<p class="dbox" style="left:32px; top:80px; width:696px; height:130px"><b>Search client</b>: MCTS · best-first · beam · best-of-N · DFS<br>exact token-id continuation of every node</p>
+<p class="dbox" style="left:32px; top:260px; width:328px; height:130px"><b>vLLM 0.32 policy server</b><br>prefix caching on</p>
+<p class="dbox" style="left:400px; top:260px; width:328px; height:130px"><b>PRM server</b><br>Llama3.1-8B PRM</p>
+<p class="dbox" style="left:32px; top:430px; width:696px; height:110px"><b>Traces</b>: node token ids, parents, events, vLLM cache counters</p>
+<p class="dbox" style="left:872px; top:80px; width:760px; height:110px"><b>Block census</b>: 16-token hash chains per node; matches vLLM cached tokens within 5%</p>
+<p class="dbox" style="left:872px; top:226px; width:760px; height:110px"><b>Shared-pool simulator</b>: all trees run concurrently against one 2–16 GB fast-memory pool</p>
+<p class="dbox" style="left:872px; top:372px; width:760px; height:160px"><b>Policies compared</b>: LRU · per-level top-k · search-router hint · learned gates · Belady (optimal)<br>→ SSD bytes written and read, KV recomputed</p>
+<svg class="xconn" aria-hidden="true"><defs><marker id="m6096444" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#4A5563"/></marker></defs><path d="M 196 210 L 196 260" fill="none" stroke="#4A5563" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m6096444)" marker-start="url(#m6096444)"/></svg>
+<svg class="xconn" aria-hidden="true"><defs><marker id="m22590843" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#4A5563"/></marker></defs><path d="M 564 210 L 564 260" fill="none" stroke="#4A5563" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m22590843)" marker-start="url(#m22590843)"/></svg>
+<svg class="xconn" aria-hidden="true"><defs><marker id="m301137" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#4A5563"/></marker></defs><path d="M 196 390 L 196 430" fill="none" stroke="#4A5563" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m301137)"/></svg>
+<svg class="xconn" aria-hidden="true"><defs><marker id="m37328306" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#4A5563"/></marker></defs><path d="M 564 390 L 564 430" fill="none" stroke="#4A5563" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m37328306)"/></svg>
+<svg class="xconn" aria-hidden="true"><defs><marker id="m92151481" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#4A5563"/></marker></defs><path d="M 1252 190 L 1252 226" fill="none" stroke="#4A5563" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m92151481)"/></svg>
+<svg class="xconn" aria-hidden="true"><defs><marker id="m62170359" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#4A5563"/></marker></defs><path d="M 1252 336 L 1252 372" fill="none" stroke="#4A5563" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m62170359)"/></svg>
+<svg class="xconn" aria-hidden="true"><defs><marker id="m465485" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#4A5563"/></marker></defs><path d="M 728 485 L 800 485" fill="none" stroke="#4A5563" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg class="xconn" aria-hidden="true"><defs><marker id="m76876307" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#4A5563"/></marker></defs><path d="M 800 485 L 800 135" fill="none" stroke="#4A5563" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg class="xconn" aria-hidden="true"><defs><marker id="m6026780" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#4A5563"/></marker></defs><path d="M 800 135 L 872 135" fill="none" stroke="#4A5563" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m6026780)"/></svg>
+</div>
+<div class="thread"><p class="so">Real requests from real searches; only the cache is simulated, so every policy sees identical traffic.</p></div>
+<p class="footer">Models: Llama-3.2-3B · Llama-3.1-8B · gemma-4-E4B · gemma-4-12B (+1 R1-Distill run) · PRM: RLHFlow Llama3.1-8B · MATH-500 level 5, 30–40 problems per run, ≤ 128 expansions · 18 runs</p>
+<div class="pg" data-n="17"></div>
+</section>
+
+<section id="res-keep" style="gap:28px">
+<div class="headrow">
+<div class="head">
+<h2>A learned keep gate gets close to optimal</h2>
+</div>
+<p class="tag">simulated on measured traces</p>
+</div>
+<div class="row" style="gap:56px">
+<div style="flex:1; display:flex; flex-direction:column; gap:16px">
+<div class="legend">
+<p class="lgtext">KV recomputed when evicted nodes are dropped (GB per run, lower is better):</p>
+</div>
+<div class="legend">
+<div class="lg"><div class="sw sw-lru"></div><p class="lgtext">LRU</p></div>
+<div class="lg"><div class="sw sw-learn"></div><p class="lgtext">learned gate</p></div>
+<div class="lg"><div class="sw sw-opt"></div><p class="lgtext">Belady (optimal)</p></div>
+</div>
+<div class="grp"><p class="grplabel">Llama-3.2-3B<br>MCTS, 4 GB<br><i>training model</i></p><div class="bars">
+<div class="barrow"><div class="bar b-lru" style="width:600px"></div><p class="barval">48.3</p></div>
+<div class="barrow"><div class="bar b-learn" style="width:232px"></div><p class="barval">18.7</p></div>
+<div class="barrow"><div class="bar b-opt" style="width:96px"></div><p class="barval">7.7</p></div>
+</div></div>
+<div class="grp"><p class="grplabel">Llama-3.1-8B<br>MCTS, 4 GB</p><div class="bars">
+<div class="barrow"><div class="bar b-lru" style="width:600px"></div><p class="barval">74.1</p></div>
+<div class="barrow"><div class="bar b-learn" style="width:257px"></div><p class="barval">31.7</p></div>
+<div class="barrow"><div class="bar b-opt" style="width:162px"></div><p class="barval">20.0</p></div>
+</div></div>
+<div class="grp"><p class="grplabel">gemma-4-E4B<br>MCTS, 2 GB</p><div class="bars">
+<div class="barrow"><div class="bar b-lru" style="width:600px"></div><p class="barval">8.9</p></div>
+<div class="barrow"><div class="bar b-learn" style="width:108px"></div><p class="barval">1.6</p></div>
+<div class="barrow"><div class="bar b-opt" style="width:2px"></div><p class="barval">0</p></div>
+</div></div>
+<div class="grp"><p class="grplabel">gemma-4-12B<br>MCTS, 16 GB</p><div class="bars">
+<div class="barrow"><div class="bar b-lru" style="width:600px"></div><p class="barval">350.5</p></div>
+<div class="barrow"><div class="bar b-learn" style="width:275px"></div><p class="barval">160.9</p></div>
+<div class="barrow"><div class="bar b-opt" style="width:171px"></div><p class="barval">100.0</p></div>
+</div></div>
+</div>
+<div style="width:500px; display:flex; flex-direction:column; gap:24px">
+<div class="card" style="flex:none"><p class="big k-blue">76–94%</p><p class="cap">of the LRU-to-optimal gap closed on MCTS for the three models the gate never saw (2–16 GB pools)</p></div>
+<div class="card" style="flex:none"><p class="big k-ink">0 GB</p><p class="cap">written to the SSD in this mode: evicted nodes are dropped</p></div>
+<p class="soft small">Matches a predictor that replays the search’s own selection rule, without asking the search anything.</p>
+</div>
+</div>
+<div class="thread"><p class="so">On models it never saw, the gate cuts recompute 2–6× versus LRU here, and closes 76–94% of the gap to optimal across pools.</p></div>
+<p class="footer">Bars scaled per model to LRU. Gate trained on Llama-3.2-3B traces only.</p>
+<div class="pg" data-n="18"></div>
+</section>
+
+<section id="res-writes">
+<div class="headrow">
+<div class="head">
+<h2>SSD writes fall by two-thirds or more</h2>
+</div>
+<p class="tag">simulated on measured traces</p>
+</div>
+<div class="row" style="gap:48px; align-items:flex-start">
+<table class="tbl26" style="width:1040px">
+<tr><th style="width:40%">Run, fast-memory pool</th><th style="width:17%">Write all evicted (LRU)</th><th style="width:15%">Three tiers</th><th style="width:11%">Change</th><th style="width:17%">Still recomputed</th></tr>
+<tr><td>Llama-3.2-3B MCTS, 4 GB</td><td>76.0 GB</td><td>25.3 GB</td><td>−67%</td><td>2.9 GB</td></tr>
+<tr><td>Llama-3.1-8B MCTS, 4 GB</td><td>112.1 GB</td><td>38.0 GB</td><td>−66%</td><td>5.5 GB</td></tr>
+<tr><td>gemma-4-E4B MCTS, 2 GB</td><td>21.1 GB</td><td>1.1 GB</td><td>−95%</td><td>1.0 GB</td></tr>
+<tr><td>gemma-4-12B MCTS, 16 GB</td><td>548.2 GB</td><td>181.5 GB</td><td>−67%</td><td>26.4 GB</td></tr>
+<tr><td>Llama-3.1-8B best-first, 2 GB</td><td>57.9 GB</td><td>5.6 GB</td><td>−90%</td><td>5.8 GB</td></tr>
+<tr><td>Llama-3.1-8B beam, 2 GB*</td><td>8.1 GB</td><td>2.4 GB</td><td>−70%</td><td>1.5 GB</td></tr>
+<tr><td>Llama-3.1-8B GoT (static DAG), 2 GB</td><td>34.2 GB</td><td>8.9 GB</td><td>−74%</td><td>2.1 GB</td></tr>
+<tr><td>Llama-3.1-8B GoT + RL-steered, 2 GB</td><td>14.8 GB</td><td>2.6 GB</td><td>−82%</td><td>0.8 GB</td></tr>
+</table>
+<div style="flex:1; display:flex; flex-direction:column; gap:16px">
+<p class="lgtext">Drive life, 4 TB drive**</p>
+<div class="eqbox">
+<p>life (yr) = budget ÷ (NAND TB/day × 365)</p>
+<p>budget = 4 TB × 1,500 P/E = 6,000 TB</p>
+<p>NAND TB/day = host TB/day × WAF</p>
+<p>host TB/day = GB/problem × problems/day ÷ 1,000</p>
+</div>
+<div class="card" style="flex:none; padding:24px 28px; gap:8px"><p class="big k-orange" style="font-size:52px">1.2 → 3.6 yr</p><p class="cap">gemma-4-12B MCTS; 3.4 → 1.1 drive writes per day</p></div>
+<div class="card" style="flex:none; padding:24px 28px; gap:8px"><p class="big k-orange" style="font-size:52px">9 → 26 yr</p><p class="cap">Llama-3.2-3B MCTS</p></div>
+</div>
+</div>
+<div class="thread"><p class="so">Writing only the nodes likely to return cuts SSD writes by two-thirds or more and triples drive life.</p></div>
+<p class="footer">Runs of 40 problems (beam 30), θ = 0.2. *Beam run added to training. **1,000 problems/day, WAF 1; the workbook’s pessimistic WAF 3 divides life by 3. NAND writes not measured on a drive.</p>
+<div class="pg" data-n="19"></div>
+</section>
+
+<section id="res-levels">
+<div class="headrow">
+<div class="head">
+<h2>Remaining writes sit in a mid-depth band</h2>
+</div>
+<p class="tag">simulated on measured traces</p>
+</div>
+<div class="row" style="gap:48px; align-items:flex-start">
+<div style="display:flex; flex-direction:column; gap:20px">
+<div class="legend">
+<div class="lg"><div class="sw sw-keep"></div><p class="lgtext">served from fast memory</p></div>
+<div class="lg"><div class="sw sw-write"></div><p class="lgtext">written to SSD</p></div>
+<div class="lg"><div class="sw sw-drop"></div><p class="lgtext">dropped</p></div>
+</div>
+<div class="lvrow"><p class="lvname soft">level</p><p class="lgtext" style="width:760px">GB per run (bar length, 0–60 GB)</p><p class="lgtext" style="width:260px">evicted KV that returns</p></div>
+<div class="lvrow"><p class="lvname">L1</p><div class="stack" style="width:760px"><div class="s-keep" style="width:470px"></div></div><p class="lvback">none evicted</p></div>
+<div class="lvrow"><p class="lvname">L2</p><div class="stack" style="width:760px"><div class="s-keep" style="width:536px"></div><div class="s-write" style="width:5px"></div><div class="s-drop" style="width:3px"></div></div><p class="lvback">35%</p></div>
+<div class="lvrow"><p class="lvname">L3</p><div class="stack" style="width:760px"><div class="s-keep" style="width:374px"></div><div class="s-write" style="width:90px"></div><div class="s-drop" style="width:9px"></div></div><p class="lvback">63%</p></div>
+<div class="lvrow"><p class="lvname">L4</p><div class="stack" style="width:760px"><div class="s-keep" style="width:70px"></div><div class="s-write" style="width:333px"></div><div class="s-drop" style="width:52px"></div></div><p class="lvback">56%</p></div>
+<div class="lvrow"><p class="lvname">L5</p><div class="stack" style="width:760px"><div class="s-keep" style="width:5px"></div><div class="s-write" style="width:47px"></div><div class="s-drop" style="width:685px"></div></div><p class="lvback">11%</p></div>
+<div class="lvrow"><p class="lvname">L6+</p><div class="stack" style="width:760px"><div class="s-keep" style="width:1px"></div><div class="s-write" style="width:1px"></div><div class="s-drop" style="width:234px"></div></div><p class="lvback">≈ 1%</p></div>
+</div>
+<div style="flex:1; display:flex; flex-direction:column; gap:28px">
+<p style="font-size:26px; line-height:1.35"><b>Deep nodes are dead ends.</b> MCTS solutions end at depth 5–6; deeper KV is finished answers and branches UCT never picks again.</p>
+<p style="font-size:26px; line-height:1.35"><b>Writing all of L5+ instead</b> would add 69 GB of SSD writes to save 4.8 GB of recompute.</p>
+<p style="font-size:26px; line-height:1.35"><b>Depth is an outcome, not a rule.</b> In best-first the deepest nodes are the hot ones: 162 GB served from fast memory at depth ≥ 8.</p>
+</div>
+</div>
+<div class="thread"><p class="so">Shallow levels stay in memory, deep levels are dropped, and only a thin middle band reaches the SSD.</p></div>
+<p class="footer">Llama-3.1-8B MCTS, 4 GB pool, θ = 0.2. Same pattern on Llama-3.2-3B and gemma-4-12B.</p>
+<div class="pg" data-n="20"></div>
+</section>
+
+<section id="res-shapes" style="gap:28px">
+<div class="headrow">
+<div class="head">
+<h2>Other search shapes need other levers</h2>
+</div>
+<p class="tag">measured + simulated</p>
+</div>
+<div class="row" style="align-items:stretch">
+<div class="card" style="gap:18px">
+<h3>Beam, gemma-4-12B (accuracy 0.91)</h3>
+<table class="tbl26" style="width:100%; font-size:24px">
+<tr><th>GPU pool</th><th>Write on evict</th><th>Dead when written</th><th>Drop pruned instead</th></tr>
+<tr><td>1 GiB</td><td>408 GB</td><td>80%</td><td>80 GB (5×)</td></tr>
+<tr><td>2 GiB</td><td>369 GB</td><td>89%</td><td>42 GB (9×)</td></tr>
+<tr><td>4 GiB</td><td>332 GB</td><td>98%</td><td>6.8 GB (49×)</td></tr>
+</table>
+<p class="cap">Pruned branches die within seconds. Dropping them at prune time removes almost all writes.</p>
+</div>
+<div class="card" style="gap:18px">
+<h3>Early stopping (DeepConf), R1-Distill-8B</h3>
+<table class="tbl26" style="width:100%; font-size:24px">
+<tr><th></th><th>No stop</th><th>Keep 90%</th><th>Keep 10%</th></tr>
+<tr><td>Tokens</td><td>2.86 M</td><td>2.49 M</td><td>1.63 M</td></tr>
+<tr><td>Vote accuracy</td><td>8/10</td><td>8/10</td><td>8/10</td></tr>
+<tr><td>Peak KV use, 32 GiB</td><td>≈ 100%</td><td>100%</td><td>67%</td></tr>
+<tr><td>Overflow from stopped traces</td><td>–</td><td>2.5%</td><td>3.7%</td></tr>
+</table>
+<p class="cap">Traces stop early (median 1.3–1.7k tokens), so the overflow belongs to survivors. Stopping cuts KV made by 43%.</p>
+</div>
+</div>
+<div class="thread"><p class="so">Beam needs one rule: drop at prune (5–49× fewer writes). Early stopping shrinks the KV before it exists (−43% tokens).</p></div>
+<p class="footer">Beam: 92 MATH-500 problems, 16 candidates per step (4 kept × 4 children). DeepConf: 10 AIME-2025 problems, 32 traces. GB from config bytes per token.</p>
+<div class="pg" data-n="21"></div>
+</section>
+
+<section id="got-rl" style="gap:32px">
+<div class="headrow">
+<div class="head">
+<h2>Steer the search, and less KV is made</h2>
+</div>
+<p class="tag">GoT + RL</p>
+</div>
+<div class="row" style="gap:24px; align-items:stretch">
+<div class="card" style="flex:1; gap:12px">
+<h3>Observes</h3>
+<p class="cap">Token entropy H<sub>t</sub> of the generator</p>
+<p class="cap">Step score from the PRM (RLHFlow Llama3.1-8B)</p>
+<p class="cap">Share of the KV budget already used</p>
+</div>
+<p style="font-size:48px; align-self:center; color:#4A5563">→</p>
+<div class="card" style="flex:1; gap:12px; background:#13212E; border-color:#13212E">
+<h3 style="color:#F6F4EF">Small policy (&lt; 2 MB)</h3>
+<p class="cap" style="color:#C3CCD6">Trained with a cost limit: λ rises whenever KV + latency cost goes over the budget (1.20), so expensive graphs are penalized.</p>
+</div>
+<p style="font-size:48px; align-self:center; color:#4A5563">→</p>
+<div class="card" style="flex:1; gap:12px">
+<h3>Chooses</h3>
+<p class="cap">continue in a line · branch (k = 3) · aggregate · backtrack · prune · stop</p>
+</div>
+</div>
+<div class="row" style="gap:24px">
+<div class="card" style="gap:10px"><p class="cardtitle" style="font-family:'Space Grotesk', Arial, sans-serif; font-weight:600; font-size:30px">Branch only when unsure</p><p class="cap">Branching fires at uncertainty spikes (H<sub>t</sub> ≥ 1.8 nats), not at every step.</p></div>
+<div class="card" style="gap:10px"><p class="cardtitle" style="font-family:'Space Grotesk', Arial, sans-serif; font-weight:600; font-size:30px">No empty exits</p><p class="cap">Stop and prune are masked before the first step, so a policy cannot quit having done nothing.</p></div>
+<div class="card" style="gap:10px"><p class="cardtitle" style="font-family:'Space Grotesk', Arial, sans-serif; font-weight:600; font-size:30px">Four trainers</p><p class="cap">GRPO, PPO-Lag, RLOO-Lag and DAPO-Lag; 12 training problems × 4 rollouts each.</p></div>
+</div>
+<div class="thread"><p class="so">Unlike the cache gate, this RL picks the next search step, gets its reward at the answer a few steps later, and pays for every KV token it makes.</p></div>
+<div class="pg" data-n="22"></div>
+</section>
+
+<section id="got-res" style="gap:28px">
+<div class="headrow">
+<div class="head">
+<h2>Under a cost limit, most KV made is used</h2>
+</div>
+<p class="tag">pilot, 6 problems</p>
+</div>
+<table class="tbl26" style="width:1664px; font-size:26px">
+<tr><th style="width:15%">Policy</th><th style="width:13%">Solved</th><th style="width:32%">KV + latency cost (dashed: budget 1.20)</th><th style="width:28%">KV blocks read again</th><th style="width:12%">Depth</th></tr>
+<tr><td>Static GoT</td><td class="soft">other task</td><td><div class="cbar"><p class="barval">≈ 2.9</p><div class="track"><div class="b" style="width:420px; background:#B7BEC6"></div><div class="lim"></div></div></div></td><td><div class="rbar"><p class="barval">40%</p><div class="track"><div class="b" style="width:160px; background:#B7BEC6"></div></div></div></td><td>6</td></tr>
+<tr><td>GRPO</td><td>0 / 6</td><td><div class="cbar"><p class="barval">0.39</p><div class="track"><div class="b" style="width:59px"></div><div class="lim"></div></div></div></td><td><div class="rbar"><p class="barval">18%</p><div class="track"><div class="b" style="width:72px"></div></div></div></td><td>1.5</td></tr>
+<tr><td>PPO-Lag</td><td>1 / 6</td><td><div class="cbar"><p class="barval">0.61</p><div class="track"><div class="b" style="width:92px"></div><div class="lim"></div></div></div></td><td><div class="rbar"><p class="barval">68%</p><div class="track"><div class="b" style="width:272px"></div></div></div></td><td>4.0</td></tr>
+<tr><td>DAPO-Lag</td><td>1 / 6</td><td><div class="cbar"><p class="barval">0.51</p><div class="track"><div class="b" style="width:76px"></div><div class="lim"></div></div></div></td><td><div class="rbar"><p class="barval">74%</p><div class="track"><div class="b" style="width:296px"></div></div></div></td><td>3.5</td></tr>
+<tr class="hl"><td>RLOO-Lag</td><td>2 / 6</td><td><div class="cbar"><p class="barval">1.05</p><div class="track"><div class="b" style="width:157px"></div><div class="lim"></div></div></div></td><td><div class="rbar"><p class="barval">79%</p><div class="track"><div class="b" style="width:316px"></div></div></div></td><td>5.5</td></tr>
+</table>
+<p class="soft" style="font-size:26px; line-height:1.35">GRPO is cheap only because it collapsed into 2-step stops by training step 3. DAPO-Lag cut its cost from 2.96 to 0.50 during training. RLOO-Lag kept λ active (0.18), branched and merged the most, and stayed inside the budget.</p>
+<div class="thread"><p class="so">The working policies stay under budget and reuse 68–79% of their KV, against 40% for static GoT; accuracy differs by one or two problems of six, so this is a pilot.</p></div>
+<p class="footer">12 training problems × 4 rollouts per policy; 6 held-out problems; cost limit 1.20 (relative units). Static GoT: cost read from the Pareto plot; its 9.0% accuracy is on Sort-32, so it is not compared here.</p>
+<div class="pg" data-n="23"></div>
+</section>
+
+<section id="limits">
+<div class="headrow">
+<div class="head">
+<h2>Where the policy struggled, and the fixes</h2>
+</div>
+<p class="tag">simulated on measured traces</p>
+</div>
+<div class="row">
+<div class="card">
+<h3>Beam</h3>
+<p class="cap">The gate had never seen a beam search.</p>
+<p class="big k-blue" style="font-size:56px">12.0 → 3.6 GB</p>
+<p class="cap">recomputed on Llama-3.1-8B (evicted nodes dropped) after adding one gemma beam run to training. Three tiers: SSD writes 7.8 → 2.4 GB</p>
+</div>
+<div class="card">
+<h3>Best-of-N</h3>
+<p class="cap">All active chains overflow the pool, so no keep policy can help.</p>
+<p class="big k-orange" style="font-size:56px">−70 to −89%</p>
+<p class="cap">SSD writes with capacity-aware gang ordering of chains; cost: a 6–12× longer schedule (throughput not yet measured)</p>
+</div>
+<div class="card">
+<h3>Depth</h3>
+<p class="cap">Our MCTS trees are shallow (5–6); other shapes reach depth 40.</p>
+<p class="big k-ink" style="font-size:56px">&lt; 10%</p>
+<p class="cap">change on MCTS when depth features are removed, because its trees are shallow. A gate trained only on shallow trees fails on deep ones, so cover each search shape in training.</p>
+</div>
+</div>
+<p class="soft">Ranking nodes within their level adds nothing; the search’s own scores (visits, value, PRM) add 2–9%. Staying framework-agnostic costs little.</p>
+<div class="thread"><p class="so">Each failure was missing training data, not a broken idea: train on every search shape you serve.</p></div>
+<div class="pg" data-n="24"></div>
+</section>
+
+<section id="statement" class="accent open" style="justify-content:center; gap:48px">
+<p class="statement-line">Most evicted tree-search KV should never reach flash.</p>
+<p class="statement-sub">An engine-side learned gate keeps the hot nodes, writes a thin mid-depth band and drops the rest: 66–95% fewer SSD writes on MCTS and best-first, with no hints from the search framework.</p>
+</section>
+
+<section id="conclusion" class="dark" style="gap:36px">
+<div class="head">
+<h2>What we found, and what it means for SSD design</h2>
+</div>
+<div class="row" style="gap:64px">
+<div class="col">
+<h3 class="coltitle" style="color:#5B9BD5">Found</h3>
+<ul class="list">
+<li>Branching raises accuracy (one trace 48% → vote 80%) but multiplies live KV, and most of it dies young.</li>
+<li>Whether evicted KV returns depends on the search shape: ≈ 100% (beam survivors, best-of-N), 34–37% (MCTS), 2–13% (best-first).</li>
+<li>In MCTS, tree levels behave like MoE layers: shallow levels hot, a mid-depth band warm, deep levels dead.</li>
+<li>RL agents for write-or-drop were unstable; imitating the optimal decision works. RL that steers the search under a KV budget looks promising (pilot).</li>
+</ul>
+</div>
+<div class="col">
+<h3 class="coltitle" style="color:#E0712B">Design rules</h3>
+<ul class="list">
+<li>Never write a branch the search has already killed: drop at prune or abort (beam: 5–49× fewer writes).</li>
+<li>Keep hot nodes in fast memory, write only the band likely to return, drop the rest: 66–95% fewer SSD writes; drive life 1.2 → 3.6 years for gemma-4-12B MCTS.</li>
+<li>An engine-only learned gate gets 76–94% of the way to optimal keeping on unseen models, with no hints from the search.</li>
+<li>Train the gate on every search shape you serve.</li>
+</ul>
+</div>
+</div>
+<p class="footer" style="color:#8A97A5">Measured traces, simulated cache. Side result: FP8 KV cache showed no detectable accuracy change (40 problems).</p>
+<div class="pg" data-n="26"></div>
+</section>
+
+<section id="future" style="gap:24px">
+<div class="head">
+<h2>Into a real engine, bigger models, more architectures</h2>
+</div>
+<div class="fgrid">
+<div class="card" style="gap:10px; padding:26px 30px">
+<h3><span class="k-blue">1</span>  Inside vLLM and SGLang</h3>
+<p class="cap" style="font-size:23px">Run the two gates at eviction in vLLM’s KV offloading path and SGLang’s hierarchical radix cache (HiCache). Add a “branch closed” hint from the search so dead KV is dropped or trimmed. Measure throughput, real NAND writes and write amplification on the drive.</p>
+</div>
+<div class="card" style="gap:10px; padding:26px 30px">
+<h3><span class="k-blue">2</span>  Where KV lands inside the SSD</h3>
+<p class="cap" style="font-size:23px">Group written KV by predicted lifetime on FDP placement handles, add a “short-lived, keep in SLC” hint, and TRIM when a branch dies. Compare a UCB bandit, cost-limited RL (PPO-Lagrangian) with garbage-collection copies as the delayed cost, and imitation of an oracle placement. Check on FEMU with FDP and on a real FDP drive’s media-write counters.</p>
+</div>
+<div class="card" style="gap:10px; padding:26px 30px">
+<h3><span class="k-blue">3</span>  Models that barely fit</h3>
+<p class="cap" style="font-size:23px">When weights fill memory, little room is left for KV and the SSD tier runs constantly. gemma-4-12B: 4 GiB of KV holds only 12.8k tokens, 1 GiB holds 3.2k, fewer than 16 candidates × 512-token steps. Next: 70B-class models on the 128 GB Spark, 12B on the 24 GB RTX 3090.</p>
+</div>
+<div class="card" style="gap:10px; padding:26px 30px">
+<h3><span class="k-blue">4</span>  A spectrum of architectures</h3>
+<p class="cap" style="font-size:23px">KV per token already varies 15× in our runs (22 KB gemma-4-E4B to 336 KB gemma-4-12B), which moves the write-or-recompute balance. Next: compressed-KV attention (DeepSeek-V2-Lite, MLA), mixture-of-experts (gpt-oss-20b), sliding-window hybrids, and state-space hybrids (Nemotron-H).</p>
+</div>
+</div>
+<p class="soft" style="font-size:26px">Also: measured recompute time for the 8B and 12B models, deeper MCTS, and tasks beyond MATH (code, agents).</p>
+<div class="pg" data-n="27"></div>
+</section>
+
+</div><p id="hint">← → or click to move · F full screen</p>
+<script>
+const S=[...document.querySelectorAll('#stage section')];let i=0;
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);S.forEach(s=>s.style.transform='scale('+k+')');}
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));location.hash=i+1;}
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key))show(i+1);if(['ArrowLeft','PageUp','Backspace'].includes(e.key))show(i-1);if(e.key==='Home')show(0);if(e.key==='End')show(S.length-1);if(e.key==='f')document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();});
+addEventListener('click',e=>show(i+(e.clientX>innerWidth/3?1:-1)));addEventListener('resize',fit);
+fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script></body></html>

@@ -1,0 +1,166 @@
+[
+ {
+  "pool_tokens": 2048,
+  "pressure_ratio": 23.02,
+  "peak_live_tree_GB": 5.406,
+  "evicted_GB": 71.631,
+  "rematerialised_GB": 35.183,
+  "F1_remat_share_of_evicted": 0.4912,
+  "F2_share_in_spans_ge256": 0.4236,
+  "F3_remat_recompute_share_of_wall": 0.0452,
+  "remat_recompute_s": 76.7,
+  "wall_s": 1697.4,
+  "pause_s_p10_p50_p90": [
+   0.3,
+   17.3,
+   101.6
+  ],
+  "pause_requests_p50": 61,
+  "F4_share_pause_gt": {
+   "10.0": 0.6185,
+   "60.0": 0.2059,
+   "360.0": 0.0
+  },
+  "replay_prefix_hit_tokens": 1756720,
+  "cold_tokens": 3824,
+  "recomputed_after_miss_tokens": 312752,
+  "pinned_overflow_events": 171,
+  "run": "llama_3_2_3b_instruct_math500_mcts_k4"
+ },
+ {
+  "pool_tokens": 4096,
+  "pressure_ratio": 11.51,
+  "peak_live_tree_GB": 5.406,
+  "evicted_GB": 61.416,
+  "rematerialised_GB": 25.43,
+  "F1_remat_share_of_evicted": 0.4141,
+  "F2_share_in_spans_ge256": 0.3223,
+  "F3_remat_recompute_share_of_wall": 0.0327,
+  "remat_recompute_s": 55.4,
+  "wall_s": 1697.4,
+  "pause_s_p10_p50_p90": [
+   2.5,
+   24.6,
+   113.7
+  ],
+  "pause_requests_p50": 83.5,
+  "F4_share_pause_gt": {
+   "10.0": 0.7249,
+   "60.0": 0.2604,
+   "360.0": 0.0
+  },
+  "replay_prefix_hit_tokens": 1840496,
+  "cold_tokens": 3824,
+  "recomputed_after_miss_tokens": 228976,
+  "pinned_overflow_events": 0,
+  "run": "llama_3_2_3b_instruct_math500_mcts_k4"
+ },
+ {
+  "pool_tokens": 8192,
+  "pressure_ratio": 5.75,
+  "peak_live_tree_GB": 5.406,
+  "evicted_GB": 52.18,
+  "rematerialised_GB": 16.755,
+  "F1_remat_share_of_evicted": 0.3211,
+  "F2_share_in_spans_ge256": 0.2919,
+  "F3_remat_recompute_share_of_wall": 0.0215,
+  "remat_recompute_s": 36.5,
+  "wall_s": 1697.4,
+  "pause_s_p10_p50_p90": [
+   4.1,
+   30.9,
+   133.3
+  ],
+  "pause_requests_p50": 102,
+  "F4_share_pause_gt": {
+   "10.0": 0.7734,
+   "60.0": 0.3019,
+   "360.0": 0.0
+  },
+  "replay_prefix_hit_tokens": 1918976,
+  "cold_tokens": 3824,
+  "recomputed_after_miss_tokens": 150496,
+  "pinned_overflow_events": 0,
+  "run": "llama_3_2_3b_instruct_math500_mcts_k4"
+ },
+ {
+  "pool_tokens": 16384,
+  "pressure_ratio": 2.88,
+  "peak_live_tree_GB": 5.406,
+  "evicted_GB": 42.559,
+  "rematerialised_GB": 8.138,
+  "F1_remat_share_of_evicted": 0.1912,
+  "F2_share_in_spans_ge256": 0.2577,
+  "F3_remat_recompute_share_of_wall": 0.0105,
+  "remat_recompute_s": 17.7,
+  "wall_s": 1697.4,
+  "pause_s_p10_p50_p90": [
+   6.9,
+   40.7,
+   148.3
+  ],
+  "pause_requests_p50": 127,
+  "F4_share_pause_gt": {
+   "10.0": 0.874,
+   "60.0": 0.37,
+   "360.0": 0.0
+  },
+  "replay_prefix_hit_tokens": 1993600,
+  "cold_tokens": 3824,
+  "recomputed_after_miss_tokens": 75872,
+  "pinned_overflow_events": 0,
+  "run": "llama_3_2_3b_instruct_math500_mcts_k4"
+ },
+ {
+  "pool_tokens": 32768,
+  "pressure_ratio": 1.44,
+  "peak_live_tree_GB": 5.406,
+  "evicted_GB": 34.885,
+  "rematerialised_GB": 2.387,
+  "F1_remat_share_of_evicted": 0.0684,
+  "F2_share_in_spans_ge256": 0.2775,
+  "F3_remat_recompute_share_of_wall": 0.0031,
+  "remat_recompute_s": 5.2,
+  "wall_s": 1697.4,
+  "pause_s_p10_p50_p90": [
+   7.6,
+   53.9,
+   134.3
+  ],
+  "pause_requests_p50": 154,
+  "F4_share_pause_gt": {
+   "10.0": 0.8824,
+   "60.0": 0.4458,
+   "360.0": 0.0
+  },
+  "replay_prefix_hit_tokens": 2044576,
+  "cold_tokens": 3824,
+  "recomputed_after_miss_tokens": 24896,
+  "pinned_overflow_events": 0,
+  "run": "llama_3_2_3b_instruct_math500_mcts_k4"
+ },
+ {
+  "pool_tokens": "unbounded",
+  "pressure_ratio": null,
+  "peak_live_tree_GB": 5.406,
+  "evicted_GB": 0.0,
+  "rematerialised_GB": 0.0,
+  "F1_remat_share_of_evicted": null,
+  "F2_share_in_spans_ge256": null,
+  "F3_remat_recompute_share_of_wall": 0.0,
+  "remat_recompute_s": 0.0,
+  "wall_s": 1697.4,
+  "pause_s_p10_p50_p90": [],
+  "pause_requests_p50": null,
+  "F4_share_pause_gt": {
+   "10.0": null,
+   "60.0": null,
+   "360.0": null
+  },
+  "replay_prefix_hit_tokens": 2065648,
+  "cold_tokens": 3824,
+  "recomputed_after_miss_tokens": 3824,
+  "pinned_overflow_events": 0,
+  "run": "llama_3_2_3b_instruct_math500_mcts_k4"
+ }
+]

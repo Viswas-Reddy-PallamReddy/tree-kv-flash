@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Which Tree-Search KV Deserves a Flash Write? Endurance-Aware KV Caching for Branching LLM Inference</title>
+<style>
+@page { size: letter; margin: 0.75in 0.625in 0.9in 0.625in; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Times New Roman", Times, serif; font-size: 10pt; line-height: 1.18; margin: 0; color: #000; }
+.title { text-align: center; font-size: 22pt; line-height: 1.15; margin: 0 0 10pt; font-weight: normal; }
+.authors { display: flex; justify-content: center; gap: 0.6in; text-align: center; font-size: 10pt; margin-bottom: 4pt; }
+.authors .name { font-size: 11pt; }
+.authors .aff { font-style: italic; }
+.course { text-align: center; font-size: 9pt; margin-bottom: 14pt; }
+.cols { column-count: 2; column-gap: 0.25in; text-align: justify; hyphens: auto; }
+p { margin: 0; text-indent: 1em; }
+p.ni { text-indent: 0; }
+.abstract, .keywords { font-weight: bold; font-size: 9pt; text-indent: 1em; margin-bottom: 6pt; }
+.abstract i, .keywords i { font-weight: bold; }
+h2 { font-size: 10pt; font-weight: normal; font-variant: small-caps; text-align: center; margin: 9pt 0 4pt; letter-spacing: 0.02em; break-after: avoid; }
+h3 { font-size: 10pt; font-weight: normal; font-style: italic; margin: 6pt 0 2pt; break-after: avoid; }
+ul, ol { margin: 2pt 0 2pt 0; padding-left: 1.4em; }
+li { margin: 1pt 0; }
+figure { margin: 6pt 0 8pt; break-inside: avoid; text-align: center; }
+figure img { width: 100%; }
+figure.wide { column-span: all; margin: 4pt 0 10pt; }
+figcaption { font-size: 8pt; text-align: justify; margin-top: 3pt; }
+.tbl { break-inside: avoid; margin: 6pt 0 8pt; }
+.tcap { font-size: 8pt; text-align: center; font-variant: small-caps; margin-bottom: 3pt; }
+.tcap b { font-weight: normal; display: block; }
+table { border-collapse: collapse; width: 100%; font-size: 7.6pt; line-height: 1.15; }
+th, td { padding: 1.6pt 3pt; text-align: left; vertical-align: top; }
+thead th { border-top: 1px solid #000; border-bottom: 0.6px solid #000; font-weight: bold; }
+tbody tr:last-child td { border-bottom: 1px solid #000; }
+td.n, th.n { text-align: right; white-space: nowrap; }
+tr.hl td { font-weight: bold; }
+tr.sep td { border-top: 0.5px solid #888; }
+.tnote { font-size: 7pt; text-align: justify; margin-top: 2pt; }
+.eq { display: flex; justify-content: space-between; align-items: center; margin: 4pt 0; font-style: italic; }
+.eq span.no { font-style: normal; }
+.refs { font-size: 7.8pt; line-height: 1.17; }
+.refs ol { padding-left: 2.1em; margin: 0; }
+.refs li { margin: 1.2pt 0; text-align: left; }
+.sc { font-variant: small-caps; }
+code { font-family: "Courier New", monospace; font-size: 8.5pt; }
+</style>
+</head>
+<body>
+
+<h1 class="title">Which Tree-Search KV Deserves a Flash Write?<br>Endurance-Aware KV Caching for Branching LLM Inference</h1>
+<div class="authors">
+  <div><div class="name">P Viswas Reddy</div><div class="aff">International Institute of Information Technology</div><div>Hyderabad, India</div></div>
+  <div><div class="name">Tanikonda Vyshnavi</div><div class="aff">International Institute of Information Technology</div><div>Hyderabad, India</div></div>
+</div>
+<div class="course">Term paper &middot; Course instructor: Dr. Priyesh Shukla &middot; December 2026</div>
+
+<div class="cols">
+
+<p class="abstract"><i>Abstract</i>&mdash;Branching inference makes a language model write many partial solutions that share a prefix and keeps only the best. Best-of-N voting, beam search over process-reward scores, best-first search, Monte Carlo tree search (MCTS) and Graph of Thoughts all work this way. They raise accuracy, but they multiply the live key&ndash;value (KV) cache far beyond GPU memory. Serving engines that spill evicted KV to an SSD write every evicted block. For branching workloads that spends flash endurance on data that is mostly dead. We ran real searches on a DGX Spark with four open models and replayed their exact KV-block traffic against a shared fast-memory pool. Whether evicted KV is requested again depends first on the search shape: 2&ndash;13% for best-first, 34&ndash;37% for MCTS and about 100% of live KV for beam and best-of-N. Within MCTS it depends on tree depth. Reinforcement-learning agents for the write-or-drop decision collapsed to &ldquo;drop everything&rdquo; under the sparse, delayed reward. We therefore train two small gradient-boosted gates that imitate the optimal (Belady) decision from signals the engine already has. A keep gate orders eviction and a write gate sends an evicted node to SSD only if its predicted reuse probability is at least 0.2. On models it never saw, the keep gate closes 76&ndash;94% of the gap between LRU and optimal. With both gates, SSD writes fall by 66&ndash;95% on MCTS and best-first, which extends a modelled 4 TB drive from 1.2 to 3.6 years for gemma-4-12B MCTS. For beam search, dropping KV at prune time alone cuts writes 5&ndash;49&times;. All traffic is measured; the cache and the drive are simulated.</p>
+
+<p class="keywords"><i>Index Terms</i>&mdash;KV cache, flash endurance, SSD offloading, tree search, test-time compute, cache replacement, imitation learning.</p>
+
+<h2>I. Introduction</h2>
+
+<p>Large language models (LLMs) increasingly spend extra computation at test time to reason more reliably. Instead of writing one chain of thought, the model explores many: it samples several solutions and votes [1], or scores each reasoning step with a process reward model (PRM) and searches over steps with beam, best-first or Monte Carlo tree search [2]&ndash;[4]. Snell <i>et al.</i> show that such search lets a small model beat a 14&times; larger one at equal compute [2], and rStar-Math lifts a 7B model from 58.8% to 90.0% on MATH with MCTS [3]. On our own hardware, a vote over 32 traces of R1-Distill-Llama-8B answers 8 of 10 AIME-2025 problems, while a single trace is right only 48% of the time.</p>
+
+<p>The price is memory. Every open branch keeps its whole prefix in the KV cache while it waits for its turn. Those 32 traces generate 286k tokens per problem, about 37 GB of KV cache at 128 KiB per token. Serving engines already reuse shared prefixes [5], [6] and can offload evicted KV to host memory or SSD (vLLM's KV offloading, LMCache, SGLang HiCache). These tiers write a block to flash when it is evicted. NAND flash survives a limited number of program/erase (P/E) cycles, so every byte written consumes drive life. For branching workloads most evicted KV belongs to branches that the search has already abandoned or will never revisit.</p>
+
+<p>This paper asks which tree-search KV deserves a flash write. When the GPU pool is full, every evicted node needs one of three fates: keep it in fast memory, write it to SSD, or drop it and recompute it if it is ever needed again. We make four contributions:</p>
+<ol>
+<li><b>Characterization.</b> Using real searches and an exact block-level replay, we show that the share of evicted KV that returns is set by the search shape and, within MCTS, by tree depth. Tree levels behave like mixture-of-experts layers with hot shallow &ldquo;experts&rdquo;.</li>
+<li><b>A negative result for RL.</b> Six RL families for the write-or-drop decision fail a recompute budget because reuse is revealed minutes after the decision. Imitating the optimal policy meets it.</li>
+<li><b>Design.</b> Two engine-side gradient-boosted gates (keep and write) trained to imitate Belady decisions from 15 engine-observable features, plus shape-specific levers: drop at prune, early stopping and capacity-aware ordering.</li>
+<li><b>Evaluation.</b> 66&ndash;95% fewer SSD writes on MCTS and best-first, 76&ndash;94% of the LRU-to-optimal keeping gap closed on unseen models, and a pilot in which an RL policy steers Graph of Thoughts under a KV budget.</li>
+</ol>
+
+<h2>II. Background and Related Work</h2>
+
+<h3>A. Branching inference</h3>
+<p>We use the term <i>node</i> for one reasoning step. The model is prompted to write &ldquo;## Step <i>k</i>:&rdquo; blocks, and generation stops at a blank line. A node's children continue from its last token. The methods we study differ only in which node they extend next.</p>
+<ul>
+<li><b>Best-of-N / self-consistency</b> [1]: N independent chains, a (PRM-weighted) vote at the end, no pruning.</li>
+<li><b>Beam search</b> [2]: expand each of <i>k</i> beams into several children, score all of them with the PRM, keep the best <i>k</i>.</li>
+<li><b>Best-first</b>: a global priority queue of scored, unexpanded nodes; always pop the highest score.</li>
+<li><b>MCTS</b> [3]: each iteration descends from the root following the child with the best upper-confidence (UCT) score <i>Q</i> + <i>c</i>&radic;(ln <i>N</i><sub>parent</sub>/(<i>N</i><sub>child</sub>+1)), expands the leaf, scores the children and backs up the values.</li>
+<li><b>Graph of Thoughts</b> (GoT) [7]: additionally aggregates several thoughts into one node, so the tree becomes a DAG.</li>
+</ul>
+<p class="ni">Parallel thinking with early stopping (DeepConf [8]), tree search for theorem proving [9], program sampling [10] and group rollouts in RL training (GRPO [11]) create the same pattern: many sequences that share a prefix are alive at the same time.</p>
+
+<h3>B. KV caching and tiering</h3>
+<p>vLLM stores KV in fixed-size blocks and reuses blocks whose chained hash matches a new request's prefix [5]. SGLang keeps a radix tree of prefixes with LRU eviction of leaves and offers a fork primitive [6]. Both treat a finished request's blocks as cached but free. They stay until evicted, and the engine cannot tell whether the search will come back for them. Hierarchical tiers (HiCache, LMCache) extend the hierarchy to DRAM and SSD, and by default write a block to the lower tier when it leaves the upper one.</p>
+
+<h3>C. Flash endurance</h3>
+<p>A drive's write budget is its capacity times its rated P/E cycles. Drive life is that budget divided by the NAND bytes written per day, which equals host writes times the write-amplification factor (WAF). Host-write avoidance therefore acts on the first factor. Placement techniques such as Flexible Data Placement (FDP) act on the second.</p>
+
+<h3>D. Related work</h3>
+<p>Table&nbsp;I summarizes the closest work. Tree-aware systems ignore wear:</p>
+<ul>
+<li>RadixAttention [6] evicts by LRU.</li>
+<li>KVFlow [12] uses agent-workflow graphs to evict and prefetch, but on host memory.</li>
+<li>ArborKV [13] is search-aware but performs lossy token eviction on the GPU only.</li>
+</ul>
+<p class="ni">Flash-aware systems ignore the tree:</p>
+<ul>
+<li>Gandalf [14] gates SSD admission by attention type and expected reuse, extending SSD life 7.3&times; on average for chat and agent traces.</li>
+<li>SARIA [15] filters KV that is never read.</li>
+<li>Lachesis [16] places agent KV by lifetime across HBM and high-bandwidth flash, but never recomputes.</li>
+<li>Peng <i>et al.</i> [17] study write-aware eviction for HBF.</li>
+<li>LifeKV [18] and MQSim 2.0 [19] map KV lifetime classes to FDP handles to cut WAF.</li>
+</ul>
+<p class="ni">Parrot [20] imitates Belady's optimal policy [21] for CPU caches; we adopt its imitation approach. We found no prior work that uses search-tree structure to decide per node between keeping, writing and dropping.</p>
+
+<div class="tbl">
+<div class="tcap">Table I<b>Closest prior work</b></div>
+<table>
+<thead><tr><th>Work</th><th>What it does</th><th>Tree</th><th>Wear</th></tr></thead>
+<tbody>
+<tr><td>RadixAttention [6]</td><td>prefix-tree KV reuse, LRU</td><td>yes</td><td>no</td></tr>
+<tr><td>KVFlow [12]</td><td>workflow-aware eviction, prefetch</td><td>graph</td><td>no</td></tr>
+<tr><td>ArborKV [13]</td><td>search-aware lossy eviction, GPU</td><td>yes</td><td>no</td></tr>
+<tr><td>Gandalf [14], SARIA [15]</td><td>wear-aware SSD KV caching</td><td>no</td><td>yes</td></tr>
+<tr><td>Lachesis [16], [17]</td><td>lifetime placement on HBF</td><td>no</td><td>yes</td></tr>
+<tr><td>LifeKV [18], MQSim 2.0 [19]</td><td>lifetime classes &rarr; FDP</td><td>no</td><td>yes</td></tr>
+<tr><td>Parrot [20]</td><td>imitate Belady (CPU caches)</td><td>no</td><td>no</td></tr>
+<tr class="hl"><td>This work</td><td>keep / write / drop per node</td><td>yes</td><td>yes</td></tr>
+</tbody></table></div>
+
+<h2>III. Design Analysis</h2>
+
+<h3>A. Problem formulation</h3>
+<p>Let a fast-memory pool of capacity <i>C</i> hold KV blocks of 16 tokens. When a request needs space, the policy picks a victim node <i>v</i> and assigns one fate:</p>
+<ul>
+<li><b>Keep:</b> <i>v</i> stays, so some other node must leave instead.</li>
+<li><b>Write:</b> costs <i>b</i>(<i>v</i>) bytes of SSD writes now, and a read if <i>v</i> returns.</li>
+<li><b>Drop:</b> costs a recompute of <i>b</i>(<i>v</i>) bytes of KV (prefill) only if <i>v</i> returns.</li>
+</ul>
+<p class="ni">The objective is to minimize host bytes written to the SSD subject to a recompute budget, using only engine-observable state. Drive life follows</p>
+<div class="eq"><span>life (yr) = (capacity &times; P/E) / (365 &times; host TB/day &times; WAF)</span><span class="no">(1)</span></div>
+<p class="ni">with host TB/day = GB per problem &times; problems per day / 1000. Unless stated otherwise we assume a 4 TB drive, 1,500 P/E cycles, 1,000 problems per day and WAF&nbsp;=&nbsp;1. A WAF of 3 divides every life figure by 3 but leaves ratios unchanged.</p>
+
+<h3>B. Reuse is set by the search shape</h3>
+<p>We replayed every run's block trace against an LRU pool shared by 8 concurrent problems (Section&nbsp;V). Fig.&nbsp;1 reports the share of evicted <i>live</i> KV that is requested again before the search ends. <i>Live</i> means the KV belongs to a branch that has not been pruned or finished.</p>
+<ul>
+<li><b>Best-of-N and beam:</b> about 100%. Every unfinished chain is extended next round, and every beam survivor is extended at the next step.</li>
+<li><b>MCTS:</b> 34&ndash;37%. Each iteration re-descends from the root, so shallow levels stay hot while deep nodes go cold.</li>
+<li><b>Best-first:</b> 2&ndash;13%. It dives deep (median depth 14&ndash;17) and rarely returns to skipped siblings.</li>
+</ul>
+<p class="ni">No fixed rule fits all shapes. Writing everything wastes endurance on MCTS and best-first. Dropping everything pays heavy recompute on beam and best-of-N.</p>
+
+<figure>
+<img src="fig_shapes.svg" alt="Share of evicted live KV requested again, by search shape">
+<figcaption>Fig. 1. Share of evicted live KV requested again before the search ends, by search shape. LRU pool shared by 8 problems, 2&ndash;16 GB; replay of measured traces.</figcaption>
+</figure>
+
+<h3>C. Most branch KV dies young</h3>
+<p>In pruning searches most KV is dead soon after it is written:</p>
+<ul>
+<li><b>Beam:</b> 74&ndash;78% of generated tokens belong to candidates pruned at the very next step, a median 1.6&ndash;3.4 s after they were written.</li>
+<li><b>MCTS:</b> 63&ndash;66% of evicted KV is never requested again.</li>
+<li><b>Best-first:</b> 87&ndash;98% is never requested again.</li>
+</ul>
+<p class="ni">Write-on-evict therefore stores mostly dead data. For gemma-4-12B beam search it writes 332&ndash;408 GB per 92 problems at 1&ndash;4 GiB pools, and 80&ndash;98% of it is already dead when written. This does not contradict the 100% figure above. To the engine a pruned candidate is just a finished request whose blocks stay cached until evicted, so write-on-evict also writes the dead candidates.</p>
+
+<h3>D. Within MCTS, depth decides</h3>
+<p>An MCTS tree resembles a mixture-of-experts model laid on its side:</p>
+<ul>
+<li>tree levels play the role of layers, and nodes of experts;
+<li>a request's path from the root plays the role of a routed token;
+<li>the selection rule (UCT) plays the role of the router.</li>
+</ul>
+<p class="ni">On our MCTS traces, 69&ndash;100% of nodes at levels 1&ndash;3 are reactivated later, but at most 18% at level 4 and below. Replaying UCT on the logged statistics predicts the next node at each level with 96&ndash;100% top-1 accuracy, against 0&ndash;48% for a visit-frequency counter. The search's own rule therefore knows what comes back, but the cache never sees that rule. Depth is an outcome, not a rule: in best-first the deepest nodes are the hot ones.</p>
+
+<h3>E. Why not reinforcement learning?</h3>
+<p>We first cast write-or-drop as a Markov decision process:</p>
+<ul>
+<li><b>State:</b> the evicted node's engine features.</li>
+<li><b>Actions:</b> drop, keep or write.</li>
+<li><b>Reward:</b> &minus;(GB written) &minus; &mu; &middot; (restore time). The multiplier &mu; is raised until restore time is at most 0.2% of GPU time.</li>
+</ul>
+<p class="ni">Table&nbsp;II compares six RL families with imitation of the optimal policy on Llama-3.2-3B MCTS, with a 1 GB buffer and 10 test problems. Recompute cost is 18.2 &micro;s/token (measured); SSD reload is 25 GB/s (assumed fast path). PPO, GRPO and an online-experts policy (Cacheus [22]) collapsed to dropping everything and missed the budget by about 2&times;. DQN, tabular Q-learning and a contextual bandit also missed it. Only imitation of the Belady decision (Parrot-style [20]) met the budget, writing 21.8 GB against 47.1 GB for write-everything. Reuse is revealed minutes after the decision, so the reward is sparse and late, and credit assignment fails. This motivates supervised imitation.</p>
+
+<div class="tbl">
+<div class="tcap">Table II<b>RL versus imitation for write-or-drop (Llama-3.2-3B MCTS, 1 GB)</b></div>
+<table>
+<thead><tr><th>Policy</th><th class="n">SSD GB</th><th class="n">Restore</th><th>Budget</th></tr></thead>
+<tbody>
+<tr><td>Write every evicted node</td><td class="n">47.1</td><td class="n">0.115%</td><td>yes</td></tr>
+<tr><td>Optimal (knows the future)</td><td class="n">14.5</td><td class="n">0.079%</td><td>yes</td></tr>
+<tr><td>PPO</td><td class="n">0.0</td><td class="n">0.421%</td><td>no</td></tr>
+<tr><td>GRPO</td><td class="n">0.0</td><td class="n">0.405%</td><td>no</td></tr>
+<tr><td>DQN</td><td class="n">23.2</td><td class="n">0.202%</td><td>no</td></tr>
+<tr><td>Tabular Q-learning</td><td class="n">16.2</td><td class="n">0.240%</td><td>no</td></tr>
+<tr><td>Online experts (Cacheus)</td><td class="n">0.0</td><td class="n">0.378%</td><td>no</td></tr>
+<tr><td>Contextual bandit</td><td class="n">3.8</td><td class="n">0.308%</td><td>no</td></tr>
+<tr class="hl"><td>Imitate optimal (Parrot-style)</td><td class="n">21.8</td><td class="n">0.164%</td><td>yes</td></tr>
+</tbody></table>
+<div class="tnote">Restore time as a share of GPU time; budget 0.2%.</div></div>
+
+<h2>IV. Design</h2>
+
+<figure>
+<svg viewBox="0 0 340 150" width="100%" font-family="Times New Roman, serif" font-size="9">
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#13212E"/></marker></defs>
+<rect x="4" y="8" width="96" height="52" rx="4" fill="#EEF1F4" stroke="#13212E"/>
+<text x="52" y="22" text-anchor="middle" font-weight="bold">Engine prefix tree</text>
+<text x="52" y="34" text-anchor="middle">per-node signals: hits,</text>
+<text x="52" y="44" text-anchor="middle">idle, age, children,</text>
+<text x="52" y="54" text-anchor="middle">siblings, depth</text>
+<line x1="100" y1="34" x2="128" y2="34" stroke="#13212E" marker-end="url(#a)"/>
+<rect x="130" y="8" width="96" height="52" rx="4" fill="#2F6FB0"/>
+<text x="178" y="24" text-anchor="middle" fill="#fff" font-weight="bold">Keep gate</text>
+<text x="178" y="37" text-anchor="middle" fill="#fff">P(reused in next 8</text>
+<text x="178" y="47" text-anchor="middle" fill="#fff">requests); evict lowest</text>
+<line x1="226" y1="24" x2="254" y2="24" stroke="#13212E" marker-end="url(#a)"/>
+<text x="240" y="18" text-anchor="middle" font-size="7.5">high P</text>
+<rect x="256" y="8" width="80" height="34" rx="4" fill="#EEF1F4" stroke="#13212E"/>
+<text x="296" y="22" text-anchor="middle" font-weight="bold">Fast memory</text>
+<text x="296" y="34" text-anchor="middle">hot, never written</text>
+<line x1="178" y1="60" x2="178" y2="84" stroke="#13212E" marker-end="url(#a)"/>
+<text x="184" y="75" font-size="7.5">evicted</text>
+<rect x="130" y="86" width="96" height="44" rx="4" fill="#C8692A"/>
+<text x="178" y="102" text-anchor="middle" fill="#fff" font-weight="bold">Write gate</text>
+<text x="178" y="115" text-anchor="middle" fill="#fff">P(ever reused) &#8805; &#952; = 0.2 ?</text>
+<line x1="226" y1="98" x2="254" y2="80" stroke="#13212E" marker-end="url(#a)"/>
+<text x="242" y="84" text-anchor="middle" font-size="7.5">yes</text>
+<rect x="256" y="62" width="80" height="30" rx="4" fill="#EEF1F4" stroke="#13212E"/>
+<text x="296" y="75" text-anchor="middle" font-weight="bold">SSD</text>
+<text x="296" y="86" text-anchor="middle">cold, likely back</text>
+<line x1="226" y1="118" x2="254" y2="124" stroke="#13212E" marker-end="url(#a)"/>
+<text x="240" y="133" text-anchor="middle" font-size="7.5">no</text>
+<rect x="256" y="108" width="80" height="30" rx="4" fill="#EEF1F4" stroke="#13212E"/>
+<text x="296" y="121" text-anchor="middle" font-weight="bold">Drop</text>
+<text x="296" y="132" text-anchor="middle">recompute if revisited</text>
+<text x="52" y="100" text-anchor="middle" font-size="8">Trained offline to imitate</text>
+<text x="52" y="111" text-anchor="middle" font-size="8">Belady labels from</text>
+<text x="52" y="122" text-anchor="middle" font-size="8">recorded traces</text>
+</svg>
+<figcaption>Fig. 2. Three-tier policy. The keep gate orders eviction from fast memory. The write gate sends each evicted node to SSD or drops it. Both gates are gradient-boosted classifiers that use engine-observable features only.</figcaption>
+</figure>
+
+<h3>A. Two gates</h3>
+<p>The policy (Fig.&nbsp;2) splits the decision in two.</p>
+<ul>
+<li><b>Keep gate:</b> estimates <i>P</i><sub>soon</sub>, the probability that a node is reused within the next 8 requests of its tree. When space is needed, the node with the lowest <i>P</i><sub>soon</sub> is evicted first.</li>
+<li><b>Write gate:</b> estimates <i>P</i><sub>ever</sub>, the probability that an evicted node is reused before its tree ends. The node is written to SSD if <i>P</i><sub>ever</sub> &ge; &theta;, otherwise it is dropped.</li>
+</ul>
+<p class="ni">We fix &theta; = 0.2 in every experiment: write only with at least a one-in-five chance of return. Raising &theta; trades writes for recompute. We call the resulting hierarchy of fast memory, SSD and drop the <i>three-tier</i> policy. Its baseline is LRU with write-on-evict, which writes every evicted node.</p>
+
+<h3>B. Features and labels</h3>
+<p>Each node is described by 15 features its engine can observe:</p>
+<ul>
+<li>size: depth, context tokens, own tokens;</li>
+<li>activity: hits, idle time, age;</li>
+<li>neighbours: number of children and children hit, number of siblings and siblings hit, parent idle time;</li>
+<li>tree: iteration and size;</li>
+<li>recent window: overlap with and new blocks in a window of recent requests.</li>
+</ul>
+<p class="ni">The search's own statistics (visit count <i>N</i>, value <i>Q</i>, PRM score) are deliberately excluded, so the gate works without changes to search frameworks. Labels are computed offline from the recorded future of each node. They are Belady-style answers to &ldquo;was it reused within 8 requests&rdquo; and &ldquo;was it ever reused&rdquo;. At serving time the gate sees only current features.</p>
+
+<h3>C. Model</h3>
+<p>Both gates are histogram gradient-boosted tree classifiers [23], [24]: 200 iterations, learning rate 0.08, at most 31 leaves. They are small, fast enough to run at eviction time and work well on tabular features. They are trained on five Llama-3.2-3B runs (MCTS, best-first and DFS). One gemma-4-E4B beam run was added later (Section&nbsp;VI-F). An online variant refits every 40 ticks on labels that have matured.</p>
+
+<h3>D. Shape-specific levers</h3>
+<p>Some shapes expose an explicit death event, and a simple rule then beats prediction:</p>
+<ul>
+<li><b>Beam:</b> drop a candidate's KV at prune time.</li>
+<li><b>Parallel sampling:</b> early stopping (DeepConf [8]) removes KV before it exists.</li>
+<li><b>Best-of-N:</b> when all chains together overflow the pool, no keep policy helps. Capacity-aware gang ordering runs chains in groups that fit the pool.</li>
+</ul>
+
+<h3>E. Steering the search: GoT with RL</h3>
+<p>The gates leave the search untouched. A complementary design steers the search so that less KV is made. The search controller observes:</p>
+<ul>
+<li>the generator's token entropy <i>H<sub>t</sub></i>;</li>
+<li>the PRM step score;</li>
+<li>the share of the KV budget already used.</li>
+</ul>
+<p class="ni">A policy of under 2 MB chooses one of six actions: continue, branch (<i>k</i>&nbsp;=&nbsp;3), aggregate, backtrack, prune or stop. It is trained with a Lagrangian cost constraint: a multiplier &lambda; rises whenever the KV-plus-latency cost exceeds a budget of 1.20. Three design choices shape it:</p>
+<ul>
+<li>branching fires only at uncertainty spikes (<i>H<sub>t</sub></i> &ge; 1.8 nats);</li>
+<li>stop and prune are masked before the first step, so the policy cannot exit having done nothing;</li>
+<li>four trainers are compared: GRPO [11], PPO-Lagrangian [25], [26], RLOO-Lagrangian [27] and DAPO-Lagrangian [28].</li>
+</ul>
+<p class="ni">Unlike the cache decision, this RL acts on the next search step, receives its reward a few steps later at the answer, and pays a dense per-token cost.</p>
+
+<h2>V. Implementation</h2>
+
+<h3>A. Testbed and workloads</h3>
+<p>All searches run on an NVIDIA DGX Spark (GB10, 128 GB unified memory). The services are:</p>
+<ul>
+<li>a vLLM 0.32 policy server with prefix caching enabled;</li>
+<li>a separate PRM server running RLHFlow Llama3.1-8B-PRM [29].</li>
+</ul>
+<p class="ni">The policy models are Llama-3.2-3B-Instruct, Llama-3.1-8B-Instruct, gemma-4-E4B-it and gemma-4-12B-it. One R1-Distill-Llama-8B run is used for DeepConf. Before each model's first run we check that vLLM and Hugging Face tokenize identically. Problems are from MATH-500 level 5 [30], [31], 30&ndash;40 per run with &le;&nbsp;128 expansions, plus AIME-2025 for DeepConf. 18 search runs were used in total.</p>
+<p>Search settings:</p>
+<ul>
+<li><b>MCTS:</b> 3 children per expansion, <i>c</i>&nbsp;=&nbsp;1.0.</li>
+<li><b>Best-first:</b> 3 children per expansion.</li>
+<li><b>Beam:</b> width 4 &times; 4 children.</li>
+<li><b>Best-of-N:</b> 16 chains, &le;&nbsp;40 rounds.</li>
+<li><b>Concurrency:</b> eight problems run at once.</li>
+</ul>
+<p class="ni">These are standard settings, not tuned for the cache, so the traffic is representative. KV bytes per token come from the model configurations: 112 KiB (Llama-3.2-3B), 128 KiB (Llama-3.1-8B), 22 KB (gemma-4-E4B) and 336 KB (gemma-4-12B).</p>
+
+<h3>B. Search client and traces</h3>
+<p>The client sends prompts to <code>/v1/completions</code> as token-id lists, with <code>stop=["\n\n"]</code>. Each child therefore continues its parent's exact token sequence and hits the prefix cache. It logs one event per generation, PRM score, selection, prune and vote, plus each node's parent and new token ids. vLLM's own cache counters are sampled every second.</p>
+
+<h3>C. Block census and shared-pool simulator</h3>
+<p>On a laptop, each node's tokens are hashed into 16-token chained blocks, as vLLM does. Replayed hits at the run's own pool size match vLLM's reported cached tokens within 5%. A shared-pool simulator then runs all trees of a run concurrently against one 1&ndash;16 GB pool and applies a policy. It reports SSD bytes written and read and KV bytes recomputed. Compared policies are:</p>
+<ul>
+<li>LRU;</li>
+<li>a per-level top-<i>k</i> rule with depth;</li>
+<li>a search-router hint that replays the search's own selection rule;</li>
+<li>the learned gates;</li>
+<li>Belady (optimal).</li>
+</ul>
+<p class="ni">Requests are real and only the cache is simulated, so every policy sees identical traffic.</p>
+
+<h2>VI. Evaluation</h2>
+
+<h3>A. Keep gate alone</h3>
+<p>We first isolate the keep decision. Every evicted node is dropped, so no bytes reach the SSD, and the cost is KV recomputed. Fig.&nbsp;3 normalizes recompute to LRU. Results by model (pools of 2&ndash;16 GB):</p>
+<ul>
+<li><b>Llama-3.2-3B</b> (training model, 4 GB): 48.3 &rarr; 18.7 GB, against 7.7 GB for Belady.</li>
+<li><b>Llama-3.1-8B:</b> 74.1 &rarr; 31.7 GB at 4 GB, against 20.0 GB optimal.</li>
+<li><b>gemma-4-E4B:</b> 8.9 &rarr; 1.6 GB at 2 GB.</li>
+<li><b>gemma-4-12B:</b> 350.5 &rarr; 160.9 GB at 16 GB, against 100.0 GB.</li>
+</ul>
+<p class="ni">On the three models it never saw, the gate closes 76&ndash;94% of the LRU-to-optimal gap and cuts recompute 2&ndash;6&times;. It matches the search-router hint, which knows the search's rule, without asking the search anything. On best-first at 2 GB it lowers recompute from 10.0 to 7.0 GB.</p>
+
+<figure>
+<img src="fig_keep.svg" alt="KV recomputed relative to LRU in keep-only mode">
+<figcaption>Fig. 3. Keep gate alone (evicted nodes dropped, 0 GB written): KV recomputed relative to LRU for MCTS runs. Numbers above the bars are LRU's GB per run. *Training model. The learned gate uses engine signals only, yet matches a hint that replays the search's own selection rule.</figcaption>
+</figure>
+
+<h3>B. Three tiers: SSD writes and drive life</h3>
+<p>Table&nbsp;III compares write-on-evict LRU with the write gate under an LRU keep order and with both gates.</p>
+<ul>
+<li><b>Both gates:</b> writes fall 66&ndash;67% on Llama MCTS and gemma-4-12B MCTS, 95% on gemma-4-E4B and 90% on best-first.</li>
+<li><b>Write gate alone</b> provides most of the reduction. The keep gate adds 10&ndash;20 points by keeping returning nodes in memory, so they never need a write.</li>
+<li><b>Cost:</b> the remaining recompute is 1&ndash;6 GB per run, and 26 GB for gemma-4-12B.</li>
+</ul>
+<p class="ni">With (1), gemma-4-12B MCTS writes 13.7 GB per problem under LRU: 3.4 drive writes per day and 1.2 years of life. With both gates it writes 4.5 GB per problem: 1.1 drive writes per day and 3.6 years. Llama-3.2-3B goes from 9 to 26 years.</p>
+
+<div class="tbl">
+<div class="tcap">Table III<b>Host GB written to SSD per run (&theta; = 0.2)</b></div>
+<table>
+<thead><tr><th>Run, pool</th><th class="n">Write all</th><th class="n">W gate</th><th class="n">Both</th><th class="n">&Delta;</th><th class="n">Rc.</th></tr></thead>
+<tbody>
+<tr><td style="white-space:nowrap">Llama-3B MCTS, 4 GB*</td><td class="n">76.0</td><td class="n">37.3</td><td class="n">25.3</td><td class="n">&minus;67%</td><td class="n">2.9</td></tr>
+<tr><td style="white-space:nowrap">Llama-8B MCTS, 4 GB</td><td class="n">112.1</td><td class="n">49.0</td><td class="n">38.0</td><td class="n">&minus;66%</td><td class="n">5.5</td></tr>
+<tr><td style="white-space:nowrap">gemma-E4B MCTS, 2 GB</td><td class="n">21.1</td><td class="n">7.8</td><td class="n">1.1</td><td class="n">&minus;95%</td><td class="n">1.0</td></tr>
+<tr><td style="white-space:nowrap">gemma-12B MCTS, 16 GB</td><td class="n">548.2</td><td class="n">227.2</td><td class="n">181.5</td><td class="n">&minus;67%</td><td class="n">26.4</td></tr>
+<tr><td style="white-space:nowrap">Llama-8B best-first, 2 GB</td><td class="n">57.9</td><td class="n">10.2</td><td class="n">5.6</td><td class="n">&minus;90%</td><td class="n">5.8</td></tr>
+<tr><td style="white-space:nowrap">Llama-8B beam, 2 GB&dagger;</td><td class="n">8.1</td><td class="n">7.2</td><td class="n">2.4</td><td class="n">&minus;70%</td><td class="n">1.5</td></tr>
+<tr class="sep"><td style="white-space:nowrap">Llama-8B GoT static, 2 GB&Dagger;</td><td class="n">34.2</td><td class="n">&ndash;</td><td class="n">8.9</td><td class="n">&minus;74%</td><td class="n">2.1</td></tr>
+<tr><td style="white-space:nowrap">Llama-8B GoT + RL, 2 GB&Dagger;</td><td class="n">14.8</td><td class="n">&ndash;</td><td class="n">2.6</td><td class="n">&minus;82%</td><td class="n">0.8</td></tr>
+</tbody></table>
+<div class="tnote">Write all: LRU with write-on-evict. W gate: LRU keep order + write gate. Both: keep gate + write gate. Llama-3B = Llama-3.2-3B, Llama-8B = Llama-3.1-8B, gemma = gemma-4. 40 problems per run (beam 30). *Training model. &dagger;Gate retrained with one beam run (Section VI-F). &Dagger;Graph of Thoughts runs (Section VI-E). &Delta;: Both vs. Write all. Rc.: GB of KV recomputed with both gates. Host writes from replay; NAND writes and WAF were not measured on a drive.</div></div>
+
+<h3>C. Where the remaining writes go</h3>
+<p>Fig.&nbsp;4 splits Llama-3.1-8B MCTS at 4 GB by tree level.</p>
+<ul>
+<li><b>Levels 1&ndash;3</b> are served from fast memory: 109 GB of hits.</li>
+<li><b>Level 4</b> is where 56% of evicted KV returns, and it receives 26.3 of the 38.0 GB written.</li>
+<li><b>Levels 5 and deeper</b> return 11% and &asymp;1% and are dropped. MCTS solutions end at depth 5&ndash;6, so deeper KV is finished answers and branches UCT never picks again.</li>
+</ul>
+<p class="ni">Writing all of L5+ instead would add 69 GB of SSD writes to save 4.8 GB of recompute. The same band structure appears on Llama-3.2-3B and gemma-4-12B. In best-first the policy instead keeps the deepest nodes, serving 162 GB from fast memory at depth &ge;&nbsp;8. A hand-written &ldquo;keep shallow&rdquo; rule cannot do this. On best-first the per-level top-<i>k</i> baseline recomputes 25.7 GB at 2 GB, against 10.0 for LRU and 7.0 for the learned gate.</p>
+
+<figure>
+<img src="fig_levels.svg" alt="Fate of KV by tree level">
+<figcaption>Fig. 4. Fate of KV by tree level, Llama-3.1-8B MCTS, 4 GB pool, both gates. Shallow levels stay in memory, a thin mid-depth band is written, deep levels are dropped.</figcaption>
+</figure>
+
+<h3>D. Beam and early stopping</h3>
+<p>Table&nbsp;IV (top) shows beam search with gemma-4-12B (accuracy 0.91) over 92 problems. Write-on-evict writes 332&ndash;408 GB, of which 80&ndash;98% is already dead when written. Dropping candidates at prune time leaves 80, 42 and 6.8 GB, which is 5&ndash;49&times; fewer writes. The gain grows with pool size because a larger pool holds the survivors, so nearly every evicted block is a pruned candidate.</p>
+<p>The bottom half of Table&nbsp;IV shows DeepConf on R1-Distill-Llama-8B (10 AIME-2025 problems, 32 traces). Keeping the most confident 10% of traces cuts tokens by 43%, from 2.86 M to 1.63 M, at unchanged vote accuracy (8/10). Peak KV use falls to 67% of a 32 GiB pool. Stopped traces end early (median 1.3&ndash;1.7k tokens), so only 2.5&ndash;3.7% of the overflow belongs to them.</p>
+
+<div class="tbl">
+<div class="tcap">Table IV<b>Shape-specific levers</b></div>
+<table>
+<thead><tr><th>Beam, gemma-4-12B</th><th class="n">1 GiB</th><th class="n">2 GiB</th><th class="n">4 GiB</th></tr></thead>
+<tbody>
+<tr><td>Write on evict (GB)</td><td class="n">408</td><td class="n">369</td><td class="n">332</td></tr>
+<tr><td>Dead when written</td><td class="n">80%</td><td class="n">89%</td><td class="n">98%</td></tr>
+<tr><td>Drop at prune (GB)</td><td class="n">80 (5&times;)</td><td class="n">42 (9&times;)</td><td class="n">6.8 (49&times;)</td></tr>
+</tbody></table>
+<table style="margin-top:4pt">
+<thead><tr><th>DeepConf, R1-Distill-8B</th><th class="n">No stop</th><th class="n">Keep 90%</th><th class="n">Keep 10%</th></tr></thead>
+<tbody>
+<tr><td>Tokens</td><td class="n">2.86 M</td><td class="n">2.49 M</td><td class="n">1.63 M</td></tr>
+<tr><td>Vote accuracy</td><td class="n">8/10</td><td class="n">8/10</td><td class="n">8/10</td></tr>
+<tr><td>Peak KV use (32 GiB)</td><td class="n">&asymp;100%</td><td class="n">100%</td><td class="n">67%</td></tr>
+<tr><td>Overflow from stopped traces</td><td class="n">&ndash;</td><td class="n">2.5%</td><td class="n">3.7%</td></tr>
+</tbody></table>
+<div class="tnote">GB from configuration bytes per token.</div></div>
+
+<h3>E. GoT steered by RL (pilot)</h3>
+<p>Table&nbsp;V reports the GoT pilot: 12 training problems &times; 4 rollouts per policy, 6 held-out problems.</p>
+<ul>
+<li><b>Static GoT</b> branches <i>k</i> ways at every step. Only 40.5% of its KV tokens are read again, and its cost (&asymp;&nbsp;2.9) is far over budget.</li>
+<li><b>GRPO</b> without a constraint looks cheap only because it collapsed into 2-step stops.</li>
+<li><b>The Lagrangian policies</b> stay under the 1.20 budget and reuse 68&ndash;79% of the KV they make. RLOO-Lag keeps &lambda; active (0.18), branches and merges the most and solves 2 of 6.</li>
+</ul>
+<p class="ni">The higher reuse comes from making less dead KV: the policy branches only when uncertain, and aggregate and backtrack reread existing KV. Accuracy differs by only one or two of six problems, so the result is a pilot.</p>
+
+<div class="tbl">
+<div class="tcap">Table V<b>GoT pilot under a KV + latency cost limit of 1.20</b></div>
+<table>
+<thead><tr><th>Policy</th><th class="n">Solved</th><th class="n">Cost</th><th class="n">KV read again</th><th class="n">Depth</th></tr></thead>
+<tbody>
+<tr><td>Static GoT</td><td class="n">other task</td><td class="n">&asymp;&nbsp;2.9</td><td class="n">40.5%</td><td class="n">5&ndash;6</td></tr>
+<tr><td>GRPO</td><td class="n">0/6</td><td class="n">0.39</td><td class="n">18%</td><td class="n">1.5</td></tr>
+<tr><td>PPO-Lag</td><td class="n">1/6</td><td class="n">0.61</td><td class="n">68%</td><td class="n">4.0</td></tr>
+<tr><td>DAPO-Lag</td><td class="n">1/6</td><td class="n">0.51</td><td class="n">74%</td><td class="n">3.5</td></tr>
+<tr class="hl"><td>RLOO-Lag</td><td class="n">2/6</td><td class="n">1.05</td><td class="n">79%</td><td class="n">5.5</td></tr>
+</tbody></table>
+<div class="tnote">Static GoT cost read from its Pareto plot. Its 9.0% accuracy is on Sort-32, a different task.</div></div>
+
+<h3>F. Where the policy struggled</h3>
+<ul>
+<li><b>Beam.</b> The gate had never seen a beam search. Adding one gemma beam run to training cut recompute on Llama-3.1-8B beam from 12.0 to 3.6 GB, and three-tier writes from 7.8 to 2.4 GB.</li>
+<li><b>Best-of-N.</b> All active chains overflow the pool, so no keep policy helps, and every policy (including Belady) recomputes the same 18.8 GB on Llama-3.1-8B. Capacity-aware gang ordering cuts SSD writes 70&ndash;89%, at the cost of a 6&ndash;12&times; longer schedule; throughput is not yet measured.</li>
+<li><b>Depth.</b> Our MCTS trees are shallow (5&ndash;6 levels). Removing the depth features changes MCTS results by under 10%, but a gate trained only on shallow trees fails on deep shapes.</li>
+</ul>
+<p class="ni">Ranking nodes within a level adds nothing. Adding the search's own statistics (<i>N</i>, <i>Q</i>, PRM value) improves the gates by only 2&ndash;9%, so staying framework-agnostic costs little. Each failure was missing training data, not a broken idea.</p>
+
+<h2>VII. Discussion and Future Work</h2>
+
+<h3>A. Limitations</h3>
+<ul>
+<li>The cache and the drive are simulated. Host writes come from replaying measured traffic, but NAND writes, WAF and throughput were not measured on a device.</li>
+<li>Drive-life figures depend on assumed load, P/E rating and WAF.</li>
+<li>Our trees are shallow, and our tasks are mathematical.</li>
+<li>Recompute time was measured only for Llama-3.2-3B.</li>
+<li>The GoT results are a 6-problem pilot.</li>
+</ul>
+
+<h3>B. Next steps</h3>
+<ul>
+<li><b>Real engines:</b> run the gates at eviction time inside vLLM's offloading path and SGLang HiCache, with a &ldquo;branch closed&rdquo; hint from the search, and measure media writes on a drive.</li>
+<li><b>Placement:</b> place written KV by predicted lifetime on FDP handles, with SLC hints and TRIM on prune. This complements host-write avoidance by lowering WAF [18], [19].</li>
+<li><b>Larger models:</b> when weights leave little room for KV, the SSD tier runs constantly.</li>
+<li><b>Other architectures:</b> compressed-KV attention [32], mixture-of-experts, sliding-window and state-space hybrids. KV per token already varies 15&times; across our models, which shifts the write-or-recompute balance.</li>
+</ul>
+
+<h2>VIII. Conclusion</h2>
+<p>Branching buys accuracy with KV, and most of that KV dies young. Whether evicted KV returns depends on the search shape and, within MCTS, on depth. The engine cannot see either directly. Two small gates that imitate the optimal decision from engine signals keep hot nodes, write a thin mid-depth band and drop the rest. This cuts SSD writes by 66&ndash;95% on MCTS and best-first, and triples modelled drive life, with no hints from the search framework. For shapes with an explicit death event, the simplest rule is best: never write a branch the search has already killed.</p>
+
+<h2>Acknowledgment</h2>
+<p>We thank Dr. Priyesh Shukla for guidance throughout this project.</p>
+
+<h2>References</h2>
+<div class="refs"><ol>
+<li>X. Wang <i>et al.</i>, &ldquo;Self-consistency improves chain of thought reasoning in language models,&rdquo; in <i>Proc. ICLR</i>, 2023, arXiv:2203.11171.</li>
+<li>C. Snell, J. Lee, K. Xu, and A. Kumar, &ldquo;Scaling LLM test-time compute optimally can be more effective than scaling model parameters,&rdquo; arXiv:2408.03314, 2024.</li>
+<li>X. Guan <i>et al.</i>, &ldquo;rStar-Math: Small LLMs can master math reasoning with self-evolved deep thinking,&rdquo; in <i>Proc. ICML</i>, 2025, arXiv:2501.04519.</li>
+<li>S. Yao <i>et al.</i>, &ldquo;Tree of thoughts: Deliberate problem solving with large language models,&rdquo; in <i>Proc. NeurIPS</i>, 2023, arXiv:2305.10601.</li>
+<li>W. Kwon <i>et al.</i>, &ldquo;Efficient memory management for large language model serving with PagedAttention,&rdquo; in <i>Proc. SOSP</i>, 2023, arXiv:2309.06180.</li>
+<li>L. Zheng <i>et al.</i>, &ldquo;SGLang: Efficient execution of structured language model programs,&rdquo; in <i>Proc. NeurIPS</i>, 2024, arXiv:2312.07104.</li>
+<li>M. Besta <i>et al.</i>, &ldquo;Graph of thoughts: Solving elaborate problems with large language models,&rdquo; in <i>Proc. AAAI</i>, 2024, arXiv:2308.09687.</li>
+<li>Y. Fu, X. Wang, Y. Tian, and J. Zhao, &ldquo;Deep think with confidence,&rdquo; arXiv:2508.15260, 2025.</li>
+<li>H. Xin <i>et al.</i>, &ldquo;DeepSeek-Prover-V1.5: Harnessing proof assistant feedback for reinforcement learning and Monte-Carlo tree search,&rdquo; arXiv:2408.08152, 2024.</li>
+<li>Y. Li <i>et al.</i>, &ldquo;Competition-level code generation with AlphaCode,&rdquo; <i>Science</i>, vol. 378, no. 6624, pp. 1092&ndash;1097, 2022.</li>
+<li>Z. Shao <i>et al.</i>, &ldquo;DeepSeekMath: Pushing the limits of mathematical reasoning in open language models,&rdquo; arXiv:2402.03300, 2024.</li>
+<li>Z. Pan <i>et al.</i>, &ldquo;KVFlow: Efficient prefix caching for accelerating LLM-based multi-agent workflows,&rdquo; in <i>Proc. NeurIPS</i>, 2025, arXiv:2507.07400.</li>
+<li>Y. Chen, Z. Liu, Z. Huang, R. Gui, H. Wang, and L. Liu, &ldquo;ArborKV: Structure-aware KV cache management for scaling tree-based LLM reasoning,&rdquo; in <i>Proc. ICML</i>, 2026, arXiv:2605.22106.</li>
+<li>M.&nbsp;A.&nbsp;P. Irawan, K. Du, J. Yao, D. Seo, Y. Huang, H.&nbsp;S. Gunawi, and J. Jiang, &ldquo;Gandalf: Flash shall not die! Increasing flash storage lifetime for KV cache offloading in LLM serving,&rdquo; arXiv:2610.30791, 2026.</li>
+<li>H. Li <i>et al.</i>, &ldquo;SARIA: Persistence-aware KV caching with coordinated DRAM&ndash;SSD reload for LLM agents,&rdquo; arXiv:2610.31169, 2026.</li>
+<li>J. Yang, J. Lee, H. Park, S.&nbsp;Y. Lee, N.&nbsp;S. Kim, and J.&nbsp;W. Lee, &ldquo;Lachesis: Lifetime-aware KV cache placement for agent serving across HBM and high-bandwidth flash,&rdquo; arXiv:2610.08378, 2026.</li>
+<li>D. Peng, K. Wu, T. Zuo, P. Xia, and H. Zang, &ldquo;Enabling high-bandwidth flash for generative recommendation serving with write-aware KV cache policy,&rdquo; arXiv:2609.07175, 2026.</li>
+<li>J. You, J. Kim, and W.&nbsp;W. Ro, &ldquo;LifeKV: Reducing SSD write amplification with lifetime-aware KV cache placement in multi-turn LLM serving,&rdquo; in <i>Proc. IISWC</i>, 2026, pp. 201&ndash;212, doi:10.1109/IISWC71020.2026.00028.</li>
+<li>A. Tavakkol, X. Huang, X. Jia, L. Luo, J. Zhang, S. Bergman, and J. Zhang, &ldquo;MQSim 2.0: A framework for realistic studies of AI-era SSDs and disaggregated storage,&rdquo; in <i>Proc. ACM HotStorage</i>, 2026, doi:10.1145/3837053.3837342.</li>
+<li>E. Z. Liu, M. Hashemi, K. Swersky, P. Ranganathan, and J. Ahn, &ldquo;An imitation learning approach for cache replacement,&rdquo; in <i>Proc. ICML</i>, 2020.</li>
+<li>L. A. Belady, &ldquo;A study of replacement algorithms for a virtual-storage computer,&rdquo; <i>IBM Syst. J.</i>, vol. 5, no. 2, pp. 78&ndash;101, 1966.</li>
+<li>L. V. Rodriguez <i>et al.</i>, &ldquo;Learning cache replacement with CACHEUS,&rdquo; in <i>Proc. USENIX FAST</i>, 2021.</li>
+<li>G. Ke <i>et al.</i>, &ldquo;LightGBM: A highly efficient gradient boosting decision tree,&rdquo; in <i>Proc. NeurIPS</i>, 2017.</li>
+<li>F. Pedregosa <i>et al.</i>, &ldquo;Scikit-learn: Machine learning in Python,&rdquo; <i>J. Mach. Learn. Res.</i>, vol. 12, pp. 2825&ndash;2830, 2011.</li>
+<li>J. Schulman, F. Wolski, P. Dhariwal, A. Radford, and O. Klimov, &ldquo;Proximal policy optimization algorithms,&rdquo; arXiv:1707.06347, 2017.</li>
+<li>A. Ray, J. Achiam, and D. Amodei, &ldquo;Benchmarking safe exploration in deep reinforcement learning,&rdquo; OpenAI, 2019.</li>
+<li>A. Ahmadian <i>et al.</i>, &ldquo;Back to basics: Revisiting REINFORCE style optimization for learning from human feedback in LLMs,&rdquo; in <i>Proc. ACL</i>, 2024, arXiv:2402.14740.</li>
+<li>Q. Yu <i>et al.</i>, &ldquo;DAPO: An open-source LLM reinforcement learning system at scale,&rdquo; arXiv:2503.14476, 2025.</li>
+<li>RLHFlow, &ldquo;Llama3.1-8B-PRM-Deepseek-Data,&rdquo; Hugging Face model, 2024.</li>
+<li>D. Hendrycks <i>et al.</i>, &ldquo;Measuring mathematical problem solving with the MATH dataset,&rdquo; in <i>Proc. NeurIPS Datasets and Benchmarks</i>, 2021, arXiv:2103.03874.</li>
+<li>H. Lightman <i>et al.</i>, &ldquo;Let's verify step by step,&rdquo; in <i>Proc. ICLR</i>, 2024, arXiv:2305.20050.</li>
+<li>DeepSeek-AI, &ldquo;DeepSeek-V2: A strong, economical, and efficient mixture-of-experts language model,&rdquo; arXiv:2405.04434, 2024.</li>
+</ol></div>
+
+</div>
+</body>
+</html>

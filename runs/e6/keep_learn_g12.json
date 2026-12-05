@@ -1,0 +1,102 @@
+[
+ {
+  "run": "gemma-12B MCTS",
+  "C": 8.0,
+  "keep": "LRU",
+  "hit": 0.2505894909423335,
+  "drop_rc_GB": 437.23649024,
+  "all_W_GB": 588.2042368,
+  "need_W_GB": 197.301960704,
+  "overflow": 0
+ },
+ {
+  "run": "gemma-12B MCTS",
+  "C": 8.0,
+  "keep": "learned",
+  "hit": 0.5405482265763701,
+  "drop_rc_GB": 268.06280192,
+  "all_W_GB": 587.969798144,
+  "need_W_GB": 177.42774272,
+  "overflow": 0
+ },
+ {
+  "run": "gemma-12B MCTS",
+  "C": 8.0,
+  "keep": "learned-online",
+  "hit": 0.5391545180105601,
+  "drop_rc_GB": 268.875948032,
+  "all_W_GB": 588.653969408,
+  "need_W_GB": 177.826758656,
+  "overflow": 0
+ },
+ {
+  "run": "gemma-12B MCTS",
+  "C": 8.0,
+  "keep": "router",
+  "hit": 0.5274084504447664,
+  "drop_rc_GB": 275.72908032,
+  "all_W_GB": 589.38986496,
+  "need_W_GB": 180.477124608,
+  "overflow": 0
+ },
+ {
+  "run": "gemma-12B MCTS",
+  "C": 8.0,
+  "keep": "Belady",
+  "hit": 0.6206389759437037,
+  "drop_rc_GB": 221.33460992,
+  "all_W_GB": 588.202893312,
+  "need_W_GB": 156.652044288,
+  "overflow": 0
+ },
+ {
+  "run": "gemma-12B MCTS",
+  "C": 16.0,
+  "keep": "LRU",
+  "hit": 0.3992310136711239,
+  "drop_rc_GB": 350.512996352,
+  "all_W_GB": 548.227743744,
+  "need_W_GB": 188.470206464,
+  "overflow": 0
+ },
+ {
+  "run": "gemma-12B MCTS",
+  "C": 16.0,
+  "keep": "learned",
+  "hit": 0.7241562335213103,
+  "drop_rc_GB": 160.938442752,
+  "all_W_GB": 544.428695552,
+  "need_W_GB": 140.591316992,
+  "overflow": 0
+ },
+ {
+  "run": "gemma-12B MCTS",
+  "C": 16.0,
+  "keep": "learned-online",
+  "hit": 0.7159730169731943,
+  "drop_rc_GB": 165.712863232,
+  "all_W_GB": 547.742072832,
+  "need_W_GB": 143.284002816,
+  "overflow": 0
+ },
+ {
+  "run": "gemma-12B MCTS",
+  "C": 16.0,
+  "keep": "router",
+  "hit": 0.7163402974626559,
+  "drop_rc_GB": 165.498576896,
+  "all_W_GB": 541.437083648,
+  "need_W_GB": 138.429980672,
+  "overflow": 0
+ },
+ {
+  "run": "gemma-12B MCTS",
+  "C": 16.0,
+  "keep": "Belady",
+  "hit": 0.828543335643708,
+  "drop_rc_GB": 100.034772992,
+  "all_W_GB": 553.832103936,
+  "need_W_GB": 91.267842048,
+  "overflow": 0
+ }
+]

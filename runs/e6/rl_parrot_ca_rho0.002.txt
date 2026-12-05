@@ -1,0 +1,341 @@
+training blind P(ever reused): Llama-3B runs -> Llama-8B test; other models -> Llama-3B test
+  (blind models loaded from cache)
+
+=== L3B hard MCTS | regime A_recompute_cheaper: reload 1.54 GB/s = 74.5 us/token vs recompute 18.2 us/token | rho 0.2% | 30 train / 10 test problems
+   [     2 s] L3B hard MCTS A_recompute_cheaper 1 GB: never (drop all) done
+   [     2 s] L3B hard MCTS A_recompute_cheaper 1 GB: write_through done
+   [     2 s] L3B hard MCTS A_recompute_cheaper 1 GB: buffer_drop done
+   [     2 s] L3B hard MCTS A_recompute_cheaper 1 GB: admission_buffer done
+   [     2 s] L3B hard MCTS A_recompute_cheaper 1 GB: buffer_hit2 done
+   [     2 s] L3B hard MCTS A_recompute_cheaper 1 GB: blind_static done
+   [     2 s] L3B hard MCTS A_recompute_cheaper 1 GB: oracle done
+   [     9 s] L3B hard MCTS A_recompute_cheaper 1 GB: IL: parrot (imitate oracle) done
+   [     9 s] L3B hard MCTS A_recompute_cheaper 1 GB: oracle (cost-aware) done
+   [    13 s] L3B hard MCTS A_recompute_cheaper 1 GB: IL: parrot (cost-aware oracle) done
+   [    15 s] L3B hard MCTS A_recompute_cheaper 1 GB: RL: cacheus done
+   [    21 s] L3B hard MCTS A_recompute_cheaper 1 GB: RL: bandit done
+--- memory buffer 1 GB shared by 8 trees
+   policy              SSD GB GB/problem life yr* restore % meets recompute s reload s      mu
+   never (drop all)      0.00      0.000      inf     0.45%    NO        3.31     0.00       -
+   write_through        47.08      4.708      1.2     1.86%    NO        0.00    13.73       -
+   buffer_drop           0.00      0.000      inf     0.38%    NO        2.78     0.00       -
+   admission_buffer     37.94      3.794      1.4     1.57%    NO        0.00    11.55       -
+   buffer_hit2          16.26      1.626      3.4     1.09%    NO        1.13     6.93       -
+   blind_static         25.93      2.593      2.1     1.52%    NO        0.10    11.11       -
+   oracle               14.48      1.448      3.8     1.28%    NO        0.00     9.40       -
+   oracle_budget        14.48      1.448      3.8     1.28%    NO        0.00     0.00       -
+   IL: parrot (imitate oracle)   18.77      1.877      2.9     1.25%    NO        0.86     8.31       -
+   oracle (cost-aware)    0.00      0.000      inf     0.31%    NO        2.28     0.00       -
+   IL: parrot (cost-aware oracle)    0.01      0.001   5971.8     0.39%    NO        2.89     0.00       -
+   RL: cacheus           0.00      0.000      inf     0.38%    NO        2.78     0.00       1
+   RL: bandit            0.00      0.000      inf     0.36%    NO        2.69     0.00   1e+03
+   [    21 s] L3B hard MCTS A_recompute_cheaper 4 GB: never (drop all) done
+   [    21 s] L3B hard MCTS A_recompute_cheaper 4 GB: write_through done
+   [    21 s] L3B hard MCTS A_recompute_cheaper 4 GB: buffer_drop done
+   [    21 s] L3B hard MCTS A_recompute_cheaper 4 GB: admission_buffer done
+   [    21 s] L3B hard MCTS A_recompute_cheaper 4 GB: buffer_hit2 done
+   [    21 s] L3B hard MCTS A_recompute_cheaper 4 GB: blind_static done
+   [    21 s] L3B hard MCTS A_recompute_cheaper 4 GB: oracle done
+   [    27 s] L3B hard MCTS A_recompute_cheaper 4 GB: IL: parrot (imitate oracle) done
+   [    27 s] L3B hard MCTS A_recompute_cheaper 4 GB: oracle (cost-aware) done
+   [    31 s] L3B hard MCTS A_recompute_cheaper 4 GB: IL: parrot (cost-aware oracle) done
+   [    32 s] L3B hard MCTS A_recompute_cheaper 4 GB: RL: cacheus done
+   [    36 s] L3B hard MCTS A_recompute_cheaper 4 GB: RL: bandit done
+--- memory buffer 4 GB shared by 8 trees
+   policy              SSD GB GB/problem life yr* restore % meets recompute s reload s      mu
+   never (drop all)      0.00      0.000      inf     0.45%    NO        3.31     0.00       -
+   write_through        47.08      4.708      1.2     1.86%    NO        0.00    13.73       -
+   buffer_drop           0.00      0.000      inf     0.24%    NO        1.78     0.00       -
+   admission_buffer     28.64      2.864      1.9     1.00%    NO        0.00     7.37       -
+   buffer_hit2          10.07      1.007      5.4     0.62%    NO        0.90     3.68       -
+   blind_static         18.68      1.868      2.9     0.96%    NO        0.09     6.98       -
+   oracle                4.98      0.498     11.0     0.44%    NO        0.00     3.23       -
+   oracle_budget         4.81      0.481     11.4     0.43%    NO        0.00     0.00       -
+   IL: parrot (imitate oracle)   14.65      1.465      3.7     0.86%    NO        0.66     5.68       -
+   oracle (cost-aware)    0.00      0.000      inf     0.11%   yes        0.79     0.00       -
+   IL: parrot (cost-aware oracle)    0.00      0.000      inf     0.26%    NO        1.94     0.00       -
+   RL: cacheus           0.00      0.000      inf     0.24%    NO        1.78     0.00       1
+   RL: bandit            0.00      0.000      inf     0.21%    NO        1.57     0.00   0.001
+
+=== L3B hard MCTS | regime X_crossover: reload 6.3 GB/s = 18.2 us/token vs recompute 18.2 us/token | rho 0.2% | 30 train / 10 test problems
+   [    37 s] L3B hard MCTS X_crossover 1 GB: never (drop all) done
+   [    37 s] L3B hard MCTS X_crossover 1 GB: write_through done
+   [    37 s] L3B hard MCTS X_crossover 1 GB: buffer_drop done
+   [    37 s] L3B hard MCTS X_crossover 1 GB: admission_buffer done
+   [    37 s] L3B hard MCTS X_crossover 1 GB: buffer_hit2 done
+   [    38 s] L3B hard MCTS X_crossover 1 GB: blind_static done
+   [    38 s] L3B hard MCTS X_crossover 1 GB: oracle done
+   [    42 s] L3B hard MCTS X_crossover 1 GB: IL: parrot (imitate oracle) done
+   [    42 s] L3B hard MCTS X_crossover 1 GB: oracle (cost-aware) done
+   [    47 s] L3B hard MCTS X_crossover 1 GB: IL: parrot (cost-aware oracle) done
+   [    48 s] L3B hard MCTS X_crossover 1 GB: RL: cacheus done
+   [    53 s] L3B hard MCTS X_crossover 1 GB: RL: bandit done
+--- memory buffer 1 GB shared by 8 trees
+   policy              SSD GB GB/problem life yr* restore % meets recompute s reload s      mu
+   never (drop all)      0.00      0.000      inf     0.45%    NO        3.31     0.00       -
+   write_through        47.08      4.708      1.2     0.46%    NO        0.00     3.36       -
+   buffer_drop           0.00      0.000      inf     0.38%    NO        2.78     0.00       -
+   admission_buffer     37.94      3.794      1.4     0.38%    NO        0.00     2.82       -
+   buffer_hit2          16.26      1.626      3.4     0.38%    NO        1.13     1.69       -
+   blind_static         25.93      2.593      2.1     0.38%    NO        0.10     2.72       -
+   oracle               14.48      1.448      3.8     0.31%    NO        0.00     2.30       -
+   oracle_budget        14.48      1.448      3.8     0.31%    NO        0.00     0.00       -
+   IL: parrot (imitate oracle)   20.25      2.025      2.7     0.39%    NO        0.76     2.12       -
+   oracle (cost-aware)    0.00      0.000      inf     0.31%    NO        2.28     0.00       -
+   IL: parrot (cost-aware oracle)    0.07      0.007    785.8     0.39%    NO        2.85     0.00       -
+   RL: cacheus           0.00      0.000      inf     0.38%    NO        2.78     0.00       1
+   RL: bandit            0.00      0.000      inf     0.36%    NO        2.69     0.00   1e+03
+   [    53 s] L3B hard MCTS X_crossover 4 GB: never (drop all) done
+   [    53 s] L3B hard MCTS X_crossover 4 GB: write_through done
+   [    53 s] L3B hard MCTS X_crossover 4 GB: buffer_drop done
+   [    53 s] L3B hard MCTS X_crossover 4 GB: admission_buffer done
+   [    53 s] L3B hard MCTS X_crossover 4 GB: buffer_hit2 done
+   [    54 s] L3B hard MCTS X_crossover 4 GB: blind_static done
+   [    54 s] L3B hard MCTS X_crossover 4 GB: oracle done
+   [    60 s] L3B hard MCTS X_crossover 4 GB: IL: parrot (imitate oracle) done
+   [    60 s] L3B hard MCTS X_crossover 4 GB: oracle (cost-aware) done
+   [    64 s] L3B hard MCTS X_crossover 4 GB: IL: parrot (cost-aware oracle) done
+   [    65 s] L3B hard MCTS X_crossover 4 GB: RL: cacheus done
+   [    70 s] L3B hard MCTS X_crossover 4 GB: RL: bandit done
+--- memory buffer 4 GB shared by 8 trees
+   policy              SSD GB GB/problem life yr* restore % meets recompute s reload s      mu
+   never (drop all)      0.00      0.000      inf     0.45%    NO        3.31     0.00       -
+   write_through        47.08      4.708      1.2     0.46%    NO        0.00     3.36       -
+   buffer_drop           0.00      0.000      inf     0.24%    NO        1.78     0.00       -
+   admission_buffer     28.64      2.864      1.9     0.24%    NO        0.00     1.80       -
+   buffer_hit2          10.07      1.007      5.4     0.24%    NO        0.90     0.90       -
+   blind_static         18.68      1.868      2.9     0.24%    NO        0.09     1.71       -
+   oracle                4.98      0.498     11.0     0.11%   yes        0.00     0.79       -
+   oracle_budget         0.00      0.000      inf     0.11%   yes        0.00     0.00       -
+   IL: parrot (imitate oracle)   16.26      1.626      3.4     0.27%    NO        0.53     1.46       -
+   oracle (cost-aware)    0.00      0.000      inf     0.11%   yes        0.79     0.00       -
+   IL: parrot (cost-aware oracle)    0.00      0.000      inf     0.28%    NO        2.03     0.00       -
+   RL: cacheus           0.00      0.000      inf     0.24%    NO        1.78     0.00       1
+   RL: bandit            0.00      0.000      inf     0.21%    NO        1.57     0.00   0.001
+
+=== L3B hard MCTS | regime B_reload_cheaper: reload 25.0 GB/s = 4.6 us/token vs recompute 18.2 us/token | rho 0.2% | 30 train / 10 test problems
+   [    72 s] L3B hard MCTS B_reload_cheaper 1 GB: never (drop all) done
+   [    72 s] L3B hard MCTS B_reload_cheaper 1 GB: write_through done
+   [    72 s] L3B hard MCTS B_reload_cheaper 1 GB: buffer_drop done
+   [    72 s] L3B hard MCTS B_reload_cheaper 1 GB: admission_buffer done
+   [    72 s] L3B hard MCTS B_reload_cheaper 1 GB: buffer_hit2 done
+   [    72 s] L3B hard MCTS B_reload_cheaper 1 GB: blind_static done
+   [    72 s] L3B hard MCTS B_reload_cheaper 1 GB: oracle done
+   [    76 s] L3B hard MCTS B_reload_cheaper 1 GB: IL: parrot (imitate oracle) done
+   [    77 s] L3B hard MCTS B_reload_cheaper 1 GB: oracle (cost-aware) done
+   [    81 s] L3B hard MCTS B_reload_cheaper 1 GB: IL: parrot (cost-aware oracle) done
+   [    82 s] L3B hard MCTS B_reload_cheaper 1 GB: RL: cacheus done
+   [    86 s] L3B hard MCTS B_reload_cheaper 1 GB: RL: bandit done
+--- memory buffer 1 GB shared by 8 trees
+   policy              SSD GB GB/problem life yr* restore % meets recompute s reload s      mu
+   never (drop all)      0.00      0.000      inf     0.45%    NO        3.31     0.00       -
+   write_through        47.08      4.708      1.2     0.11%   yes        0.00     0.85       -
+   buffer_drop           0.00      0.000      inf     0.38%    NO        2.78     0.00       -
+   admission_buffer     37.94      3.794      1.4     0.10%   yes        0.00     0.71       -
+   buffer_hit2          16.26      1.626      3.4     0.21%    NO        1.13     0.43       -
+   blind_static         25.93      2.593      2.1     0.11%   yes        0.10     0.68       -
+   oracle               14.48      1.448      3.8     0.08%   yes        0.00     0.58       -
+   oracle_budget         7.53      0.753      7.3     0.19%   yes        0.00     0.00       -
+   IL: parrot (imitate oracle)   11.67      1.167      4.7     0.25%    NO        1.45     0.37       -
+   oracle (cost-aware)   14.35      1.435      3.8     0.08%   yes        0.00     0.57       -
+   IL: parrot (cost-aware oracle)   16.14      1.614      3.4     0.21%    NO        1.07     0.46       -
+   RL: cacheus           0.00      0.000      inf     0.38%    NO        2.78     0.00       1
+   RL: bandit            9.16      0.916      6.0     0.25%    NO        1.51     0.30    9.67
+   [    86 s] L3B hard MCTS B_reload_cheaper 4 GB: never (drop all) done
+   [    87 s] L3B hard MCTS B_reload_cheaper 4 GB: write_through done
+   [    87 s] L3B hard MCTS B_reload_cheaper 4 GB: buffer_drop done
+   [    87 s] L3B hard MCTS B_reload_cheaper 4 GB: admission_buffer done
+   [    87 s] L3B hard MCTS B_reload_cheaper 4 GB: buffer_hit2 done
+   [    87 s] L3B hard MCTS B_reload_cheaper 4 GB: blind_static done
+   [    87 s] L3B hard MCTS B_reload_cheaper 4 GB: oracle done
+   [    91 s] L3B hard MCTS B_reload_cheaper 4 GB: IL: parrot (imitate oracle) done
+   [    91 s] L3B hard MCTS B_reload_cheaper 4 GB: oracle (cost-aware) done
+   [    96 s] L3B hard MCTS B_reload_cheaper 4 GB: IL: parrot (cost-aware oracle) done
+   [    97 s] L3B hard MCTS B_reload_cheaper 4 GB: RL: cacheus done
+   [   101 s] L3B hard MCTS B_reload_cheaper 4 GB: RL: bandit done
+--- memory buffer 4 GB shared by 8 trees
+   policy              SSD GB GB/problem life yr* restore % meets recompute s reload s      mu
+   never (drop all)      0.00      0.000      inf     0.45%    NO        3.31     0.00       -
+   write_through        47.08      4.708      1.2     0.11%   yes        0.00     0.85       -
+   buffer_drop           0.00      0.000      inf     0.24%    NO        1.78     0.00       -
+   admission_buffer     28.64      2.864      1.9     0.06%   yes        0.00     0.45       -
+   buffer_hit2          10.07      1.007      5.4     0.15%   yes        0.90     0.23       -
+   blind_static         18.68      1.868      2.9     0.07%   yes        0.09     0.43       -
+   oracle                4.98      0.498     11.0     0.03%   yes        0.00     0.20       -
+   oracle_budget         0.00      0.000      inf     0.11%   yes        0.00     0.00       -
+   IL: parrot (imitate oracle)   14.22      1.422      3.9     0.14%   yes        0.68     0.34       -
+   oracle (cost-aware)    4.98      0.498     11.0     0.03%   yes        0.00     0.20       -
+   IL: parrot (cost-aware oracle)   14.87      1.487      3.7     0.13%   yes        0.63     0.35       -
+   RL: cacheus           0.00      0.000      inf     0.24%    NO        1.78     0.00       1
+   RL: bandit            0.00      0.000      inf     0.21%    NO        1.57     0.00   0.001
+
+=== Llama-8B MCTS | regime A_recompute_cheaper: reload 1.54 GB/s = 85.1 us/token vs recompute 18.2 us/token | rho 0.2% | 30 train / 10 test problems
+   [   102 s] Llama-8B MCTS A_recompute_cheaper 1 GB: never (drop all) done
+   [   102 s] Llama-8B MCTS A_recompute_cheaper 1 GB: write_through done
+   [   102 s] Llama-8B MCTS A_recompute_cheaper 1 GB: buffer_drop done
+   [   103 s] Llama-8B MCTS A_recompute_cheaper 1 GB: admission_buffer done
+   [   103 s] Llama-8B MCTS A_recompute_cheaper 1 GB: buffer_hit2 done
+   [   103 s] Llama-8B MCTS A_recompute_cheaper 1 GB: blind_static done
+   [   103 s] Llama-8B MCTS A_recompute_cheaper 1 GB: oracle done
+   [   107 s] Llama-8B MCTS A_recompute_cheaper 1 GB: IL: parrot (imitate oracle) done
+   [   107 s] Llama-8B MCTS A_recompute_cheaper 1 GB: oracle (cost-aware) done
+   [   112 s] Llama-8B MCTS A_recompute_cheaper 1 GB: IL: parrot (cost-aware oracle) done
+   [   113 s] Llama-8B MCTS A_recompute_cheaper 1 GB: RL: cacheus done
+   [   120 s] Llama-8B MCTS A_recompute_cheaper 1 GB: RL: bandit done
+--- memory buffer 1 GB shared by 8 trees
+   policy              SSD GB GB/problem life yr* restore % meets recompute s reload s      mu
+   never (drop all)      0.00      0.000      inf     0.23%    NO        3.34     0.00       -
+   write_through        56.97      5.697      1.0     1.07%    NO        0.00    15.77       -
+   buffer_drop           0.00      0.000      inf     0.19%   yes        2.84     0.00       -
+   admission_buffer     47.63      4.763      1.2     0.91%    NO        0.00    13.42       -
+   buffer_hit2          19.11      1.911      2.9     0.62%    NO        1.17     7.93       -
+   blind_static         28.22      2.822      1.9     0.89%    NO        0.10    12.93       -
+   oracle               17.48      1.748      3.1     0.77%    NO        0.00    11.35       -
+   oracle_budget        17.35      1.735      3.2     0.77%    NO        0.00     0.00       -
+   IL: parrot (imitate oracle)   20.32      2.032      2.7     0.70%    NO        1.00     9.31       -
+   oracle (cost-aware)    0.00      0.000      inf     0.16%   yes        2.41     0.00       -
+   IL: parrot (cost-aware oracle)    0.03      0.003   2177.3     0.20%    NO        2.94     0.01       -
+   RL: cacheus           0.00      0.000      inf     0.19%   yes        2.84     0.00       1
+   RL: bandit            0.00      0.000      inf     0.19%   yes        2.80     0.00    12.1
+   [   120 s] Llama-8B MCTS A_recompute_cheaper 4 GB: never (drop all) done
+   [   120 s] Llama-8B MCTS A_recompute_cheaper 4 GB: write_through done
+   [   120 s] Llama-8B MCTS A_recompute_cheaper 4 GB: buffer_drop done
+   [   120 s] Llama-8B MCTS A_recompute_cheaper 4 GB: admission_buffer done
+   [   120 s] Llama-8B MCTS A_recompute_cheaper 4 GB: buffer_hit2 done
+   [   120 s] Llama-8B MCTS A_recompute_cheaper 4 GB: blind_static done
+   [   120 s] Llama-8B MCTS A_recompute_cheaper 4 GB: oracle done
+   [   125 s] Llama-8B MCTS A_recompute_cheaper 4 GB: IL: parrot (imitate oracle) done
+   [   125 s] Llama-8B MCTS A_recompute_cheaper 4 GB: oracle (cost-aware) done
+   [   129 s] Llama-8B MCTS A_recompute_cheaper 4 GB: IL: parrot (cost-aware oracle) done
+   [   130 s] Llama-8B MCTS A_recompute_cheaper 4 GB: RL: cacheus done
+   [   136 s] Llama-8B MCTS A_recompute_cheaper 4 GB: RL: bandit done
+--- memory buffer 4 GB shared by 8 trees
+   policy              SSD GB GB/problem life yr* restore % meets recompute s reload s      mu
+   never (drop all)      0.00      0.000      inf     0.23%    NO        3.34     0.00       -
+   write_through        56.97      5.697      1.0     1.07%    NO        0.00    15.77       -
+   buffer_drop           0.00      0.000      inf     0.14%   yes        2.00     0.00       -
+   admission_buffer     38.60      3.860      1.4     0.64%    NO        0.00     9.45       -
+   buffer_hit2          13.21      1.321      4.1     0.39%    NO        0.99     4.82       -
+   blind_static         21.40      2.140      2.6     0.62%    NO        0.08     9.02       -
+   oracle                8.30      0.830      6.6     0.37%    NO        0.00     5.39       -
+   oracle_budget         6.75      0.675      8.1     0.31%    NO        0.00     0.00       -
+   IL: parrot (imitate oracle)   17.97      1.797      3.0     0.54%    NO        0.79     7.17       -
+   oracle (cost-aware)    0.00      0.000      inf     0.08%   yes        1.15     0.00       -
+   IL: parrot (cost-aware oracle)    0.00      0.000      inf     0.15%   yes        2.25     0.00       -
+   RL: cacheus           0.00      0.000      inf     0.14%   yes        2.00     0.00       1
+   RL: bandit            0.00      0.000      inf     0.13%   yes        1.87     0.00   0.001
+
+=== Llama-8B MCTS | regime X_crossover: reload 6.3 GB/s = 20.8 us/token vs recompute 18.2 us/token | rho 0.2% | 30 train / 10 test problems
+   [   138 s] Llama-8B MCTS X_crossover 1 GB: never (drop all) done
+   [   138 s] Llama-8B MCTS X_crossover 1 GB: write_through done
+   [   138 s] Llama-8B MCTS X_crossover 1 GB: buffer_drop done
+   [   138 s] Llama-8B MCTS X_crossover 1 GB: admission_buffer done
+   [   138 s] Llama-8B MCTS X_crossover 1 GB: buffer_hit2 done
+   [   138 s] Llama-8B MCTS X_crossover 1 GB: blind_static done
+   [   138 s] Llama-8B MCTS X_crossover 1 GB: oracle done
+   [   145 s] Llama-8B MCTS X_crossover 1 GB: IL: parrot (imitate oracle) done
+   [   145 s] Llama-8B MCTS X_crossover 1 GB: oracle (cost-aware) done
+   [   150 s] Llama-8B MCTS X_crossover 1 GB: IL: parrot (cost-aware oracle) done
+   [   151 s] Llama-8B MCTS X_crossover 1 GB: RL: cacheus done
+   [   158 s] Llama-8B MCTS X_crossover 1 GB: RL: bandit done
+--- memory buffer 1 GB shared by 8 trees
+   policy              SSD GB GB/problem life yr* restore % meets recompute s reload s      mu
+   never (drop all)      0.00      0.000      inf     0.23%    NO        3.34     0.00       -
+   write_through        56.97      5.697      1.0     0.26%    NO        0.00     3.86       -
+   buffer_drop           0.00      0.000      inf     0.19%   yes        2.84     0.00       -
+   admission_buffer     47.63      4.763      1.2     0.22%    NO        0.00     3.28       -
+   buffer_hit2          19.11      1.911      2.9     0.21%    NO        1.17     1.94       -
+   blind_static         28.22      2.822      1.9     0.22%    NO        0.10     3.16       -
+   oracle               17.48      1.748      3.1     0.19%   yes        0.00     2.77       -
+   oracle_budget        12.24      1.224      4.5     0.18%   yes        0.00     0.00       -
+   IL: parrot (imitate oracle)   18.18      1.818      3.0     0.22%    NO        1.14     2.13       -
+   oracle (cost-aware)    0.00      0.000      inf     0.16%   yes        2.41     0.00       -
+   IL: parrot (cost-aware oracle)    0.03      0.003   2177.3     0.20%    NO        2.95     0.00       -
+   RL: cacheus           0.00      0.000      inf     0.19%   yes        2.84     0.00       1
+   RL: bandit            0.00      0.000      inf     0.19%   yes        2.80     0.00   0.171
+   [   158 s] Llama-8B MCTS X_crossover 4 GB: never (drop all) done
+   [   158 s] Llama-8B MCTS X_crossover 4 GB: write_through done
+   [   158 s] Llama-8B MCTS X_crossover 4 GB: buffer_drop done
+   [   158 s] Llama-8B MCTS X_crossover 4 GB: admission_buffer done
+   [   158 s] Llama-8B MCTS X_crossover 4 GB: buffer_hit2 done
+   [   158 s] Llama-8B MCTS X_crossover 4 GB: blind_static done
+   [   158 s] Llama-8B MCTS X_crossover 4 GB: oracle done
+   [   163 s] Llama-8B MCTS X_crossover 4 GB: IL: parrot (imitate oracle) done
+   [   163 s] Llama-8B MCTS X_crossover 4 GB: oracle (cost-aware) done
+   [   167 s] Llama-8B MCTS X_crossover 4 GB: IL: parrot (cost-aware oracle) done
+   [   168 s] Llama-8B MCTS X_crossover 4 GB: RL: cacheus done
+   [   174 s] Llama-8B MCTS X_crossover 4 GB: RL: bandit done
+--- memory buffer 4 GB shared by 8 trees
+   policy              SSD GB GB/problem life yr* restore % meets recompute s reload s      mu
+   never (drop all)      0.00      0.000      inf     0.23%    NO        3.34     0.00       -
+   write_through        56.97      5.697      1.0     0.26%    NO        0.00     3.86       -
+   buffer_drop           0.00      0.000      inf     0.14%   yes        2.00     0.00       -
+   admission_buffer     38.60      3.860      1.4     0.16%   yes        0.00     2.31       -
+   buffer_hit2          13.21      1.321      4.1     0.15%   yes        0.99     1.18       -
+   blind_static         21.40      2.140      2.6     0.16%   yes        0.08     2.21       -
+   oracle                8.30      0.830      6.6     0.09%   yes        0.00     1.32       -
+   oracle_budget         0.00      0.000      inf     0.08%   yes        0.00     0.00       -
+   IL: parrot (imitate oracle)   19.17      1.917      2.9     0.17%   yes        0.69     1.82       -
+   oracle (cost-aware)    0.00      0.000      inf     0.08%   yes        1.15     0.00       -
+   IL: parrot (cost-aware oracle)    0.00      0.000      inf     0.15%   yes        2.23     0.00       -
+   RL: cacheus           0.00      0.000      inf     0.14%   yes        2.00     0.00       1
+   RL: bandit            0.00      0.000      inf     0.13%   yes        1.87     0.00   0.001
+
+=== Llama-8B MCTS | regime B_reload_cheaper: reload 25.0 GB/s = 5.2 us/token vs recompute 18.2 us/token | rho 0.2% | 30 train / 10 test problems
+   [   176 s] Llama-8B MCTS B_reload_cheaper 1 GB: never (drop all) done
+   [   176 s] Llama-8B MCTS B_reload_cheaper 1 GB: write_through done
+   [   176 s] Llama-8B MCTS B_reload_cheaper 1 GB: buffer_drop done
+   [   176 s] Llama-8B MCTS B_reload_cheaper 1 GB: admission_buffer done
+   [   176 s] Llama-8B MCTS B_reload_cheaper 1 GB: buffer_hit2 done
+   [   176 s] Llama-8B MCTS B_reload_cheaper 1 GB: blind_static done
+   [   176 s] Llama-8B MCTS B_reload_cheaper 1 GB: oracle done
+   [   181 s] Llama-8B MCTS B_reload_cheaper 1 GB: IL: parrot (imitate oracle) done
+   [   181 s] Llama-8B MCTS B_reload_cheaper 1 GB: oracle (cost-aware) done
+   [   185 s] Llama-8B MCTS B_reload_cheaper 1 GB: IL: parrot (cost-aware oracle) done
+   [   188 s] Llama-8B MCTS B_reload_cheaper 1 GB: RL: cacheus done
+   [   194 s] Llama-8B MCTS B_reload_cheaper 1 GB: RL: bandit done
+--- memory buffer 1 GB shared by 8 trees
+   policy              SSD GB GB/problem life yr* restore % meets recompute s reload s      mu
+   never (drop all)      0.00      0.000      inf     0.23%    NO        3.34     0.00       -
+   write_through        56.97      5.697      1.0     0.07%   yes        0.00     0.97       -
+   buffer_drop           0.00      0.000      inf     0.19%   yes        2.84     0.00       -
+   admission_buffer     47.63      4.763      1.2     0.06%   yes        0.00     0.83       -
+   buffer_hit2          19.11      1.911      2.9     0.11%   yes        1.17     0.49       -
+   blind_static         28.22      2.822      1.9     0.06%   yes        0.10     0.80       -
+   oracle               17.48      1.748      3.1     0.05%   yes        0.00     0.70       -
+   oracle_budget         1.29      0.129     42.5     0.15%   yes        0.00     0.00       -
+   IL: parrot (imitate oracle)   17.47      1.747      3.1     0.12%   yes        1.19     0.52       -
+   oracle (cost-aware)   17.38      1.738      3.2     0.05%   yes        0.00     0.70       -
+   IL: parrot (cost-aware oracle)   20.17      2.017      2.7     0.11%   yes        1.00     0.57       -
+   RL: cacheus           0.00      0.000      inf     0.19%   yes        2.84     0.00       1
+   RL: bandit            0.00      0.000      inf     0.19%   yes        2.80     0.00  0.0611
+   [   194 s] Llama-8B MCTS B_reload_cheaper 4 GB: never (drop all) done
+   [   194 s] Llama-8B MCTS B_reload_cheaper 4 GB: write_through done
+   [   194 s] Llama-8B MCTS B_reload_cheaper 4 GB: buffer_drop done
+   [   194 s] Llama-8B MCTS B_reload_cheaper 4 GB: admission_buffer done
+   [   195 s] Llama-8B MCTS B_reload_cheaper 4 GB: buffer_hit2 done
+   [   195 s] Llama-8B MCTS B_reload_cheaper 4 GB: blind_static done
+   [   195 s] Llama-8B MCTS B_reload_cheaper 4 GB: oracle done
+   [   199 s] Llama-8B MCTS B_reload_cheaper 4 GB: IL: parrot (imitate oracle) done
+   [   199 s] Llama-8B MCTS B_reload_cheaper 4 GB: oracle (cost-aware) done
+   [   204 s] Llama-8B MCTS B_reload_cheaper 4 GB: IL: parrot (cost-aware oracle) done
+   [   205 s] Llama-8B MCTS B_reload_cheaper 4 GB: RL: cacheus done
+   [   211 s] Llama-8B MCTS B_reload_cheaper 4 GB: RL: bandit done
+--- memory buffer 4 GB shared by 8 trees
+   policy              SSD GB GB/problem life yr* restore % meets recompute s reload s      mu
+   never (drop all)      0.00      0.000      inf     0.23%    NO        3.34     0.00       -
+   write_through        56.97      5.697      1.0     0.07%   yes        0.00     0.97       -
+   buffer_drop           0.00      0.000      inf     0.14%   yes        2.00     0.00       -
+   admission_buffer     38.60      3.860      1.4     0.04%   yes        0.00     0.58       -
+   buffer_hit2          13.21      1.321      4.1     0.09%   yes        0.99     0.30       -
+   blind_static         21.40      2.140      2.6     0.04%   yes        0.08     0.56       -
+   oracle                8.30      0.830      6.6     0.02%   yes        0.00     0.33       -
+   oracle_budget         0.00      0.000      inf     0.08%   yes        0.00     0.00       -
+   IL: parrot (imitate oracle)   12.53      1.253      4.4     0.10%   yes        1.14     0.37       -
+   oracle (cost-aware)    8.29      0.829      6.6     0.02%   yes        0.00     0.33       -
+   IL: parrot (cost-aware oracle)   13.68      1.368      4.0     0.10%   yes        1.06     0.39       -
+   RL: cacheus           0.00      0.000      inf     0.14%   yes        2.00     0.00       1
+   RL: bandit            0.00      0.000      inf     0.13%   yes        1.87     0.00   0.001
+
+-> ../runs/e6/rl_parrot_ca_rho0.002.json
+* lifetime with the endurance workbook's defaults: 4 TB, 1,500 P/E, WAF 3, 1,000 problems/day

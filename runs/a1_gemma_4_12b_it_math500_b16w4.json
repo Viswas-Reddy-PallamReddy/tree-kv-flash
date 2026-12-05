@@ -1,0 +1,175 @@
+[
+ {
+  "run": "gemma_4_12b_it_math500_b16w4",
+  "kind": "e3",
+  "problems": 92,
+  "candidates": 11572,
+  "generated_tokens_M": 0.96,
+  "generated_token_share_by_fate": {
+   "kept": 0.19,
+   "pruned": 0.772,
+   "completed": 0.037,
+   "unscored": 0.001
+  },
+  "pruned_dead_held_s_p50_p90": [
+   3.4,
+   23.8
+  ],
+  "policy_prompt_tokens_cached_M": 6.361,
+  "policy_prompt_tokens_uncached_M": 0.533,
+  "prm_prompt_tokens_M": 6.766,
+  "prm_cached_tokens_M": 5.903,
+  "accuracy_best": 0.913,
+  "accuracy_weighted": 0.913,
+  "write_everything_GB": 322.4,
+  "peak_live_GB": 7.79,
+  "budget_GB": 4.29,
+  "seconds_over_budget": 1336,
+  "overflow_GB_seconds": 1175.9,
+  "overflow_owned_by_doomed_share": 0.114,
+  "note": "overflow attributed to branches in proportion to their live bytes each second",
+  "server": {
+   "samples": 6795,
+   "kv_usage_p50": 0.278,
+   "kv_usage_max": 0.842,
+   "seconds_at_ge_95pct_kv": 0,
+   "preemptions": 0.0,
+   "prefix_hit_rate": 0.9227
+  },
+  "server_prm": {
+   "preemptions": 0.0,
+   "kv_usage_max": 0.203
+  },
+  "by_level": {
+   "L1": {
+    "problems": 10,
+    "accuracy": 0.9,
+    "gen_tokens_per_problem": 6092,
+    "pruned_token_share": 0.734,
+    "peak_problem_live_MB_p50_max": [
+     523.3,
+     1850.0
+    ],
+    "pruned_dead_held_s_p50": 1.8
+   },
+   "L1-3": {
+    "problems": 51,
+    "accuracy": 0.98,
+    "gen_tokens_per_problem": 6259,
+    "pruned_token_share": 0.73,
+    "peak_problem_live_MB_p50_max": [
+     655.3,
+     1850.0
+    ],
+    "pruned_dead_held_s_p50": 2.4
+   },
+   "L2": {
+    "problems": 23,
+    "accuracy": 1.0,
+    "gen_tokens_per_problem": 5873,
+    "pruned_token_share": 0.724,
+    "peak_problem_live_MB_p50_max": [
+     655.3,
+     1683.7
+    ],
+    "pruned_dead_held_s_p50": 2.6
+   },
+   "L3": {
+    "problems": 18,
+    "accuracy": 1.0,
+    "gen_tokens_per_problem": 6845,
+    "pruned_token_share": 0.735,
+    "peak_problem_live_MB_p50_max": [
+     706.5,
+     1793.9
+    ],
+    "pruned_dead_held_s_p50": 2.4
+   },
+   "L4": {
+    "problems": 22,
+    "accuracy": 0.818,
+    "gen_tokens_per_problem": 8555,
+    "pruned_token_share": 0.738,
+    "peak_problem_live_MB_p50_max": [
+     1013.8,
+     2822.3
+    ],
+    "pruned_dead_held_s_p50": 3.2
+   },
+   "L4-5": {
+    "problems": 43,
+    "accuracy": 0.791,
+    "gen_tokens_per_problem": 14899,
+    "pruned_token_share": 0.792,
+    "peak_problem_live_MB_p50_max": [
+     1146.3,
+     5821.3
+    ],
+    "pruned_dead_held_s_p50": 4.8
+   },
+   "L5": {
+    "problems": 21,
+    "accuracy": 0.762,
+    "gen_tokens_per_problem": 21545,
+    "pruned_token_share": 0.815,
+    "peak_problem_live_MB_p50_max": [
+     1355.6,
+     5821.3
+    ],
+    "pruned_dead_held_s_p50": 6.8
+   }
+  },
+  "lru_write_on_evict": {
+   "1GiB": {
+    "pool_tokens": 3196,
+    "KV_made_GB": 329.1,
+    "evicted_before_declared_death_share": 0.5203,
+    "evicted_GB": 408.4,
+    "evicted_share_of_made": 1.241,
+    "evicted_dead_share": 0.803,
+    "dead_evict_lag_s_p10_p50": [
+     0.5,
+     2.7
+    ],
+    "reread_after_evict_GB": 80.44,
+    "chain_miss_GB": 80.44,
+    "pinned_overflow_events": 7316,
+    "note": "step-granular LRU replay of the logged requests; own step allocated at submit (upper bound)"
+   },
+   "2GiB": {
+    "pool_tokens": 6393,
+    "KV_made_GB": 329.1,
+    "evicted_before_declared_death_share": 0.2968,
+    "evicted_GB": 369.4,
+    "evicted_share_of_made": 1.123,
+    "evicted_dead_share": 0.885,
+    "dead_evict_lag_s_p10_p50": [
+     1.5,
+     12.8
+    ],
+    "reread_after_evict_GB": 42.47,
+    "chain_miss_GB": 42.47,
+    "pinned_overflow_events": 1808,
+    "note": "step-granular LRU replay of the logged requests; own step allocated at submit (upper bound)"
+   },
+   "4GiB": {
+    "pool_tokens": 12787,
+    "KV_made_GB": 329.1,
+    "evicted_before_declared_death_share": 0.0419,
+    "evicted_GB": 331.5,
+    "evicted_share_of_made": 1.008,
+    "evicted_dead_share": 0.9796,
+    "dead_evict_lag_s_p10_p50": [
+     32.0,
+     51.9
+    ],
+    "reread_after_evict_GB": 6.78,
+    "chain_miss_GB": 6.78,
+    "pinned_overflow_events": 27,
+    "note": "step-granular LRU replay of the logged requests; own step allocated at submit (upper bound)"
+   }
+  },
+  "bytes_per_token": 335872.0,
+  "bytes_per_token_source": "--bpt"
+ }
+]

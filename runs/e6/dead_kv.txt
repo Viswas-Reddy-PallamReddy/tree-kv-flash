@@ -1,0 +1,94 @@
+
+=== W1 MCTS: 11788 evicted spans, 52.2 GB evicted, 67.3% of evicted bytes never come back
+   A. death cause of dead bytes: abandoned (dies at problem end) 67%, already dead at eviction 33%
+      dead-but-not-yet-known time (eviction -> death signal), byte-weighted p50 56 s, p90 177 s
+   B-H. by characteristic (share of evicted bytes in the bin, share of those bytes that are dead):
+   token offset             | <512:  77% of bytes,  63% dead | 512-1k:  23% of bytes,  82% dead | 1-2k:   0% of bytes, 100% dead
+   tree level               | 0-1:   5% of bytes,  61% dead | 2-4:  77% of bytes,  61% dead | 5-9:  17% of bytes,  98% dead | n/a:   1% of bytes, 100% dead
+   node type                | internal:  54% of bytes,  41% dead | leaf, open:  44% of bytes,  99% dead | leaf, terminal:   1% of bytes,  99% dead
+   children                 | 0:  46% of bytes,  99% dead | 1-3:  54% of bytes,  41% dead
+   PRM score                | <0.2:   3% of bytes,  75% dead | 0.2-0.5:  15% of bytes,  66% dead | 0.5-0.8:  35% of bytes,  63% dead | >=0.8:  46% of bytes,  70% dead | n/a:   1% of bytes, 100% dead
+   sibling rank (PRM)       | 1:  34% of bytes,  63% dead | 2:  32% of bytes,  67% dead | 3:  33% of bytes,  72% dead | n/a:   1% of bytes, 100% dead
+   frontier rank            | top10%:   6% of bytes,  80% dead | 10-25%:  11% of bytes,  71% dead | 25-50%:  22% of bytes,  65% dead | bottom50%:  57% of bytes,  64% dead | n/a:   4% of bytes, 100% dead
+   duplicate of sibling     | False:  97% of bytes,  67% dead | True:   3% of bytes,  62% dead
+   truncated step           | False:  99% of bytes,  67% dead | True:   1% of bytes,  75% dead
+   step length (tok)        | <32:   3% of bytes,  80% dead | 32-63:  27% of bytes,  68% dead | 64-127:  43% of bytes,  64% dead | 128-255:  20% of bytes,  68% dead | >=256:   7% of bytes,  80% dead | n/a:   1% of bytes, 100% dead
+   on chosen answer path    | False:  94% of bytes,  68% dead | True:   6% of bytes,  55% dead
+   subtree has correct ans  | False:  95% of bytes,  67% dead | True:   5% of bytes,  69% dead
+   hits before eviction     | 0:  60% of bytes,  73% dead | 2-4:  23% of bytes,  63% dead | >=5:  17% of bytes,  51% dead
+   idle age at eviction     | 10-30s:  95% of bytes,  67% dead | 30-120s:   5% of bytes,  80% dead
+   closed at eviction       | False:  96% of bytes,  66% dead | True:   4% of bytes, 100% dead
+   search phase at eviction | 0-25%:   7% of bytes,   7% dead | 25-50%:  20% of bytes,  36% dead | 50-75%:  24% of bytes,  60% dead | 75-100%:  49% of bytes,  92% dead
+   problem solved           | False:  67% of bytes,  63% dead | True:  33% of bytes,  76% dead
+   node tokens (all nodes): internal 34%, open, never expanded 63%, terminal answer 3%, truncated 1%; exact duplicate of a sibling 5.4%
+
+=== W1 BFS: 4572 evicted spans, 15.6 GB evicted, 96.9% of evicted bytes never come back
+   A. death cause of dead bytes: abandoned (dies at problem end) 46%, already dead at eviction 54%
+      dead-but-not-yet-known time (eviction -> death signal), byte-weighted p50 62 s, p90 171 s
+   B-H. by characteristic (share of evicted bytes in the bin, share of those bytes that are dead):
+   token offset             | <512:  51% of bytes,  96% dead | 512-1k:  29% of bytes,  99% dead | 1-2k:  15% of bytes,  95% dead | 2-4k:   5% of bytes,  94% dead
+   tree level               | 0-1:  11% of bytes,  99% dead | 2-4:  28% of bytes,  95% dead | 5-9:  33% of bytes,  99% dead | 10-19:  13% of bytes,  99% dead | >=20:  12% of bytes,  92% dead | n/a:   3% of bytes, 100% dead
+   node type                | internal:  32% of bytes,  91% dead | leaf, open:  64% of bytes, 100% dead | leaf, terminal:   4% of bytes, 100% dead
+   children                 | 0:  68% of bytes, 100% dead | 1-3:  32% of bytes,  91% dead
+   PRM score                | <0.2:   4% of bytes, 100% dead | 0.2-0.5:  10% of bytes,  99% dead | 0.5-0.8:  24% of bytes, 100% dead | >=0.8:  59% of bytes,  95% dead | n/a:   3% of bytes, 100% dead
+   sibling rank (PRM)       | 1:  33% of bytes,  95% dead | 2:  29% of bytes,  97% dead | 3:  35% of bytes,  98% dead | n/a:   3% of bytes, 100% dead
+   frontier rank            | top10%:   5% of bytes,  88% dead | 10-25%:   9% of bytes,  88% dead | 25-50%:  19% of bytes,  94% dead | bottom50%:  56% of bytes, 100% dead | n/a:  10% of bytes, 100% dead
+   duplicate of sibling     | False:  96% of bytes,  97% dead | True:   4% of bytes,  96% dead
+   truncated step           | False:  99% of bytes,  97% dead | True:   1% of bytes, 100% dead
+   step length (tok)        | <32:   9% of bytes,  97% dead | 32-63:  37% of bytes,  94% dead | 64-127:  35% of bytes,  98% dead | 128-255:  10% of bytes, 100% dead | >=256:   7% of bytes, 100% dead | n/a:   3% of bytes, 100% dead
+   on chosen answer path    | False:  84% of bytes,  97% dead | True:  16% of bytes,  96% dead
+   subtree has correct ans  | False:  87% of bytes,  97% dead | True:  13% of bytes,  95% dead
+   hits before eviction     | 0:  65% of bytes,  98% dead | 2-4:   9% of bytes,  95% dead | >=5:  26% of bytes,  95% dead
+   idle age at eviction     | 10-30s:  26% of bytes,  96% dead | 30-120s:  74% of bytes,  97% dead
+   closed at eviction       | False:  92% of bytes,  97% dead | True:   8% of bytes, 100% dead
+   search phase at eviction | 0-25%:   3% of bytes,  99% dead | 25-50%:  13% of bytes,  94% dead | 50-75%:  16% of bytes,  91% dead | 75-100%:  69% of bytes,  99% dead
+   problem solved           | False:  57% of bytes,  97% dead | True:  43% of bytes,  97% dead
+   node tokens (all nodes): internal 30%, open, never expanded 64%, terminal answer 5%, truncated 1%; exact duplicate of a sibling 11.8%
+
+=== hard MCTS: 29302 evicted spans, 147.0 GB evicted, 55.8% of evicted bytes never come back
+   A. death cause of dead bytes: abandoned (dies at problem end) 81%, already dead at eviction 19%
+      dead-but-not-yet-known time (eviction -> death signal), byte-weighted p50 162 s, p90 439 s
+   B-H. by characteristic (share of evicted bytes in the bin, share of those bytes that are dead):
+   token offset             | <512:  51% of bytes,  39% dead | 512-1k:  47% of bytes,  73% dead | 1-2k:   2% of bytes,  91% dead
+   tree level               | 0-1:   3% of bytes,  32% dead | 2-4:  60% of bytes,  36% dead | 5-9:  37% of bytes,  90% dead | n/a:   0% of bytes,  98% dead
+   node type                | internal:  62% of bytes,  30% dead | leaf, open:  36% of bytes,  99% dead | leaf, terminal:   1% of bytes, 100% dead
+   children                 | 0:  38% of bytes,  99% dead | 1-3:  62% of bytes,  30% dead
+   PRM score                | <0.2:   4% of bytes,  54% dead | 0.2-0.5:  22% of bytes,  51% dead | 0.5-0.8:  47% of bytes,  57% dead | >=0.8:  27% of bytes,  57% dead | n/a:   0% of bytes,  98% dead
+   sibling rank (PRM)       | 1:  34% of bytes,  51% dead | 2:  31% of bytes,  55% dead | 3:  34% of bytes,  60% dead | n/a:   0% of bytes,  98% dead
+   frontier rank            | top10%:   4% of bytes,  70% dead | 10-25%:   9% of bytes,  64% dead | 25-50%:  21% of bytes,  59% dead | bottom50%:  63% of bytes,  51% dead | n/a:   2% of bytes,  99% dead
+   duplicate of sibling     | False:  98% of bytes,  56% dead | True:   2% of bytes,  57% dead
+   truncated step           | False:  98% of bytes,  55% dead | True:   2% of bytes,  79% dead
+   step length (tok)        | <32:   3% of bytes,  63% dead | 32-63:  22% of bytes,  55% dead | 64-127:  46% of bytes,  54% dead | 128-255:  22% of bytes,  56% dead | >=256:   7% of bytes,  67% dead | n/a:   0% of bytes,  98% dead
+   on chosen answer path    | False:  96% of bytes,  57% dead | True:   4% of bytes,  30% dead
+   subtree has correct ans  | False:  96% of bytes,  56% dead | True:   4% of bytes,  40% dead
+   hits before eviction     | 0:  54% of bytes,  68% dead | 2-4:  24% of bytes,  52% dead | >=5:  23% of bytes,  31% dead
+   idle age at eviction     | 10-30s:  45% of bytes,  57% dead | 30-120s:  55% of bytes,  54% dead | >=120s:   0% of bytes,  97% dead
+   closed at eviction       | False:  97% of bytes,  54% dead | True:   3% of bytes,  99% dead
+   search phase at eviction | 0-25%:  13% of bytes,  10% dead | 25-50%:  24% of bytes,  34% dead | 50-75%:  27% of bytes,  58% dead | 75-100%:  36% of bytes,  86% dead
+   problem solved           | False:  81% of bytes,  56% dead | True:  19% of bytes,  57% dead
+   node tokens (all nodes): internal 34%, open, never expanded 62%, terminal answer 3%, truncated 2%; exact duplicate of a sibling 4.3%
+
+=== hard BFS: 40599 evicted spans, 194.4 GB evicted, 24.8% of evicted bytes never come back
+   A. death cause of dead bytes: abandoned (dies at problem end) 85%, already dead at eviction 12%, dies when its subtree closes 2%
+      dead-but-not-yet-known time (eviction -> death signal), byte-weighted p50 219 s, p90 505 s
+   B-H. by characteristic (share of evicted bytes in the bin, share of those bytes that are dead):
+   token offset             | <512:  29% of bytes,  13% dead | 512-1k:  33% of bytes,  26% dead | 1-2k:  33% of bytes,  31% dead | 2-4k:   5% of bytes,  42% dead
+   tree level               | 0-1:   5% of bytes,  18% dead | 2-4:  16% of bytes,  14% dead | 5-9:  25% of bytes,  25% dead | 10-19:  26% of bytes,  26% dead | >=20:  20% of bytes,  42% dead | n/a:   7% of bytes,   3% dead
+   node type                | internal:  70% of bytes,   9% dead | leaf, open:  29% of bytes,  61% dead | leaf, terminal:   1% of bytes, 100% dead
+   children                 | 0:  30% of bytes,  62% dead | 1-3:  70% of bytes,   9% dead
+   PRM score                | <0.2:   2% of bytes,  46% dead | 0.2-0.5:   6% of bytes,  36% dead | 0.5-0.8:  23% of bytes,  26% dead | >=0.8:  61% of bytes,  25% dead | n/a:   7% of bytes,   3% dead
+   sibling rank (PRM)       | 1:  59% of bytes,  15% dead | 2:  21% of bytes,  34% dead | 3:  13% of bytes,  67% dead | n/a:   7% of bytes,   3% dead
+   frontier rank            | top10%:   8% of bytes,  20% dead | 10-25%:  10% of bytes,  22% dead | 25-50%:  17% of bytes,  27% dead | bottom50%:  58% of bytes,  27% dead | n/a:   8% of bytes,  12% dead
+   duplicate of sibling     | False:  91% of bytes,  25% dead | True:   9% of bytes,  25% dead
+   truncated step           | False: 100% of bytes,  25% dead | True:   0% of bytes, 100% dead
+   step length (tok)        | <32:   6% of bytes,  36% dead | 32-63:  40% of bytes,  25% dead | 64-127:  39% of bytes,  21% dead | 128-255:   6% of bytes,  45% dead | >=256:   1% of bytes, 100% dead | n/a:   7% of bytes,   3% dead
+   on chosen answer path    | False:  72% of bytes,  33% dead | True:  28% of bytes,   5% dead
+   subtree has correct ans  | False:  93% of bytes,  26% dead | True:   7% of bytes,  10% dead
+   hits before eviction     | 0:  22% of bytes,  83% dead | 2-4:   5% of bytes,  40% dead | >=5:  73% of bytes,   6% dead
+   idle age at eviction     | <10s:  91% of bytes,  22% dead | 10-30s:   7% of bytes,  54% dead | 30-120s:   2% of bytes,  77% dead | >=120s:   0% of bytes, 100% dead
+   closed at eviction       | False:  99% of bytes,  24% dead | True:   1% of bytes,  96% dead
+   search phase at eviction | 0-25%:  12% of bytes,  40% dead | 25-50%:  24% of bytes,  23% dead | 50-75%:  27% of bytes,  21% dead | 75-100%:  37% of bytes,  24% dead
+   problem solved           | False:  86% of bytes,  24% dead | True:  14% of bytes,  29% dead
+   node tokens (all nodes): internal 30%, open, never expanded 65%, terminal answer 4%, truncated 1%; exact duplicate of a sibling 20.9%
+
+-> /mnt/c/Users/Viswas/code/orchastrator/runs/e6/dead_kv.json

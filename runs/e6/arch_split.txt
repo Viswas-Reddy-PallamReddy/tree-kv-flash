@@ -1,0 +1,34 @@
+bytes/token are config-derived; P(ever reused) from a model trained on Llama-3.2-3B traces only
+
+model         search     policy                              SSD GB of it sliding life yr* full KV lost window KV lost
+
+gemma-4-E4B MCTS: evicted 85.2 GB, of it sliding-window 71%; sliding KV ever needed again 23.1% of the sliding KV evicted
+gemma-4-E4B   MCTS       layer-blind write-back                41.8           71%     15.7         0.1%           0.1%
+gemma-4-E4B   MCTS       layer-aware write-back                41.8           71%     15.7         0.1%           0.1%
+gemma-4-E4B   MCTS       blind admission, layer-blind          16.1           71%     40.7         7.9%           7.8%
+gemma-4-E4B   MCTS       blind admission, layer-aware (ours)    16.1           71%     40.7         7.9%           7.8%
+gemma-4-E4B   MCTS       oracle                                 3.2           71%    205.9         0.0%           0.0%
+
+gemma-4-E4B best-first: evicted 30.9 GB, of it sliding-window 71%; sliding KV ever needed again 0.9% of the sliding KV evicted
+gemma-4-E4B   best-first layer-blind write-back                 9.8           71%     67.0         0.0%           0.0%
+gemma-4-E4B   best-first layer-aware write-back                 9.8           71%     67.0         0.0%           0.0%
+gemma-4-E4B   best-first blind admission, layer-blind           0.0           71%      inf        37.7%          37.7%
+gemma-4-E4B   best-first blind admission, layer-aware (ours)     0.0           71%      inf        37.7%          37.7%
+gemma-4-E4B   best-first oracle                                 0.0           71%      inf         0.0%           0.0%
+
+gemma-4-12B MCTS: evicted 941.2 GB, of it sliding-window 98%; sliding KV ever needed again 42.3% of the sliding KV evicted
+gemma-4-12B   MCTS       layer-blind write-back               844.9           98%      0.8         0.0%           0.0%
+gemma-4-12B   MCTS       layer-aware write-back               844.9           98%      0.8         0.0%           0.0%
+gemma-4-12B   MCTS       blind admission, layer-blind         514.7           98%      1.3         4.9%           4.9%
+gemma-4-12B   MCTS       blind admission, layer-aware (ours)   514.7           98%      1.3         4.9%           4.9%
+gemma-4-12B   MCTS       oracle                               361.6           98%      1.8         0.0%           0.0%
+
+Llama-3.1-8B MCTS: evicted 212.1 GB, all full-attention
+Llama-3.1-8B  MCTS       layer-blind write-back               171.7            0%      3.8         0.0%           0.0%
+Llama-3.1-8B  MCTS       layer-aware write-back               171.7            0%      3.8         0.0%           0.0%
+Llama-3.1-8B  MCTS       blind admission, layer-blind         105.5            0%      6.2         3.0%           0.0%
+Llama-3.1-8B  MCTS       blind admission, layer-aware (ours)   105.5            0%      6.2         3.0%           0.0%
+Llama-3.1-8B  MCTS       oracle                                61.4            0%     10.7         0.0%           0.0%
+
+-> /mnt/c/Users/Viswas/code/orchastrator/runs/e6/arch_split.json
+* endurance-workbook defaults (4 TB, 1,500 P/E, 1,000 problems/day), write amplification 1

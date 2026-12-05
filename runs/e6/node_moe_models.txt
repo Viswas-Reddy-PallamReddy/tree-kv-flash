@@ -1,0 +1,74 @@
+
+=== gemma-E4B MCTS (mcts): 14184 nodes, 17360 node activations, 4728 iterations
+  1. never on a later expansion path (used once): 68.1% of node tokens
+     skew: top 1% of nodes carry 30.5% of activated KV, top 10% carry 77.4%
+     by tree level (nodes, share ever re-activated, mean activations): L1 120 100% 39.1; L2 360 100% 12.7; L3 1080 99% 3.9; L4 3201 77% 1.0; L5 7404 8% 0.1; L6 1848 2% 0.0; L7 96 26% 0.3; L8 75 0% 0.0
+     reuse distance (iterations between activations of a node) p50 7, p90 30
+     temporal locality: 7.7% of an iteration's path KV was on the previous path; P(node active again next iteration) 8.1%
+  2. router replay: next path predicted exactly in 95.5% of 4728 iterations
+  3. look-ahead H iterations (byte-weighted, excl. root): router recall/precision | recency recall/precision | frequency recall (same token budget)
+     H= 1: router 98.3% / 98.7% | recency  7.7% /  7.8% | frequency 25.8%
+     H= 2: router 89.8% / 90.2% | recency 12.6% / 12.9% | frequency 32.2%
+     H= 4: router 85.1% / 84.5% | recency 19.4% / 20.3% | frequency 41.0%
+     H= 8: router 84.3% / 84.1% | recency 30.1% / 33.0% | frequency 46.8%
+     H=16: router 83.7% / 85.4% | recency 36.5% / 44.5% | frequency 49.8%
+  4. node cache per tree, hit share of requested KV tokens (root pinned):
+     C=  512 tok: LRU  8.6%, LFU 18.7%, lookahead 21.9%, Belady 22.1%
+     C= 1024 tok: LRU 12.3%, LFU 34.4%, lookahead 40.2%, Belady 41.4%
+     C= 2048 tok: LRU 22.5%, LFU 49.2%, lookahead 54.2%, Belady 61.2%
+
+=== gemma-E4B BFS (bfs): 9447 nodes, 46926 node activations, 3149 iterations
+  1. never on a later expansion path (used once): 75.8% of node tokens
+     skew: top 1% of nodes carry 37.0% of activated KV, top 10% carry 94.0%
+     by tree level (nodes, share ever re-activated, mean activations): L1 120 45% 25.9; L2 162 46% 18.9; L3 222 53% 13.4; L4 354 43% 8.1; L5 456 33% 5.9; L6 450 35% 5.7; L7 477 34% 5.0; L8 492 24% 4.5; L9 357 33% 5.9; L10+ 6357 31% 3.6
+     reuse distance (iterations between activations of a node) p50 1, p90 1
+     temporal locality: 91.6% of an iteration's path KV was on the previous path; P(node active again next iteration) 91.4%
+  2. router replay: next path predicted exactly in 97.3% of 3149 iterations
+  3. look-ahead H iterations (byte-weighted, excl. root): router recall/precision | recency recall/precision | frequency recall (same token budget)
+     H= 1: router 99.9% / 99.9% | recency 91.6% / 93.0% | frequency 84.0%
+     H= 2: router 93.1% / 99.0% | recency 85.7% / 88.4% | frequency 78.4%
+     H= 4: router 81.8% / 98.9% | recency 76.9% / 81.7% | frequency 69.5%
+     H= 8: router 66.4% / 99.0% | recency 65.3% / 73.5% | frequency 57.2%
+     H=16: router 48.9% / 99.2% | recency 51.3% / 63.7% | frequency 42.6%
+  4. node cache per tree, hit share of requested KV tokens (root pinned):
+     C=  512 tok: LRU 92.1%, LFU 92.3%, lookahead 92.6%, Belady 93.0%
+     C= 1024 tok: LRU 93.4%, LFU 93.3%, lookahead 94.0%, Belady 95.0%
+     C= 2048 tok: LRU 95.7%, LFU 95.1%, lookahead 96.4%, Belady 98.2%
+
+=== Llama-8B MCTS (mcts): 11469 nodes, 13902 node activations, 3823 iterations
+  1. never on a later expansion path (used once): 67.9% of node tokens
+     skew: top 1% of nodes carry 32.8% of activated KV, top 10% carry 79.7%
+     by tree level (nodes, share ever re-activated, mean activations): L1 120 99% 31.5; L2 357 99% 10.3; L3 1059 90% 3.1; L4 2865 57% 0.8; L5 4890 14% 0.1; L6 2046 1% 0.0; L7 81 20% 0.2; L8 48 2% 0.0; L9 3 0% 0.0
+     reuse distance (iterations between activations of a node) p50 6, p90 29
+     temporal locality: 11.9% of an iteration's path KV was on the previous path; P(node active again next iteration) 12.2%
+  2. router replay: next path predicted exactly in 97.2% of 3823 iterations
+  3. look-ahead H iterations (byte-weighted, excl. root): router recall/precision | recency recall/precision | frequency recall (same token budget)
+     H= 1: router 99.0% / 99.3% | recency 11.9% / 12.1% | frequency 32.3%
+     H= 2: router 90.7% / 90.8% | recency 18.1% / 18.6% | frequency 37.9%
+     H= 4: router 85.7% / 85.9% | recency 25.5% / 26.7% | frequency 44.9%
+     H= 8: router 84.3% / 84.7% | recency 33.5% / 36.8% | frequency 48.3%
+     H=16: router 83.6% / 85.8% | recency 38.8% / 47.1% | frequency 50.2%
+  4. node cache per tree, hit share of requested KV tokens (root pinned):
+     C=  512 tok: LRU 13.7%, LFU 25.7%, lookahead 29.1%, Belady 29.4%
+     C= 1024 tok: LRU 20.3%, LFU 42.7%, lookahead 48.4%, Belady 49.9%
+     C= 2048 tok: LRU 32.6%, LFU 58.5%, lookahead 63.8%, Belady 69.6%
+
+=== Llama-8B BFS (bfs): 9111 nodes, 43755 node activations, 3037 iterations
+  1. never on a later expansion path (used once): 71.9% of node tokens
+     skew: top 1% of nodes carry 39.6% of activated KV, top 10% carry 94.1%
+     by tree level (nodes, share ever re-activated, mean activations): L1 120 39% 25.0; L2 141 50% 20.9; L3 213 54% 13.5; L4 345 43% 8.0; L5 450 40% 5.8; L6 534 30% 4.6; L7 483 34% 4.7; L8 486 36% 4.3; L9 522 45% 3.7; L10+ 5817 29% 3.6
+     reuse distance (iterations between activations of a node) p50 1, p90 1
+     temporal locality: 91.8% of an iteration's path KV was on the previous path; P(node active again next iteration) 91.6%
+  2. router replay: next path predicted exactly in 96.2% of 3037 iterations
+  3. look-ahead H iterations (byte-weighted, excl. root): router recall/precision | recency recall/precision | frequency recall (same token budget)
+     H= 1: router 99.8% / 99.8% | recency 91.8% / 93.2% | frequency 84.9%
+     H= 2: router 94.2% / 99.1% | recency 86.0% / 88.5% | frequency 79.4%
+     H= 4: router 84.1% / 98.7% | recency 77.2% / 81.7% | frequency 70.5%
+     H= 8: router 69.3% / 98.5% | recency 65.3% / 72.7% | frequency 58.4%
+     H=16: router 51.7% / 98.3% | recency 51.3% / 62.0% | frequency 44.1%
+  4. node cache per tree, hit share of requested KV tokens (root pinned):
+     C=  512 tok: LRU 92.8%, LFU 92.6%, lookahead 93.3%, Belady 93.8%
+     C= 1024 tok: LRU 94.5%, LFU 93.9%, lookahead 95.2%, Belady 96.3%
+     C= 2048 tok: LRU 96.9%, LFU 95.8%, lookahead 97.3%, Belady 98.6%
+
+-> ../runs/e6/node_moe_models.json

@@ -1,0 +1,9 @@
+
+== meta_llama_3_1_8b_instruct_math500_l5_mcts_k8_hard: 11469 requests, 11509 nodes; prefill rate None tok/s from --prefill-tok-s (assumed); 131072 B/token
+  pool   16384 tok (Pi 10.84): evicted 212.072 GB, re-materialised 94.074 GB -> F1 0.4436, F2 0.5491, F3 None, pause s p10/p50/p90 [16.3, 150.8, 731.8], F4 >T* {'60.0': 0.7175, '360.0': 0.2657, '1800.0': 0.0024}, overflow 0
+  unbounded: replay prefix hits 6253248 vs vLLM cached_tokens 6154816 (1.6% apart; OK at <=5%)
+
+== meta_llama_3_1_8b_instruct_math500_l5_bfs_k8_hard: 9111 requests, 9151 nodes; prefill rate None tok/s from --prefill-tok-s (assumed); 131072 B/token
+  pool   16384 tok (Pi 6.22): evicted 52.066 GB, re-materialised 4.492 GB -> F1 0.0863, F2 0.1251, F3 None, pause s p10/p50/p90 [3.4, 64.2, 431.1], F4 >T* {'60.0': 0.528, '360.0': 0.1204, '1800.0': 0.0}, overflow 0
+  unbounded: replay prefix hits 9987120 vs vLLM cached_tokens 9979248 (0.1% apart; OK at <=5%)
+-> ../runs/e6/rq1_l8b_chain.json, ../runs/e6/rq1_l8b_chain_spans.csv (45549 spans)

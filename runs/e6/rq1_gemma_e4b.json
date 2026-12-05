@@ -1,0 +1,162 @@
+[
+ {
+  "pool_tokens": 18720,
+  "pressure_ratio": 12.25,
+  "peak_live_tree_GB": 5.086,
+  "evicted_GB": 49.076,
+  "rematerialised_GB": 21.934,
+  "F1_remat_share_of_evicted": 0.447,
+  "F2_share_in_spans_ge256": 0.6098,
+  "F3_remat_recompute_share_of_wall": null,
+  "remat_recompute_s": null,
+  "wall_s": 5855.9,
+  "pause_s_p10_p50_p90": [
+   14.9,
+   138.5,
+   566.3
+  ],
+  "pause_requests_p50": 364,
+  "F4_share_pause_gt": {
+   "60.0": 0.7032,
+   "360.0": 0.217,
+   "1800.0": 0.0
+  },
+  "replay_prefix_hit_tokens": 6710480,
+  "cold_tokens": 4096,
+  "recomputed_after_miss_tokens": 995584,
+  "pinned_overflow_events": 0,
+  "run": "gemma_4_e4b_it_math500_l5_mcts_k8_hard"
+ },
+ {
+  "pool_tokens": 96768,
+  "pressure_ratio": 2.37,
+  "peak_live_tree_GB": 5.086,
+  "evicted_GB": 32.953,
+  "rematerialised_GB": 7.725,
+  "F1_remat_share_of_evicted": 0.2344,
+  "F2_share_in_spans_ge256": 0.4185,
+  "F3_remat_recompute_share_of_wall": null,
+  "remat_recompute_s": null,
+  "wall_s": 5855.9,
+  "pause_s_p10_p50_p90": [
+   28.8,
+   178.1,
+   569.2
+  ],
+  "pause_requests_p50": 474,
+  "F4_share_pause_gt": {
+   "60.0": 0.7924,
+   "360.0": 0.2508,
+   "1800.0": 0.0
+  },
+  "replay_prefix_hit_tokens": 7350384,
+  "cold_tokens": 4096,
+  "recomputed_after_miss_tokens": 355680,
+  "pinned_overflow_events": 0,
+  "run": "gemma_4_e4b_it_math500_l5_mcts_k8_hard"
+ },
+ {
+  "pool_tokens": "unbounded",
+  "pressure_ratio": null,
+  "peak_live_tree_GB": 5.086,
+  "evicted_GB": 0.0,
+  "rematerialised_GB": 0.0,
+  "F1_remat_share_of_evicted": null,
+  "F2_share_in_spans_ge256": null,
+  "F3_remat_recompute_share_of_wall": null,
+  "remat_recompute_s": null,
+  "wall_s": 5855.9,
+  "pause_s_p10_p50_p90": [],
+  "pause_requests_p50": null,
+  "F4_share_pause_gt": {
+   "60.0": null,
+   "360.0": null,
+   "1800.0": null
+  },
+  "replay_prefix_hit_tokens": 7701968,
+  "cold_tokens": 4096,
+  "recomputed_after_miss_tokens": 4096,
+  "pinned_overflow_events": 0,
+  "run": "gemma_4_e4b_it_math500_l5_mcts_k8_hard"
+ },
+ {
+  "pool_tokens": 18720,
+  "pressure_ratio": 8.52,
+  "peak_live_tree_GB": 3.538,
+  "evicted_GB": 15.249,
+  "rematerialised_GB": 1.625,
+  "F1_remat_share_of_evicted": 0.1066,
+  "F2_share_in_spans_ge256": 0.2961,
+  "F3_remat_recompute_share_of_wall": null,
+  "remat_recompute_s": null,
+  "wall_s": 3218.5,
+  "pause_s_p10_p50_p90": [
+   1.2,
+   50.4,
+   268.3
+  ],
+  "pause_requests_p50": 180,
+  "F4_share_pause_gt": {
+   "60.0": 0.4617,
+   "360.0": 0.057,
+   "1800.0": 0.0
+  },
+  "replay_prefix_hit_tokens": 11666192,
+  "cold_tokens": 4096,
+  "recomputed_after_miss_tokens": 79168,
+  "pinned_overflow_events": 0,
+  "run": "gemma_4_e4b_it_math500_l5_bfs_k8_hard"
+ },
+ {
+  "pool_tokens": 96768,
+  "pressure_ratio": 1.65,
+  "peak_live_tree_GB": 3.538,
+  "evicted_GB": 11.955,
+  "rematerialised_GB": 0.104,
+  "F1_remat_share_of_evicted": 0.0087,
+  "F2_share_in_spans_ge256": 0.0,
+  "F3_remat_recompute_share_of_wall": null,
+  "remat_recompute_s": null,
+  "wall_s": 3218.5,
+  "pause_s_p10_p50_p90": [
+   21.1,
+   92.5,
+   367.9
+  ],
+  "pause_requests_p50": 280.0,
+  "F4_share_pause_gt": {
+   "60.0": 0.7055,
+   "360.0": 0.113,
+   "1800.0": 0.0
+  },
+  "replay_prefix_hit_tokens": 11736592,
+  "cold_tokens": 4096,
+  "recomputed_after_miss_tokens": 8768,
+  "pinned_overflow_events": 0,
+  "run": "gemma_4_e4b_it_math500_l5_bfs_k8_hard"
+ },
+ {
+  "pool_tokens": "unbounded",
+  "pressure_ratio": null,
+  "peak_live_tree_GB": 3.538,
+  "evicted_GB": 0.0,
+  "rematerialised_GB": 0.0,
+  "F1_remat_share_of_evicted": null,
+  "F2_share_in_spans_ge256": null,
+  "F3_remat_recompute_share_of_wall": null,
+  "remat_recompute_s": null,
+  "wall_s": 3218.5,
+  "pause_s_p10_p50_p90": [],
+  "pause_requests_p50": null,
+  "F4_share_pause_gt": {
+   "60.0": null,
+   "360.0": null,
+   "1800.0": null
+  },
+  "replay_prefix_hit_tokens": 11741264,
+  "cold_tokens": 4096,
+  "recomputed_after_miss_tokens": 4096,
+  "pinned_overflow_events": 0,
+  "run": "gemma_4_e4b_it_math500_l5_bfs_k8_hard"
+ }
+]

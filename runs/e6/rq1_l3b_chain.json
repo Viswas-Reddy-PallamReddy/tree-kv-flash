@@ -1,0 +1,106 @@
+[
+ {
+  "pool_tokens": 18720,
+  "pressure_ratio": 7.29,
+  "peak_live_tree_GB": 15.661,
+  "evicted_GB": 146.978,
+  "rematerialised_GB": 64.178,
+  "F1_remat_share_of_evicted": 0.4366,
+  "F2_share_in_spans_ge256": 0.4578,
+  "F3_remat_recompute_share_of_wall": null,
+  "remat_recompute_s": null,
+  "wall_s": 2751.6,
+  "pause_s_p10_p50_p90": [
+   8.2,
+   68.9,
+   284.6
+  ],
+  "pause_requests_p50": 299.0,
+  "F4_share_pause_gt": {
+   "60.0": 0.5434,
+   "360.0": 0.0555,
+   "1800.0": 0.0
+  },
+  "replay_prefix_hit_tokens": 5201792,
+  "cold_tokens": 4320,
+  "recomputed_after_miss_tokens": 566800,
+  "pinned_overflow_events": 0,
+  "run": "llama_3_2_3b_instruct_math500_l5_mcts_k8_hard"
+ },
+ {
+  "pool_tokens": "unbounded",
+  "pressure_ratio": null,
+  "peak_live_tree_GB": 15.661,
+  "evicted_GB": 0.0,
+  "rematerialised_GB": 0.0,
+  "F1_remat_share_of_evicted": null,
+  "F2_share_in_spans_ge256": null,
+  "F3_remat_recompute_share_of_wall": null,
+  "remat_recompute_s": null,
+  "wall_s": 2751.6,
+  "pause_s_p10_p50_p90": [],
+  "pause_requests_p50": null,
+  "F4_share_pause_gt": {
+   "60.0": null,
+   "360.0": null,
+   "1800.0": null
+  },
+  "replay_prefix_hit_tokens": 5764272,
+  "cold_tokens": 4320,
+  "recomputed_after_miss_tokens": 4320,
+  "pinned_overflow_events": 0,
+  "run": "llama_3_2_3b_instruct_math500_l5_mcts_k8_hard"
+ },
+ {
+  "pool_tokens": 18720,
+  "pressure_ratio": 4.53,
+  "peak_live_tree_GB": 9.728,
+  "evicted_GB": 44.988,
+  "rematerialised_GB": 2.76,
+  "F1_remat_share_of_evicted": 0.0614,
+  "F2_share_in_spans_ge256": 0.1363,
+  "F3_remat_recompute_share_of_wall": null,
+  "remat_recompute_s": null,
+  "wall_s": 2134.9,
+  "pause_s_p10_p50_p90": [
+   4.5,
+   48.0,
+   200.3
+  ],
+  "pause_requests_p50": 288.0,
+  "F4_share_pause_gt": {
+   "60.0": 0.4076,
+   "360.0": 0.0066,
+   "1800.0": 0.0
+  },
+  "replay_prefix_hit_tokens": 11655472,
+  "cold_tokens": 4320,
+  "recomputed_after_miss_tokens": 28544,
+  "pinned_overflow_events": 0,
+  "run": "llama_3_2_3b_instruct_math500_l5_bfs_k8_hard"
+ },
+ {
+  "pool_tokens": "unbounded",
+  "pressure_ratio": null,
+  "peak_live_tree_GB": 9.728,
+  "evicted_GB": 0.0,
+  "rematerialised_GB": 0.0,
+  "F1_remat_share_of_evicted": null,
+  "F2_share_in_spans_ge256": null,
+  "F3_remat_recompute_share_of_wall": null,
+  "remat_recompute_s": null,
+  "wall_s": 2134.9,
+  "pause_s_p10_p50_p90": [],
+  "pause_requests_p50": null,
+  "F4_share_pause_gt": {
+   "60.0": null,
+   "360.0": null,
+   "1800.0": null
+  },
+  "replay_prefix_hit_tokens": 11679696,
+  "cold_tokens": 4320,
+  "recomputed_after_miss_tokens": 4320,
+  "pinned_overflow_events": 0,
+  "run": "llama_3_2_3b_instruct_math500_l5_bfs_k8_hard"
+ }
+]

@@ -1,0 +1,82 @@
+[
+ {
+  "pool_tokens": 18720,
+  "pressure_ratio": 21.84,
+  "peak_live_tree_GB": 137.331,
+  "evicted_GB": 986.287,
+  "rematerialised_GB": 440.653,
+  "F1_remat_share_of_evicted": 0.4468,
+  "F2_share_in_spans_ge256": 0.8174,
+  "F3_remat_recompute_share_of_wall": null,
+  "remat_recompute_s": null,
+  "wall_s": 41411.8,
+  "pause_s_p10_p50_p90": [
+   51.9,
+   412.2,
+   1731.5
+  ],
+  "pause_requests_p50": 349.0,
+  "F4_share_pause_gt": {
+   "60.0": 0.8829,
+   "360.0": 0.5389,
+   "1800.0": 0.0925
+  },
+  "replay_prefix_hit_tokens": 7064160,
+  "cold_tokens": 4176,
+  "recomputed_after_miss_tokens": 1319472,
+  "pinned_overflow_events": 0,
+  "run": "gemma_4_12b_it_math500_l5_mcts_k8_hard"
+ },
+ {
+  "pool_tokens": 28000,
+  "pressure_ratio": 14.6,
+  "peak_live_tree_GB": 137.331,
+  "evicted_GB": 941.232,
+  "rematerialised_GB": 399.134,
+  "F1_remat_share_of_evicted": 0.4241,
+  "F2_share_in_spans_ge256": 0.8046,
+  "F3_remat_recompute_share_of_wall": null,
+  "remat_recompute_s": null,
+  "wall_s": 41411.8,
+  "pause_s_p10_p50_p90": [
+   52.3,
+   436.3,
+   1769.5
+  ],
+  "pause_requests_p50": 369.0,
+  "F4_share_pause_gt": {
+   "60.0": 0.8871,
+   "360.0": 0.5526,
+   "1800.0": 0.0954
+  },
+  "replay_prefix_hit_tokens": 7186592,
+  "cold_tokens": 4176,
+  "recomputed_after_miss_tokens": 1197040,
+  "pinned_overflow_events": 0,
+  "run": "gemma_4_12b_it_math500_l5_mcts_k8_hard"
+ },
+ {
+  "pool_tokens": "unbounded",
+  "pressure_ratio": null,
+  "peak_live_tree_GB": 137.331,
+  "evicted_GB": 0.0,
+  "rematerialised_GB": 0.0,
+  "F1_remat_share_of_evicted": null,
+  "F2_share_in_spans_ge256": null,
+  "F3_remat_recompute_share_of_wall": null,
+  "remat_recompute_s": null,
+  "wall_s": 41411.8,
+  "pause_s_p10_p50_p90": [],
+  "pause_requests_p50": null,
+  "F4_share_pause_gt": {
+   "60.0": null,
+   "360.0": null,
+   "1800.0": null
+  },
+  "replay_prefix_hit_tokens": 8379456,
+  "cold_tokens": 4176,
+  "recomputed_after_miss_tokens": 4176,
+  "pinned_overflow_events": 0,
+  "run": "gemma_4_12b_it_math500_l5_mcts_k8_hard"
+ }
+]

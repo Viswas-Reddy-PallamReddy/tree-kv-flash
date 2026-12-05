@@ -1,0 +1,28 @@
+trained on 661050 rows from the 5 Llama-3B runs (agnostic features only); tested on unseen models
+
+== gemma-E4B MCTS (mcts, 40 trees): overlap first 16 requests 1.5%; threshold 0.38 labels 100% of trees correctly
+   AUC reuse within 8: frozen Llama-3B model 0.916 | trained on this run 0.919; AUC ever reused (frozen) 0.912; 12.1% positive
+   cache C=  512: LRU  8.6%, LFU 18.8%, learned-frozen 20.9%, Belady 22.1%
+   cache C= 1024: LRU 13.4%, LFU 34.5%, learned-frozen 38.9%, Belady 41.4%
+   cache C= 2048: LRU 23.3%, LFU 49.2%, learned-frozen 56.7%, Belady 61.2%
+   SSD admission (C=1024): all 100% written, 0.0% lost; hits>=1  47% written, 30.8% lost; learned p>=0.1  63% written, 2.9% lost; learned p>=0.2  54% written, 6.4% lost; learned p>=0.3  48% written, 11.1% lost; learned p>=0.5  36% written, 25.9% lost; oracle  47% written, 0.0% lost
+== gemma-E4B BFS (bfs, 40 trees): overlap first 16 requests 78.2%; threshold 0.38 labels 95% of trees correctly
+   AUC reuse within 8: frozen Llama-3B model 0.960 | trained on this run 0.952; AUC ever reused (frozen) 0.937; 12.8% positive
+   cache C=  512: LRU 92.2%, LFU 92.3%, learned-frozen 92.5%, Belady 93.0%
+   cache C= 1024: LRU 93.4%, LFU 93.3%, learned-frozen 93.8%, Belady 95.0%
+   cache C= 2048: LRU 95.7%, LFU 95.1%, learned-frozen 96.5%, Belady 98.2%
+   SSD admission (C=1024): all 100% written, 0.0% lost; hits>=1  23% written, 4.2% lost; learned p>=0.1  69% written, 0.7% lost; learned p>=0.2  43% written, 2.0% lost; learned p>=0.3  24% written, 3.6% lost; learned p>=0.5   7% written, 5.5% lost; oracle  23% written, 0.0% lost
+== Llama-8B MCTS (mcts, 40 trees): overlap first 16 requests 5.5%; threshold 0.38 labels 98% of trees correctly
+   AUC reuse within 8: frozen Llama-3B model 0.906 | trained on this run 0.903; AUC ever reused (frozen) 0.895; 12.4% positive
+   cache C=  512: LRU 13.7%, LFU 25.7%, learned-frozen 27.4%, Belady 29.5%
+   cache C= 1024: LRU 21.2%, LFU 42.6%, learned-frozen 46.4%, Belady 50.0%
+   cache C= 2048: LRU 33.9%, LFU 58.5%, learned-frozen 64.7%, Belady 69.6%
+   SSD admission (C=1024): all 100% written, 0.0% lost; hits>=1  48% written, 27.0% lost; learned p>=0.1  69% written, 2.0% lost; learned p>=0.2  60% written, 5.0% lost; learned p>=0.3  54% written, 8.2% lost; learned p>=0.5  43% written, 17.8% lost; oracle  48% written, 0.0% lost
+== Llama-8B BFS (bfs, 40 trees): overlap first 16 requests 80.2%; threshold 0.38 labels 98% of trees correctly
+   AUC reuse within 8: frozen Llama-3B model 0.957 | trained on this run 0.956; AUC ever reused (frozen) 0.920; 12.0% positive
+   cache C=  512: LRU 92.9%, LFU 92.7%, learned-frozen 93.0%, Belady 93.8%
+   cache C= 1024: LRU 94.5%, LFU 93.9%, learned-frozen 94.9%, Belady 96.3%
+   cache C= 2048: LRU 96.9%, LFU 95.7%, learned-frozen 97.4%, Belady 98.6%
+   SSD admission (C=1024): all 100% written, 0.0% lost; hits>=1  25% written, 3.5% lost; learned p>=0.1  70% written, 0.6% lost; learned p>=0.2  45% written, 1.7% lost; learned p>=0.3  24% written, 3.2% lost; learned p>=0.5   5% written, 4.8% lost; oracle  22% written, 0.0% lost
+
+-> ../runs/e6/agnostic_transfer.json

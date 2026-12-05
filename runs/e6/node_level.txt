@@ -1,0 +1,38 @@
+
+######## gate = agn  (15 features)
+gates: 661050 samples from 5 Llama-3B runs; reused within 8: 14%, reused ever: 27%
+   L8B MCTS         C=   4 | AUC soon 0.907 ever 0.895 | hit 78.2% | drop-all recompute   32.1 GB | ever>=0.2: SSD write   37.6 GB, recompute   5.8 GB | oracle admit: SSD write   28.0 GB
+   gemma MCTS       C=   2 | AUC soon 0.918 ever 0.913 | hit 95.0% | drop-all recompute    1.6 GB | ever>=0.2: SSD write    1.3 GB, recompute   1.0 GB | oracle admit: SSD write    1.5 GB
+   gemma-12B MCTS   C=  16 | AUC soon 0.904 ever 0.899 | hit 72.0% | drop-all recompute  163.3 GB | ever>=0.2: SSD write  178.3 GB, recompute  28.2 GB | oracle admit: SSD write  141.9 GB
+   L8B best-first   C=   2 | AUC soon 0.958 ever 0.920 | hit 97.9% | drop-all recompute    7.0 GB | ever>=0.2: SSD write    6.1 GB, recompute   5.6 GB | oracle admit: SSD write    6.1 GB
+   L8B beam         C=   2 | AUC soon 0.969 ever 0.966 | hit 93.6% | drop-all recompute   12.0 GB | ever>=0.2: SSD write    8.5 GB, recompute   3.6 GB | oracle admit: SSD write    8.5 GB
+   L3B MCTS         C=   4 | AUC soon 0.909 ever 0.918 | hit 84.2% | drop-all recompute   18.6 GB | ever>=0.2: SSD write   25.0 GB, recompute   3.1 GB | oracle admit: SSD write   16.8 GB
+
+######## gate = level  (22 features)
+gates: 661050 samples from 5 Llama-3B runs; reused within 8: 14%, reused ever: 27%
+   L8B MCTS         C=   4 | AUC soon 0.906 ever 0.895 | hit 78.2% | drop-all recompute   32.0 GB | ever>=0.2: SSD write   38.8 GB, recompute   5.5 GB | oracle admit: SSD write   28.0 GB
+   gemma MCTS       C=   2 | AUC soon 0.917 ever 0.913 | hit 95.4% | drop-all recompute    1.4 GB | ever>=0.2: SSD write    1.3 GB, recompute   1.0 GB | oracle admit: SSD write    1.4 GB
+   gemma-12B MCTS   C=  16 | AUC soon 0.903 ever 0.898 | hit 72.0% | drop-all recompute  163.6 GB | ever>=0.2: SSD write  184.6 GB, recompute  25.5 GB | oracle admit: SSD write  141.3 GB
+   L8B best-first   C=   2 | AUC soon 0.960 ever 0.924 | hit 98.0% | drop-all recompute    6.7 GB | ever>=0.2: SSD write    5.5 GB, recompute   5.4 GB | oracle admit: SSD write    6.8 GB
+   L8B beam         C=   2 | AUC soon 0.972 ever 0.962 | hit 93.9% | drop-all recompute   11.3 GB | ever>=0.2: SSD write    7.5 GB, recompute   5.6 GB | oracle admit: SSD write    9.6 GB
+   L3B MCTS         C=   4 | AUC soon 0.914 ever 0.921 | hit 84.1% | drop-all recompute   18.7 GB | ever>=0.2: SSD write   24.6 GB, recompute   3.1 GB | oracle admit: SSD write   16.8 GB
+
+######## gate = aware  (18 features)
+gates: 661050 samples from 5 Llama-3B runs; reused within 8: 14%, reused ever: 27%
+   L8B MCTS         C=   4 | AUC soon 0.909 ever 0.903 | hit 79.3% | drop-all recompute   30.5 GB | ever>=0.2: SSD write   36.2 GB, recompute   5.6 GB | oracle admit: SSD write   26.7 GB
+   gemma MCTS       C=   2 | AUC soon 0.920 ever 0.923 | hit 95.4% | drop-all recompute    1.5 GB | ever>=0.2: SSD write    1.5 GB, recompute   0.9 GB | oracle admit: SSD write    1.4 GB
+   gemma-12B MCTS   C=  16 | AUC soon 0.907 ever 0.902 | hit 73.0% | drop-all recompute  157.6 GB | ever>=0.2: SSD write  168.5 GB, recompute  30.5 GB | oracle admit: SSD write  137.2 GB
+   L8B best-first   C=   2 | AUC soon 0.966 ever 0.946 | hit 98.2% | drop-all recompute    6.1 GB | ever>=0.2: SSD write   10.3 GB, recompute   3.3 GB | oracle admit: SSD write    5.3 GB
+   L8B beam         C=   2 | AUC soon 0.970 ever 0.964 | hit 94.4% | drop-all recompute   10.4 GB | ever>=0.2: SSD write    7.0 GB, recompute   2.7 GB | oracle admit: SSD write    7.4 GB
+   L3B MCTS         C=   4 | AUC soon 0.921 ever 0.936 | hit 85.5% | drop-all recompute   17.1 GB | ever>=0.2: SSD write   23.8 GB, recompute   2.0 GB | oracle admit: SSD write   15.6 GB
+
+######## gate = level+aware  (25 features)
+gates: 661050 samples from 5 Llama-3B runs; reused within 8: 14%, reused ever: 27%
+   L8B MCTS         C=   4 | AUC soon 0.911 ever 0.904 | hit 79.0% | drop-all recompute   30.8 GB | ever>=0.2: SSD write   36.5 GB, recompute   5.7 GB | oracle admit: SSD write   27.1 GB
+   gemma MCTS       C=   2 | AUC soon 0.922 ever 0.923 | hit 95.7% | drop-all recompute    1.3 GB | ever>=0.2: SSD write    1.7 GB, recompute   0.9 GB | oracle admit: SSD write    1.3 GB
+   gemma-12B MCTS   C=  16 | AUC soon 0.909 ever 0.901 | hit 72.9% | drop-all recompute  158.0 GB | ever>=0.2: SSD write  173.9 GB, recompute  29.6 GB | oracle admit: SSD write  136.4 GB
+   L8B best-first   C=   2 | AUC soon 0.967 ever 0.946 | hit 98.2% | drop-all recompute    5.9 GB | ever>=0.2: SSD write    8.8 GB, recompute   3.6 GB | oracle admit: SSD write    5.9 GB
+   L8B beam         C=   2 | AUC soon 0.971 ever 0.961 | hit 94.4% | drop-all recompute   10.5 GB | ever>=0.2: SSD write    7.8 GB, recompute   3.8 GB | oracle admit: SSD write    8.9 GB
+   L3B MCTS         C=   4 | AUC soon 0.925 ever 0.940 | hit 85.4% | drop-all recompute   17.2 GB | ever>=0.2: SSD write   23.6 GB, recompute   2.2 GB | oracle admit: SSD write   15.7 GB
+
+-> /mnt/c/Users/Viswas/code/orchastrator/runs/e6/node_level.json

@@ -1,0 +1,172 @@
+training blind P(ever reused): Llama-3B runs -> Llama-8B test; other models -> Llama-3B test
+
+=== L3B hard MCTS | regime A_recompute_cheaper: reload 1.54 GB/s = 74.5 us/token vs recompute 18.2 us/token | rho 1.0% | 30 train / 10 test problems
+--- memory buffer 1 GB shared by 8 trees
+   policy              SSD GB GB/problem life yr* restore % meets recompute s reload s      mu
+   never (drop all)      0.00      0.000      inf     0.45%   yes        3.31     0.00       -
+   write_through        47.08      4.708      1.2     1.86%    NO        0.00    13.73       -
+   buffer_drop           0.00      0.000      inf     0.38%   yes        2.78     0.00       -
+   admission_buffer     37.94      3.794      1.4     1.57%    NO        0.00    11.55       -
+   buffer_hit2          16.26      1.626      3.4     1.09%    NO        1.13     6.93       -
+   blind_static         25.77      2.577      2.1     1.52%    NO        0.10    11.11       -
+   oracle               14.48      1.448      3.8     1.28%    NO        0.00     9.40       -
+   oracle_budget        14.48      1.448      3.8     1.28%    NO        0.00     0.00       -
+   RL: ppo               0.00      0.000      inf     0.45%   yes        3.31     0.00   0.153
+   RL: cacheus           0.00      0.000      inf     0.38%   yes        2.78     0.00   0.153
+   RL: bandit            0.00      0.000      inf     0.36%   yes        2.69     0.00   0.001
+--- memory buffer 4 GB shared by 8 trees
+   policy              SSD GB GB/problem life yr* restore % meets recompute s reload s      mu
+   never (drop all)      0.00      0.000      inf     0.45%   yes        3.31     0.00       -
+   write_through        47.08      4.708      1.2     1.86%    NO        0.00    13.73       -
+   buffer_drop           0.00      0.000      inf     0.24%   yes        1.78     0.00       -
+   admission_buffer     28.64      2.864      1.9     1.00%    NO        0.00     7.37       -
+   buffer_hit2          10.07      1.007      5.4     0.62%   yes        0.90     3.68       -
+   blind_static         18.50      1.850      3.0     0.96%   yes        0.09     6.98       -
+   oracle                4.98      0.498     11.0     0.44%   yes        0.00     3.23       -
+   oracle_budget         0.00      0.000      inf     0.11%   yes        0.00     0.00       -
+   RL: ppo               0.00      0.000      inf     0.45%   yes        3.31     0.00  0.0305
+   RL: cacheus           0.00      0.000      inf     0.24%   yes        1.78     0.00  0.0305
+   RL: bandit            0.00      0.000      inf     0.21%   yes        1.56     0.00   0.001
+
+=== L3B hard MCTS | regime X_crossover: reload 6.3 GB/s = 18.2 us/token vs recompute 18.2 us/token | rho 1.0% | 30 train / 10 test problems
+--- memory buffer 1 GB shared by 8 trees
+   policy              SSD GB GB/problem life yr* restore % meets recompute s reload s      mu
+   never (drop all)      0.00      0.000      inf     0.45%   yes        3.31     0.00       -
+   write_through        47.08      4.708      1.2     0.46%   yes        0.00     3.36       -
+   buffer_drop           0.00      0.000      inf     0.38%   yes        2.78     0.00       -
+   admission_buffer     37.94      3.794      1.4     0.38%   yes        0.00     2.82       -
+   buffer_hit2          16.26      1.626      3.4     0.38%   yes        1.13     1.69       -
+   blind_static         25.77      2.577      2.1     0.38%   yes        0.10     2.72       -
+   oracle               14.48      1.448      3.8     0.31%   yes        0.00     2.30       -
+   oracle_budget         0.00      0.000      inf     0.31%   yes        0.00     0.00       -
+   RL: ppo               0.00      0.000      inf     0.41%   yes        3.05     0.00  0.0155
+   RL: cacheus           0.00      0.000      inf     0.38%   yes        2.78     0.00  0.0155
+   RL: bandit            0.00      0.000      inf     0.36%   yes        2.69     0.00   0.001
+--- memory buffer 4 GB shared by 8 trees
+   policy              SSD GB GB/problem life yr* restore % meets recompute s reload s      mu
+   never (drop all)      0.00      0.000      inf     0.45%   yes        3.31     0.00       -
+   write_through        47.08      4.708      1.2     0.46%   yes        0.00     3.36       -
+   buffer_drop           0.00      0.000      inf     0.24%   yes        1.78     0.00       -
+   admission_buffer     28.64      2.864      1.9     0.24%   yes        0.00     1.80       -
+   buffer_hit2          10.07      1.007      5.4     0.24%   yes        0.90     0.90       -
+   blind_static         18.50      1.850      3.0     0.24%   yes        0.09     1.71       -
+   oracle                4.98      0.498     11.0     0.11%   yes        0.00     0.79       -
+   oracle_budget         0.00      0.000      inf     0.11%   yes        0.00     0.00       -
+   RL: ppo               0.00      0.000      inf     0.45%   yes        3.29     0.00  0.0137
+   RL: cacheus           0.00      0.000      inf     0.24%   yes        1.78     0.00  0.0137
+   RL: bandit            0.00      0.000      inf     0.21%   yes        1.56     0.00   0.001
+
+=== L3B hard MCTS | regime B_reload_cheaper: reload 25.0 GB/s = 4.6 us/token vs recompute 18.2 us/token | rho 1.0% | 30 train / 10 test problems
+--- memory buffer 1 GB shared by 8 trees
+   policy              SSD GB GB/problem life yr* restore % meets recompute s reload s      mu
+   never (drop all)      0.00      0.000      inf     0.45%   yes        3.31     0.00       -
+   write_through        47.08      4.708      1.2     0.11%   yes        0.00     0.85       -
+   buffer_drop           0.00      0.000      inf     0.38%   yes        2.78     0.00       -
+   admission_buffer     37.94      3.794      1.4     0.10%   yes        0.00     0.71       -
+   buffer_hit2          16.26      1.626      3.4     0.21%   yes        1.13     0.43       -
+   blind_static         25.77      2.577      2.1     0.11%   yes        0.10     0.68       -
+   oracle               14.48      1.448      3.8     0.08%   yes        0.00     0.58       -
+   oracle_budget         0.00      0.000      inf     0.31%   yes        0.00     0.00       -
+   RL: ppo               0.00      0.000      inf     0.45%   yes        3.31     0.00  0.0148
+   RL: cacheus           0.00      0.000      inf     0.38%   yes        2.78     0.00  0.0148
+   RL: bandit            0.00      0.000      inf     0.36%   yes        2.69     0.00   0.001
+--- memory buffer 4 GB shared by 8 trees
+   policy              SSD GB GB/problem life yr* restore % meets recompute s reload s      mu
+   never (drop all)      0.00      0.000      inf     0.45%   yes        3.31     0.00       -
+   write_through        47.08      4.708      1.2     0.11%   yes        0.00     0.85       -
+   buffer_drop           0.00      0.000      inf     0.24%   yes        1.78     0.00       -
+   admission_buffer     28.64      2.864      1.9     0.06%   yes        0.00     0.45       -
+   buffer_hit2          10.07      1.007      5.4     0.15%   yes        0.90     0.23       -
+   blind_static         18.50      1.850      3.0     0.07%   yes        0.09     0.43       -
+   oracle                4.98      0.498     11.0     0.03%   yes        0.00     0.20       -
+   oracle_budget         0.00      0.000      inf     0.11%   yes        0.00     0.00       -
+   RL: ppo               1.55      0.155     35.3     0.44%   yes        3.21     0.00 0.00762
+   RL: cacheus           0.00      0.000      inf     0.24%   yes        1.78     0.00 0.00762
+   RL: bandit            0.00      0.000      inf     0.21%   yes        1.56     0.00   0.001
+
+=== Llama-8B MCTS | regime A_recompute_cheaper: reload 1.54 GB/s = 85.1 us/token vs recompute 18.2 us/token | rho 1.0% | 30 train / 10 test problems
+--- memory buffer 1 GB shared by 8 trees
+   policy              SSD GB GB/problem life yr* restore % meets recompute s reload s      mu
+   never (drop all)      0.00      0.000      inf     0.23%   yes        3.34     0.00       -
+   write_through        56.97      5.697      1.0     1.07%    NO        0.00    15.77       -
+   buffer_drop           0.00      0.000      inf     0.19%   yes        2.84     0.00       -
+   admission_buffer     47.63      4.763      1.2     0.91%   yes        0.00    13.42       -
+   buffer_hit2          19.11      1.911      2.9     0.62%   yes        1.17     7.93       -
+   blind_static         28.43      2.843      1.9     0.89%   yes        0.09    12.97       -
+   oracle               17.48      1.748      3.1     0.77%   yes        0.00    11.35       -
+   oracle_budget         4.08      0.408     13.4     0.31%   yes        0.00     0.00       -
+   RL: ppo              56.67      5.667      1.0     1.06%    NO        0.04    15.57  0.0797
+   RL: cacheus           0.00      0.000      inf     0.19%   yes        2.84     0.00  0.0797
+   RL: bandit            0.00      0.000      inf     0.19%   yes        2.80     0.00   0.001
+--- memory buffer 4 GB shared by 8 trees
+   policy              SSD GB GB/problem life yr* restore % meets recompute s reload s      mu
+   never (drop all)      0.00      0.000      inf     0.23%   yes        3.34     0.00       -
+   write_through        56.97      5.697      1.0     1.07%    NO        0.00    15.77       -
+   buffer_drop           0.00      0.000      inf     0.14%   yes        2.00     0.00       -
+   admission_buffer     38.60      3.860      1.4     0.64%   yes        0.00     9.45       -
+   buffer_hit2          13.21      1.321      4.1     0.39%   yes        0.99     4.82       -
+   blind_static         21.59      2.159      2.5     0.62%   yes        0.08     9.05       -
+   oracle                8.30      0.830      6.6     0.37%   yes        0.00     5.39       -
+   oracle_budget         0.00      0.000      inf     0.08%   yes        0.00     0.00       -
+   RL: ppo               0.00      0.000      inf     0.23%   yes        3.34     0.00  0.0191
+   RL: cacheus           0.00      0.000      inf     0.14%   yes        2.00     0.00  0.0191
+   RL: bandit            0.00      0.000      inf     0.13%   yes        1.85     0.00   0.001
+
+=== Llama-8B MCTS | regime X_crossover: reload 6.3 GB/s = 20.8 us/token vs recompute 18.2 us/token | rho 1.0% | 30 train / 10 test problems
+--- memory buffer 1 GB shared by 8 trees
+   policy              SSD GB GB/problem life yr* restore % meets recompute s reload s      mu
+   never (drop all)      0.00      0.000      inf     0.23%   yes        3.34     0.00       -
+   write_through        56.97      5.697      1.0     0.26%   yes        0.00     3.86       -
+   buffer_drop           0.00      0.000      inf     0.19%   yes        2.84     0.00       -
+   admission_buffer     47.63      4.763      1.2     0.22%   yes        0.00     3.28       -
+   buffer_hit2          19.11      1.911      2.9     0.21%   yes        1.17     1.94       -
+   blind_static         28.43      2.843      1.9     0.22%   yes        0.09     3.17       -
+   oracle               17.48      1.748      3.1     0.19%   yes        0.00     2.77       -
+   oracle_budget         0.00      0.000      inf     0.16%   yes        0.00     0.00       -
+   RL: ppo               0.00      0.000      inf     0.19%   yes        2.84     0.00 0.00903
+   RL: cacheus           0.00      0.000      inf     0.19%   yes        2.84     0.00 0.00903
+   RL: bandit            0.00      0.000      inf     0.19%   yes        2.80     0.00   0.001
+--- memory buffer 4 GB shared by 8 trees
+   policy              SSD GB GB/problem life yr* restore % meets recompute s reload s      mu
+   never (drop all)      0.00      0.000      inf     0.23%   yes        3.34     0.00       -
+   write_through        56.97      5.697      1.0     0.26%   yes        0.00     3.86       -
+   buffer_drop           0.00      0.000      inf     0.14%   yes        2.00     0.00       -
+   admission_buffer     38.60      3.860      1.4     0.16%   yes        0.00     2.31       -
+   buffer_hit2          13.21      1.321      4.1     0.15%   yes        0.99     1.18       -
+   blind_static         21.59      2.159      2.5     0.16%   yes        0.08     2.21       -
+   oracle                8.30      0.830      6.6     0.09%   yes        0.00     1.32       -
+   oracle_budget         0.00      0.000      inf     0.08%   yes        0.00     0.00       -
+   RL: ppo               0.00      0.000      inf     0.23%   yes        3.34     0.00 0.00846
+   RL: cacheus           0.00      0.000      inf     0.14%   yes        2.00     0.00 0.00846
+   RL: bandit            0.00      0.000      inf     0.13%   yes        1.85     0.00   0.001
+
+=== Llama-8B MCTS | regime B_reload_cheaper: reload 25.0 GB/s = 5.2 us/token vs recompute 18.2 us/token | rho 1.0% | 30 train / 10 test problems
+--- memory buffer 1 GB shared by 8 trees
+   policy              SSD GB GB/problem life yr* restore % meets recompute s reload s      mu
+   never (drop all)      0.00      0.000      inf     0.23%   yes        3.34     0.00       -
+   write_through        56.97      5.697      1.0     0.07%   yes        0.00     0.97       -
+   buffer_drop           0.00      0.000      inf     0.19%   yes        2.84     0.00       -
+   admission_buffer     47.63      4.763      1.2     0.06%   yes        0.00     0.83       -
+   buffer_hit2          19.11      1.911      2.9     0.11%   yes        1.17     0.49       -
+   blind_static         28.43      2.843      1.9     0.06%   yes        0.09     0.80       -
+   oracle               17.48      1.748      3.1     0.05%   yes        0.00     0.70       -
+   oracle_budget         0.00      0.000      inf     0.16%   yes        0.00     0.00       -
+   RL: ppo               0.11      0.011    502.5     0.19%   yes        2.84     0.00 0.00564
+   RL: cacheus           0.00      0.000      inf     0.19%   yes        2.84     0.00 0.00564
+   RL: bandit            0.00      0.000      inf     0.19%   yes        2.80     0.00   0.001
+--- memory buffer 4 GB shared by 8 trees
+   policy              SSD GB GB/problem life yr* restore % meets recompute s reload s      mu
+   never (drop all)      0.00      0.000      inf     0.23%   yes        3.34     0.00       -
+   write_through        56.97      5.697      1.0     0.07%   yes        0.00     0.97       -
+   buffer_drop           0.00      0.000      inf     0.14%   yes        2.00     0.00       -
+   admission_buffer     38.60      3.860      1.4     0.04%   yes        0.00     0.58       -
+   buffer_hit2          13.21      1.321      4.1     0.09%   yes        0.99     0.30       -
+   blind_static         21.59      2.159      2.5     0.04%   yes        0.08     0.56       -
+   oracle                8.30      0.830      6.6     0.02%   yes        0.00     0.33       -
+   oracle_budget         0.00      0.000      inf     0.08%   yes        0.00     0.00       -
+   RL: ppo               0.00      0.000      inf     0.18%   yes        2.71     0.00 0.00528
+   RL: cacheus           0.00      0.000      inf     0.14%   yes        2.00     0.00 0.00528
+   RL: bandit            0.00      0.000      inf     0.13%   yes        1.85     0.00   0.001
+
+-> /mnt/c/Users/Viswas/code/orchastrator/runs/e6/rl_regimes.json
+* lifetime with the endurance workbook's defaults: 4 TB, 1,500 P/E, WAF 3, 1,000 problems/day

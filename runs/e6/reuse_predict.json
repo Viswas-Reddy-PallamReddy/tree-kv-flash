@@ -1,0 +1,618 @@
+{
+ "W1 MCTS": {
+  "leaf_node_share": 0.6698767334360555,
+  "leaf_token_share": 0.6429794240478034,
+  "evicted_spans": 11788,
+  "dead_byte_share": 0.6733014488676325,
+  "single_auc": {
+   "depth_tokens": 0.6718813351643712,
+   "tokens": 0.5021840585464343,
+   "idle_age_s": 0.5141040991791926,
+   "hit_count": 0.5938902773846924,
+   "N": 0.5889640895517387,
+   "W": 0.5858303768998676,
+   "value": 0.5450262849058456,
+   "Q": 0.5347224691304717,
+   "closed": 0.5260597030331877,
+   "open_value_rank": 0.5880707108495065,
+   "n_open": 0.6169938983396184,
+   "rank_frac": 0.5353342796619078
+  },
+  "auc_logreg": 0.7319017977206929,
+  "auc_gbdt": 0.7528360846689711,
+  "placement": {
+   "keep_alive FIFO": {
+    "1": {
+     "ssd_GB": 19.20820104,
+     "read_GB": 6.2302324,
+     "lost_GB": 0.0,
+     "lost_share": 0.0
+    },
+    "4": {
+     "ssd_GB": 0.55420624,
+     "read_GB": 0.1743364,
+     "lost_GB": 0.0,
+     "lost_share": 0.0
+    }
+   },
+   "keep_alive, prio p": {
+    "1": {
+     "ssd_GB": 18.1034588,
+     "read_GB": 4.3308832,
+     "lost_GB": 0.0,
+     "lost_share": 0.0
+    },
+    "4": {
+     "ssd_GB": 0.54870088,
+     "read_GB": 0.04037264,
+     "lost_GB": 0.0,
+     "lost_share": 0.0
+    }
+   },
+   "keep_alive, prio p/pause": {
+    "1": {
+     "ssd_GB": 16.5436068,
+     "read_GB": 3.85742224,
+     "lost_GB": 0.0,
+     "lost_share": 0.0
+    },
+    "4": {
+     "ssd_GB": 0.55604136,
+     "read_GB": 0.04771312,
+     "lost_GB": 0.0,
+     "lost_share": 0.0
+    }
+   },
+   "drop p<0.001 (recall 99.9%), prio p/pause": {
+    "1": {
+     "ssd_GB": 16.5344312,
+     "read_GB": 3.85742224,
+     "lost_GB": 0.01101072,
+     "lost_share": 0.0006571741511500548
+    },
+    "4": {
+     "ssd_GB": 0.54686576,
+     "read_GB": 0.04771312,
+     "lost_GB": 0.01101072,
+     "lost_share": 0.0006571741511500548
+    }
+   },
+   "drop p<0.005 (recall 99.0%), prio p/pause": {
+    "1": {
+     "ssd_GB": 15.86094216,
+     "read_GB": 3.77667696,
+     "lost_GB": 0.16149056,
+     "lost_share": 0.00963855421686747
+    },
+    "4": {
+     "ssd_GB": 0.25141144,
+     "read_GB": 0.0367024,
+     "lost_GB": 0.16149056,
+     "lost_share": 0.00963855421686747
+    }
+   },
+   "drop p<0.031 (recall 95.0%), prio p/pause": {
+    "1": {
+     "ssd_GB": 12.48065112,
+     "read_GB": 3.29954576,
+     "lost_GB": 0.82213376,
+     "lost_share": 0.04906900328587076
+    },
+    "4": {
+     "ssd_GB": 0.0,
+     "read_GB": 0.0,
+     "lost_GB": 0.82213376,
+     "lost_share": 0.04906900328587076
+    }
+   },
+   "oracle (keep returners, soonest first)": {
+    "1": {
+     "ssd_GB": 0.60191936,
+     "read_GB": 0.60191936,
+     "lost_GB": 0.0,
+     "lost_share": 0.0
+    },
+    "4": {
+     "ssd_GB": 0.0,
+     "read_GB": 0.0,
+     "lost_GB": 0.0,
+     "lost_share": 0.0
+    }
+   }
+  }
+ },
+ "W1 BFS": {
+  "leaf_node_share": 0.6717838501688671,
+  "leaf_token_share": 0.6527109329397901,
+  "evicted_spans": 4572,
+  "dead_byte_share": 0.9686251468860164,
+  "single_auc": {
+   "depth_tokens": 0.5290229230930705,
+   "tokens": 0.6226165794515923,
+   "idle_age_s": 0.614357159701047,
+   "hit_count": 0.5834022829948552,
+   "N": 0.5742159616989742,
+   "W": 0.5753330143701545,
+   "value": 0.7346805665549386,
+   "Q": 0.6657926984693857,
+   "closed": 0.5430061870678151,
+   "open_value_rank": 0.6657297691242734,
+   "n_open": 0.6728132961300497,
+   "rank_frac": 0.8483473209137613
+  },
+  "auc_logreg": 0.8666792979720395,
+  "auc_gbdt": 0.723218111292705,
+  "placement": {
+   "keep_alive FIFO": {
+    "1": {
+     "ssd_GB": 1.8993492,
+     "read_GB": 0.01101072,
+     "lost_GB": 0.0,
+     "lost_share": 0.0
+    },
+    "4": {
+     "ssd_GB": 0.0,
+     "read_GB": 0.0,
+     "lost_GB": 0.0,
+     "lost_share": 0.0
+    }
+   },
+   "keep_alive, prio p": {
+    "1": {
+     "ssd_GB": 1.87365752,
+     "read_GB": 0.03486728,
+     "lost_GB": 0.0,
+     "lost_share": 0.0
+    },
+    "4": {
+     "ssd_GB": 0.0,
+     "read_GB": 0.0,
+     "lost_GB": 0.0,
+     "lost_share": 0.0
+    }
+   },
+   "keep_alive, prio p/pause": {
+    "1": {
+     "ssd_GB": 1.91035992,
+     "read_GB": 0.04037264,
+     "lost_GB": 0.0,
+     "lost_share": 0.0
+    },
+    "4": {
+     "ssd_GB": 0.0,
+     "read_GB": 0.0,
+     "lost_GB": 0.0,
+     "lost_share": 0.0
+    }
+   },
+   "drop p<0.000 (recall 99.9%), prio p/pause": {
+    "1": {
+     "ssd_GB": 1.87365752,
+     "read_GB": 0.04037264,
+     "lost_GB": 0.0,
+     "lost_share": 0.0
+    },
+    "4": {
+     "ssd_GB": 0.0,
+     "read_GB": 0.0,
+     "lost_GB": 0.0,
+     "lost_share": 0.0
+    }
+   },
+   "drop p<0.000 (recall 99.0%), prio p/pause": {
+    "1": {
+     "ssd_GB": 1.87365752,
+     "read_GB": 0.04037264,
+     "lost_GB": 0.00367024,
+     "lost_share": 0.007633587786259542
+    },
+    "4": {
+     "ssd_GB": 0.0,
+     "read_GB": 0.0,
+     "lost_GB": 0.00367024,
+     "lost_share": 0.007633587786259542
+    }
+   },
+   "drop p<0.000 (recall 95.0%), prio p/pause": {
+    "1": {
+     "ssd_GB": 1.82410928,
+     "read_GB": 0.04037264,
+     "lost_GB": 0.02018632,
+     "lost_share": 0.04198473282442748
+    },
+    "4": {
+     "ssd_GB": 0.0,
+     "read_GB": 0.0,
+     "lost_GB": 0.02018632,
+     "lost_share": 0.04198473282442748
+    }
+   },
+   "oracle (keep returners, soonest first)": {
+    "1": {
+     "ssd_GB": 0.0,
+     "read_GB": 0.0,
+     "lost_GB": 0.0,
+     "lost_share": 0.0
+    },
+    "4": {
+     "ssd_GB": 0.0,
+     "read_GB": 0.0,
+     "lost_GB": 0.0,
+     "lost_share": 0.0
+    }
+   }
+  }
+ },
+ "hard MCTS": {
+  "leaf_node_share": 0.6678845451223968,
+  "leaf_token_share": 0.6507150495731453,
+  "evicted_spans": 29302,
+  "dead_byte_share": 0.5579084053338661,
+  "single_auc": {
+   "depth_tokens": 0.7322426695840891,
+   "tokens": 0.5081618190526491,
+   "idle_age_s": 0.5118531787313578,
+   "hit_count": 0.659246182640356,
+   "N": 0.6532659159249248,
+   "W": 0.6518663602515924,
+   "value": 0.5294210647153079,
+   "Q": 0.510591939327279,
+   "closed": 0.5261958461594222,
+   "open_value_rank": 0.5896332106620642,
+   "n_open": 0.5936690359359572,
+   "rank_frac": 0.5760580566347253
+  },
+  "auc_logreg": 0.75393438744404,
+  "auc_gbdt": 0.724041608251576,
+  "placement": {
+   "keep_alive FIFO": {
+    "1": {
+     "ssd_GB": 110.74582176,
+     "read_GB": 50.8236484,
+     "lost_GB": 0.0,
+     "lost_share": 0.0
+    },
+    "4": {
+     "ssd_GB": 65.86979728,
+     "read_GB": 24.65300208,
+     "lost_GB": 0.0,
+     "lost_share": 0.0
+    }
+   },
+   "keep_alive, prio p": {
+    "1": {
+     "ssd_GB": 101.6839992,
+     "read_GB": 42.41512856,
+     "lost_GB": 0.0,
+     "lost_share": 0.0
+    },
+    "4": {
+     "ssd_GB": 59.70746432,
+     "read_GB": 19.05221584,
+     "lost_GB": 0.0,
+     "lost_share": 0.0
+    }
+   },
+   "keep_alive, prio p/pause": {
+    "1": {
+     "ssd_GB": 93.98200056,
+     "read_GB": 36.4638344,
+     "lost_GB": 0.0,
+     "lost_share": 0.0
+    },
+    "4": {
+     "ssd_GB": 52.346798,
+     "read_GB": 14.82593448,
+     "lost_GB": 0.0,
+     "lost_share": 0.0
+    }
+   },
+   "drop p<0.003 (recall 99.9%), prio p/pause": {
+    "1": {
+     "ssd_GB": 93.71407304,
+     "read_GB": 36.4087808,
+     "lost_GB": 0.0550536,
+     "lost_share": 0.0008581481163648846
+    },
+    "4": {
+     "ssd_GB": 52.14676992,
+     "read_GB": 14.78005648,
+     "lost_GB": 0.0550536,
+     "lost_share": 0.0008581481163648846
+    }
+   },
+   "drop p<0.020 (recall 99.0%), prio p/pause": {
+    "1": {
+     "ssd_GB": 89.96308776,
+     "read_GB": 35.90228768,
+     "lost_GB": 0.61660032,
+     "lost_share": 0.009611258903286707
+    },
+    "4": {
+     "ssd_GB": 48.99586888,
+     "read_GB": 14.32861696,
+     "lost_GB": 0.61660032,
+     "lost_share": 0.009611258903286707
+    }
+   },
+   "drop p<0.057 (recall 95.0%), prio p/pause": {
+    "1": {
+     "ssd_GB": 78.15409056,
+     "read_GB": 33.37532744,
+     "lost_GB": 3.19677904,
+     "lost_share": 0.04982980062358763
+    },
+    "4": {
+     "ssd_GB": 38.08057512,
+     "read_GB": 12.10445152,
+     "lost_GB": 3.19677904,
+     "lost_share": 0.04982980062358763
+    }
+   },
+   "oracle (keep returners, soonest first)": {
+    "1": {
+     "ssd_GB": 20.11842056,
+     "read_GB": 20.11842056,
+     "lost_GB": 0.0,
+     "lost_share": 0.0
+    },
+    "4": {
+     "ssd_GB": 0.550536,
+     "read_GB": 0.550536,
+     "lost_GB": 0.0,
+     "lost_share": 0.0
+    }
+   }
+  }
+ },
+ "hard MCTS 2GiB run": {
+  "leaf_node_share": 0.6679799074165271,
+  "leaf_token_share": 0.645664700947342,
+  "evicted_spans": 27747,
+  "dead_byte_share": 0.5537846621259852,
+  "single_auc": {
+   "depth_tokens": 0.7083685769555029,
+   "tokens": 0.5081577210050834,
+   "idle_age_s": 0.5093310400179796,
+   "hit_count": 0.6600433509446351,
+   "N": 0.6544626567184051,
+   "W": 0.6524399288596026,
+   "value": 0.536947804064748,
+   "Q": 0.5049393702910284,
+   "closed": 0.5333125557117645,
+   "open_value_rank": 0.5836005016544986,
+   "n_open": 0.5970002448854976,
+   "rank_frac": 0.5786582467591258
+  },
+  "auc_logreg": 0.7392864100595424,
+  "auc_gbdt": 0.737438354013076,
+  "placement": {
+   "keep_alive FIFO": {
+    "1": {
+     "ssd_GB": 113.18469624,
+     "read_GB": 52.73951368,
+     "lost_GB": 0.0,
+     "lost_share": 0.0
+    },
+    "4": {
+     "ssd_GB": 73.79384544,
+     "read_GB": 28.62420176,
+     "lost_GB": 0.0,
+     "lost_share": 0.0
+    }
+   },
+   "keep_alive, prio p": {
+    "1": {
+     "ssd_GB": 104.097182,
+     "read_GB": 42.76563648,
+     "lost_GB": 0.0,
+     "lost_share": 0.0
+    },
+    "4": {
+     "ssd_GB": 66.56163752,
+     "read_GB": 21.4158504,
+     "lost_GB": 0.0,
+     "lost_share": 0.0
+    }
+   },
+   "keep_alive, prio p/pause": {
+    "1": {
+     "ssd_GB": 95.16565296,
+     "read_GB": 36.22710392,
+     "lost_GB": 0.0,
+     "lost_share": 0.0
+    },
+    "4": {
+     "ssd_GB": 58.93304368,
+     "read_GB": 16.51424488,
+     "lost_GB": 0.0,
+     "lost_share": 0.0
+    }
+   },
+   "drop p<0.002 (recall 99.9%), prio p/pause": {
+    "1": {
+     "ssd_GB": 95.06105112,
+     "read_GB": 36.16654496,
+     "lost_GB": 0.06055896,
+     "lost_share": 0.0009343412893909794
+    },
+    "4": {
+     "ssd_GB": 58.82844184,
+     "read_GB": 16.45368592,
+     "lost_GB": 0.06055896,
+     "lost_share": 0.0009343412893909794
+    }
+   },
+   "drop p<0.023 (recall 99.0%), prio p/pause": {
+    "1": {
+     "ssd_GB": 91.98539,
+     "read_GB": 35.62518456,
+     "lost_GB": 0.60925984,
+     "lost_share": 0.009400039638721368
+    },
+    "4": {
+     "ssd_GB": 55.87756888,
+     "read_GB": 15.9930708,
+     "lost_GB": 0.60925984,
+     "lost_share": 0.009400039638721368
+    }
+   },
+   "drop p<0.064 (recall 95.0%), prio p/pause": {
+    "1": {
+     "ssd_GB": 80.93062712,
+     "read_GB": 33.13859696,
+     "lost_GB": 3.1931088,
+     "lost_share": 0.04926526798606982
+    },
+    "4": {
+     "ssd_GB": 45.9605804,
+     "read_GB": 13.77991608,
+     "lost_GB": 3.1931088,
+     "lost_share": 0.04926526798606982
+    }
+   },
+   "oracle (keep returners, soonest first)": {
+    "1": {
+     "ssd_GB": 23.17022512,
+     "read_GB": 23.17022512,
+     "lost_GB": 0.0,
+     "lost_share": 0.0
+    },
+    "4": {
+     "ssd_GB": 1.71767232,
+     "read_GB": 1.71767232,
+     "lost_GB": 0.0,
+     "lost_share": 0.0
+    }
+   }
+  }
+ },
+ "hard BFS": {
+  "leaf_node_share": 0.6680236108284144,
+  "leaf_token_share": 0.6883941305338686,
+  "evicted_spans": 40599,
+  "dead_byte_share": 0.24808558452226953,
+  "single_auc": {
+   "depth_tokens": 0.6374703625466894,
+   "tokens": 0.6653286777633767,
+   "idle_age_s": 0.5180228234760083,
+   "hit_count": 0.8976291120859868,
+   "N": 0.8657864399992895,
+   "W": 0.8657878277215589,
+   "value": 0.532416269056157,
+   "Q": 0.573306894401818,
+   "closed": 0.5208731672594308,
+   "open_value_rank": 0.5049547797973153,
+   "n_open": 0.5250961507044724,
+   "rank_frac": 0.5215043046380079
+  },
+  "auc_logreg": 0.8685126064175193,
+  "auc_gbdt": 0.9585542835958177,
+  "placement": {
+   "keep_alive FIFO": {
+    "1": {
+     "ssd_GB": 38.92656544,
+     "read_GB": 3.19677904,
+     "lost_GB": 0.0,
+     "lost_share": 0.0
+    },
+    "4": {
+     "ssd_GB": 22.68942368,
+     "read_GB": 0.58356816,
+     "lost_GB": 0.0,
+     "lost_share": 0.0
+    }
+   },
+   "keep_alive, prio p": {
+    "1": {
+     "ssd_GB": 38.0053352,
+     "read_GB": 3.76383112,
+     "lost_GB": 0.0,
+     "lost_share": 0.0
+    },
+    "4": {
+     "ssd_GB": 19.61376256,
+     "read_GB": 0.30462992,
+     "lost_GB": 0.0,
+     "lost_share": 0.0
+    }
+   },
+   "keep_alive, prio p/pause": {
+    "1": {
+     "ssd_GB": 38.3264812,
+     "read_GB": 4.13452536,
+     "lost_GB": 0.0,
+     "lost_share": 0.0
+    },
+    "4": {
+     "ssd_GB": 19.9385788,
+     "read_GB": 0.41106688,
+     "lost_GB": 0.0,
+     "lost_share": 0.0
+    }
+   },
+   "drop p<0.007 (recall 99.9%), prio p/pause": {
+    "1": {
+     "ssd_GB": 31.42275976,
+     "read_GB": 4.05010984,
+     "lost_GB": 0.12662328,
+     "lost_share": 0.0008716963969882258
+    },
+    "4": {
+     "ssd_GB": 14.5249748,
+     "read_GB": 0.34133232,
+     "lost_GB": 0.12662328,
+     "lost_share": 0.0008716963969882258
+    }
+   },
+   "drop p<0.070 (recall 99.0%), prio p/pause": {
+    "1": {
+     "ssd_GB": 16.7729968,
+     "read_GB": 3.2481624,
+     "lost_GB": 1.36165904,
+     "lost_share": 0.00937389458790237
+    },
+    "4": {
+     "ssd_GB": 2.83893064,
+     "read_GB": 0.14497448,
+     "lost_GB": 1.36165904,
+     "lost_share": 0.00937389458790237
+    }
+   },
+   "drop p<0.390 (recall 95.0%), prio p/pause": {
+    "1": {
+     "ssd_GB": 4.74929056,
+     "read_GB": 1.4405692,
+     "lost_GB": 6.91473216,
+     "lost_share": 0.04760220324422659
+    },
+    "4": {
+     "ssd_GB": 0.0,
+     "read_GB": 0.0,
+     "lost_GB": 6.91473216,
+     "lost_share": 0.04760220324422659
+    }
+   },
+   "oracle (keep returners, soonest first)": {
+    "1": {
+     "ssd_GB": 0.0734048,
+     "read_GB": 0.0734048,
+     "lost_GB": 0.0,
+     "lost_share": 0.0
+    },
+    "4": {
+     "ssd_GB": 0.0,
+     "read_GB": 0.0,
+     "lost_GB": 0.0,
+     "lost_share": 0.0
+    }
+   }
+  }
+ },
+ "transfer": {
+  "W1 MCTS -> hard MCTS": 0.6315749277585072,
+  "hard MCTS -> hard MCTS 2GiB run": 0.7452156052734394,
+  "hard MCTS -> hard BFS": 0.7456496715888218,
+  "hard BFS -> hard MCTS": 0.6583581863769533
+ }
+}

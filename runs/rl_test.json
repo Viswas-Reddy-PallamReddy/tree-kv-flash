@@ -1,0 +1,241 @@
+{
+ "args": {
+  "spans": [
+   "runs/adapted/rq1_e3_llama_spans.csv",
+   "runs/e6/rq1_smoke_spans.csv"
+  ],
+  "pool": 0,
+  "lams": "0.34,3",
+  "dwpd": 1.0,
+  "drive_tb": 2.0,
+  "prefill_tok_s": 4000.0,
+  "reload_gbps": 3.0,
+  "policies": "all",
+  "iters": 20,
+  "test_frac": 0.3,
+  "seed": 0,
+  "out": "runs/rl_test.json"
+ },
+ "results": [
+  {
+   "lambda": 0.34,
+   "policy": "oracle",
+   "R": 0.0,
+   "gb": 0.0,
+   "save": 0.0,
+   "refused": 0,
+   "TB_per_day": 0.0,
+   "drive_life_days": Infinity
+  },
+  {
+   "lambda": 0.34,
+   "policy": "never",
+   "R": 0.0,
+   "gb": 0.0,
+   "save": 0.0,
+   "refused": 0,
+   "TB_per_day": 0.0,
+   "drive_life_days": Infinity
+  },
+  {
+   "lambda": 0.34,
+   "policy": "always",
+   "R": -64.56329815722702,
+   "gb": 64.78679244800037,
+   "save": 0.6573361493333333,
+   "refused": 1586,
+   "TB_per_day": 1.854248319956677,
+   "drive_life_days": 647.16251166836
+  },
+  {
+   "lambda": 0.34,
+   "policy": "hit2",
+   "R": -15.636809608533346,
+   "gb": 15.786573824000014,
+   "save": 0.4404829866666667,
+   "refused": 0,
+   "TB_per_day": 0.4518240043218494,
+   "drive_life_days": 2655.9013875349565
+  },
+  {
+   "lambda": 0.34,
+   "policy": "idle_hazard",
+   "R": 0.0,
+   "gb": 0.0,
+   "save": 0.0,
+   "refused": 0,
+   "TB_per_day": 0.0,
+   "drive_life_days": Infinity
+  },
+  {
+   "lambda": 0.34,
+   "policy": "cacheus",
+   "R": -25.01065658538676,
+   "gb": 25.071714304000093,
+   "save": 0.17958152533333338,
+   "refused": 0,
+   "TB_per_day": 0.7175719366557534,
+   "drive_life_days": 1672.3062019295298
+  },
+  {
+   "lambda": 0.34,
+   "policy": "parrot",
+   "R": 0.0,
+   "gb": 0.0,
+   "save": 0.0,
+   "refused": 0,
+   "TB_per_day": 0.0,
+   "drive_life_days": Infinity
+  },
+  {
+   "lambda": 0.34,
+   "policy": "rlcache",
+   "R": 0.0,
+   "gb": 0.0,
+   "save": 0.0,
+   "refused": 0,
+   "TB_per_day": 0.0,
+   "drive_life_days": Infinity
+  },
+  {
+   "lambda": 0.34,
+   "policy": "dqn",
+   "R": -14.242615722666688,
+   "gb": 14.300217344000021,
+   "save": 0.16941653333333334,
+   "refused": 0,
+   "TB_per_day": 0.4092833274067389,
+   "drive_life_days": 2931.9542713926876
+  },
+  {
+   "lambda": 0.34,
+   "policy": "ppo",
+   "R": -0.031409054719999996,
+   "gb": 0.034865151999999996,
+   "save": 0.010164992000000001,
+   "refused": 0,
+   "TB_per_day": 0.0009978677301075358,
+   "drive_life_days": 1202564.1914191185
+  },
+  {
+   "lambda": 0.34,
+   "policy": "grpo",
+   "R": 0.0,
+   "gb": 0.0,
+   "save": 0.0,
+   "refused": 0,
+   "TB_per_day": 0.0,
+   "drive_life_days": Infinity
+  },
+  {
+   "lambda": 3.0,
+   "policy": "oracle",
+   "R": 1.6160168960000003,
+   "gb": 0.355991552,
+   "save": 0.6573361493333333,
+   "refused": 0,
+   "TB_per_day": 0.010188754717940103,
+   "drive_life_days": 117776.9053451714
+  },
+  {
+   "lambda": 3.0,
+   "policy": "never",
+   "R": 0.0,
+   "gb": 0.0,
+   "save": 0.0,
+   "refused": 0,
+   "TB_per_day": 0.0,
+   "drive_life_days": Infinity
+  },
+  {
+   "lambda": 3.0,
+   "policy": "always",
+   "R": -62.81478400000035,
+   "gb": 64.78679244800037,
+   "save": 0.6573361493333333,
+   "refused": 1586,
+   "TB_per_day": 1.854248319956677,
+   "drive_life_days": 647.16251166836
+  },
+  {
+   "lambda": 3.0,
+   "policy": "hit2",
+   "R": -14.465124864000012,
+   "gb": 15.786573824000014,
+   "save": 0.4404829866666667,
+   "refused": 0,
+   "TB_per_day": 0.4518240043218494,
+   "drive_life_days": 2655.9013875349565
+  },
+  {
+   "lambda": 3.0,
+   "policy": "idle_hazard",
+   "R": 0.0,
+   "gb": 0.0,
+   "save": 0.0,
+   "refused": 0,
+   "TB_per_day": 0.0,
+   "drive_life_days": Infinity
+  },
+  {
+   "lambda": 3.0,
+   "policy": "cacheus",
+   "R": -27.7752839680001,
+   "gb": 28.3343585280001,
+   "save": 0.1863581866666667,
+   "refused": 2,
+   "TB_per_day": 0.8109513484521323,
+   "drive_life_days": 1479.7435164149454
+  },
+  {
+   "lambda": 3.0,
+   "policy": "parrot",
+   "R": -21.7294392320001,
+   "gb": 22.6036285440001,
+   "save": 0.2913964373333333,
+   "refused": 127,
+   "TB_per_day": 0.6469334052349832,
+   "drive_life_days": 1854.904987576161
+  },
+  {
+   "lambda": 3.0,
+   "policy": "rlcache",
+   "R": 0.14952934400000006,
+   "gb": 0.10459545599999998,
+   "save": 0.08470826666666667,
+   "refused": 0,
+   "TB_per_day": 0.002993603190322607,
+   "drive_life_days": 400854.73047303956
+  },
+  {
+   "lambda": 3.0,
+   "policy": "dqn",
+   "R": -35.61583744000015,
+   "gb": 37.008441344000154,
+   "save": 0.4642013013333333,
+   "refused": 47,
+   "TB_per_day": 1.0592103358320455,
+   "drive_life_days": 1132.919458397618
+  },
+  {
+   "lambda": 3.0,
+   "policy": "ppo",
+   "R": -0.014680064,
+   "gb": 0.014680064,
+   "save": 0.0,
+   "refused": 0,
+   "TB_per_day": 0.00042015483372948877,
+   "drive_life_days": 2856089.9546204065
+  },
+  {
+   "lambda": 3.0,
+   "policy": "grpo",
+   "R": 0.0,
+   "gb": 0.0,
+   "save": 0.0,
+   "refused": 0,
+   "TB_per_day": 0.0,
+   "drive_life_days": Infinity
+  }
+ ]
+}

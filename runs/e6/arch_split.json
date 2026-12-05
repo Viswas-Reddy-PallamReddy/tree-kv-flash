@@ -1,0 +1,202 @@
+[
+ {
+  "model": "gemma-4-E4B",
+  "search": "MCTS",
+  "policy": "layer-blind write-back",
+  "ssd_GB": 41.831759872,
+  "sliding_share_written": 0.7142857142857143,
+  "life_yr_waf1": 15.718541332884769,
+  "full_lost": 0.001286587327114828,
+  "window_lost": 0.0007930954047119197
+ },
+ {
+  "model": "gemma-4-E4B",
+  "search": "MCTS",
+  "policy": "layer-aware write-back",
+  "ssd_GB": 41.831759872,
+  "sliding_share_written": 0.7142857142857143,
+  "life_yr_waf1": 15.718541332884769,
+  "full_lost": 0.001286587327114828,
+  "window_lost": 0.0007930954047119197
+ },
+ {
+  "model": "gemma-4-E4B",
+  "search": "MCTS",
+  "policy": "blind admission, layer-blind",
+  "ssd_GB": 16.144400384,
+  "sliding_share_written": 0.7142857142857143,
+  "life_yr_waf1": 40.728316378166355,
+  "full_lost": 0.07852777650140146,
+  "window_lost": 0.07795661301609517
+ },
+ {
+  "model": "gemma-4-E4B",
+  "search": "MCTS",
+  "policy": "blind admission, layer-aware (ours)",
+  "ssd_GB": 16.144400384,
+  "sliding_share_written": 0.7142857142857143,
+  "life_yr_waf1": 40.728316378166355,
+  "full_lost": 0.07852777650140146,
+  "window_lost": 0.07795661301609517
+ },
+ {
+  "model": "gemma-4-E4B",
+  "search": "MCTS",
+  "policy": "oracle",
+  "ssd_GB": 3.193438208,
+  "sliding_share_written": 0.7111764354582916,
+  "life_yr_waf1": 205.90166577456523,
+  "full_lost": 0.0,
+  "window_lost": 0.0
+ },
+ {
+  "model": "gemma-4-E4B",
+  "search": "best-first",
+  "policy": "layer-blind write-back",
+  "ssd_GB": 9.820045312,
+  "sliding_share_written": 0.7142857142857143,
+  "life_yr_waf1": 66.95837195087502,
+  "full_lost": 0.0,
+  "window_lost": 0.0
+ },
+ {
+  "model": "gemma-4-E4B",
+  "search": "best-first",
+  "policy": "layer-aware write-back",
+  "ssd_GB": 9.820045312,
+  "sliding_share_written": 0.7142857142857143,
+  "life_yr_waf1": 66.95837195087502,
+  "full_lost": 0.0,
+  "window_lost": 0.0
+ },
+ {
+  "model": "gemma-4-E4B",
+  "search": "best-first",
+  "policy": "blind admission, layer-blind",
+  "ssd_GB": 0.0,
+  "sliding_share_written": 0.7142857142857143,
+  "life_yr_waf1": Infinity,
+  "full_lost": 0.3767123287671233,
+  "window_lost": 0.3767123287671233
+ },
+ {
+  "model": "gemma-4-E4B",
+  "search": "best-first",
+  "policy": "blind admission, layer-aware (ours)",
+  "ssd_GB": 0.0,
+  "sliding_share_written": 0.7142857142857143,
+  "life_yr_waf1": Infinity,
+  "full_lost": 0.3767123287671233,
+  "window_lost": 0.3767123287671233
+ },
+ {
+  "model": "gemma-4-E4B",
+  "search": "best-first",
+  "policy": "oracle",
+  "ssd_GB": 0.0,
+  "sliding_share_written": 0.7142857142857143,
+  "life_yr_waf1": Infinity,
+  "full_lost": 0.0,
+  "window_lost": 0.0
+ },
+ {
+  "model": "gemma-4-12B",
+  "search": "MCTS",
+  "policy": "layer-blind write-back",
+  "ssd_GB": 844.887359488,
+  "sliding_share_written": 0.975609756097561,
+  "life_yr_waf1": 0.7782507800493156,
+  "full_lost": 0.00032313657906074967,
+  "window_lost": 0.0003104332568497773
+ },
+ {
+  "model": "gemma-4-12B",
+  "search": "MCTS",
+  "policy": "layer-aware write-back",
+  "ssd_GB": 844.887359488,
+  "sliding_share_written": 0.975609756097561,
+  "life_yr_waf1": 0.7782507800493156,
+  "full_lost": 0.00032313657906074967,
+  "window_lost": 0.0003104332568497773
+ },
+ {
+  "model": "gemma-4-12B",
+  "search": "MCTS",
+  "policy": "blind admission, layer-blind",
+  "ssd_GB": 514.679504896,
+  "sliding_share_written": 0.975609756097561,
+  "life_yr_waf1": 1.277560579584782,
+  "full_lost": 0.04852434295562258,
+  "window_lost": 0.04863004454042381
+ },
+ {
+  "model": "gemma-4-12B",
+  "search": "MCTS",
+  "policy": "blind admission, layer-aware (ours)",
+  "ssd_GB": 514.679504896,
+  "sliding_share_written": 0.975609756097561,
+  "life_yr_waf1": 1.277560579584782,
+  "full_lost": 0.04852434295562258,
+  "window_lost": 0.04863004454042381
+ },
+ {
+  "model": "gemma-4-12B",
+  "search": "MCTS",
+  "policy": "oracle",
+  "ssd_GB": 361.572204544,
+  "sliding_share_written": 0.9755513069675088,
+  "life_yr_waf1": 1.8185420181968845,
+  "full_lost": 0.0,
+  "window_lost": 0.0
+ },
+ {
+  "model": "Llama-3.1-8B",
+  "search": "MCTS",
+  "policy": "layer-blind write-back",
+  "ssd_GB": 171.679154176,
+  "sliding_share_written": 0.0,
+  "life_yr_waf1": 3.8300179758647883,
+  "full_lost": 0.0001560479736055999,
+  "window_lost": 0.0
+ },
+ {
+  "model": "Llama-3.1-8B",
+  "search": "MCTS",
+  "policy": "layer-aware write-back",
+  "ssd_GB": 171.679154176,
+  "sliding_share_written": 0.0,
+  "life_yr_waf1": 3.8300179758647883,
+  "full_lost": 0.0001560479736055999,
+  "window_lost": 0.0
+ },
+ {
+  "model": "Llama-3.1-8B",
+  "search": "MCTS",
+  "policy": "blind admission, layer-blind",
+  "ssd_GB": 105.52868864,
+  "sliding_share_written": 0.0,
+  "life_yr_waf1": 6.230857741618028,
+  "full_lost": 0.03011725890588078,
+  "window_lost": 0.0
+ },
+ {
+  "model": "Llama-3.1-8B",
+  "search": "MCTS",
+  "policy": "blind admission, layer-aware (ours)",
+  "ssd_GB": 105.52868864,
+  "sliding_share_written": 0.0,
+  "life_yr_waf1": 6.230857741618028,
+  "full_lost": 0.03011725890588078,
+  "window_lost": 0.0
+ },
+ {
+  "model": "Llama-3.1-8B",
+  "search": "MCTS",
+  "policy": "oracle",
+  "ssd_GB": 61.448650752,
+  "sliding_share_written": 0.0,
+  "life_yr_waf1": 10.700548157339993,
+  "full_lost": 0.0,
+  "window_lost": 0.0
+ }
+]

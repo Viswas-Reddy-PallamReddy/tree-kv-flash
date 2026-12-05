@@ -1,0 +1,23 @@
+
+== L3B hard MCTS (pool 18720, 29302 spans; 128 expansions per tree)
+   ours (all features)            AUC 0.888 | SSD GB at 3% lost: 4GB   27.7, 1GB   70.3 | at 5%: 4GB   18.6, 1GB   60.3
+   KVLearn features, GBDT         AUC 0.824 | SSD GB at 3% lost: 4GB   43.5, 1GB   88.1 | at 5%: 4GB   32.2, 1GB   76.8
+   ours minus search progress     AUC 0.876 | SSD GB at 3% lost: 4GB   32.5, 1GB   76.5 | at 5%: 4GB   23.1, 1GB   66.3
+   trained on 64-exp runs only    AUC 0.847 | SSD GB at 3% lost: 4GB   41.8, 1GB   85.8 | at 5%: 4GB   25.6, 1GB   68.9
+   64-exp runs, minus progress    AUC 0.830 | SSD GB at 3% lost: 4GB   38.8, 1GB   85.0 | at 5%: 4GB   30.7, 1GB   75.8
+
+== gemma-E4B MCTS (pool 96768, 28812 spans; 128 expansions per tree)
+   ours (all features)            AUC 0.904 | SSD GB at 3% lost: 4GB    0.0, 1GB    3.6 | at 5%: 4GB    0.0, 1GB    2.3
+   KVLearn features, GBDT         AUC 0.796 | SSD GB at 3% lost: 4GB    0.0, 1GB    6.3 | at 5%: 4GB    0.0, 1GB    4.4
+   ours minus search progress     AUC 0.879 | SSD GB at 3% lost: 4GB    0.0, 1GB    4.0 | at 5%: 4GB    0.0, 1GB    2.4
+   trained on 64-exp runs only    AUC 0.817 | SSD GB at 3% lost: 4GB    0.0, 1GB    7.9 | at 5%: 4GB    0.0, 1GB    6.7
+   64-exp runs, minus progress    AUC 0.823 | SSD GB at 3% lost: 4GB    0.0, 1GB    6.6 | at 5%: 4GB    0.0, 1GB    4.6
+
+== Llama-8B MCTS (pool 16384, 32937 spans; 128 expansions per tree)
+   ours (all features)            AUC 0.902 | SSD GB at 3% lost: 4GB   55.6, 1GB  104.4 | at 5%: 4GB   43.4, 1GB   93.0
+   KVLearn features, GBDT         AUC 0.838 | SSD GB at 3% lost: 4GB   72.0, 1GB  123.7 | at 5%: 4GB   58.4, 1GB  110.0
+   ours minus search progress     AUC 0.893 | SSD GB at 3% lost: 4GB   62.3, 1GB  113.1 | at 5%: 4GB   49.4, 1GB  100.0
+   trained on 64-exp runs only    AUC 0.859 | SSD GB at 3% lost: 4GB   84.4, 1GB  134.2 | at 5%: 4GB   59.4, 1GB  109.1
+   64-exp runs, minus progress    AUC 0.837 | SSD GB at 3% lost: 4GB   78.9, 1GB  131.1 | at 5%: 4GB   63.5, 1GB  115.6
+
+-> /mnt/c/Users/Viswas/code/orchastrator/runs/e6/robust.json
